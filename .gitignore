@@ -1,0 +1,13 @@
+"""Kod ve belge deposu dışındaki ortam dosyaları."""
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.env
+.wrongstack/

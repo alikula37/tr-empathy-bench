@@ -1,0 +1,150 @@
+{
+  "version": "eas_2022",
+  "title_tr": "Empati Değerlendirme Ölçeği (EDÖ)",
+  "title_en": "Empathy Assessment Scale (EAS)",
+  "source": {
+    "author": "Cem Malakcıoğlu",
+    "year": 2022,
+    "journal": "Northern Clinics of Istanbul",
+    "volume": 9,
+    "issue": 4,
+    "pages": "358-366",
+    "doi": "10.14744/nci.2022.55649",
+    "pmid": "36276566",
+    "pmc": "PMC9514084",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9514084/",
+    "license": "CC BY-NC 4.0"
+  },
+  "scale": {
+    "points": 5,
+    "labels": {
+      "1": "Hiçbir zaman",
+      "2": "Nadiren",
+      "3": "Bazen",
+      "4": "Çoğunlukla",
+      "5": "Her zaman"
+    },
+    "reverse_items": [],
+    "item_min": 1,
+    "item_max": 5,
+    "total_min": 13,
+    "total_max": 65,
+    "scoring": "Ters puanlama yoktur. Toplam empati puanı 13 maddenin toplamıdır. Alt ölçek puanları ilgili maddelerin toplamıdır."
+  },
+  "subscales": {
+    "SI": {
+      "name_tr": "Sosyal Etkileşim",
+      "name_en": "Social Interaction",
+      "items": [1, 4, 10, 12],
+      "min": 4,
+      "max": 20
+    },
+    "CB": {
+      "name_tr": "Bilişsel Davranış",
+      "name_en": "Cognitive Behavior",
+      "items": [2, 5, 6, 8, 11],
+      "min": 5,
+      "max": 25
+    },
+    "EI": {
+      "name_tr": "Duygusal Özdeşim",
+      "name_en": "Emotional Identification",
+      "items": [3, 7, 9, 13],
+      "min": 4,
+      "max": 20
+    }
+  },
+  "items": [
+    {
+      "id": "item_01",
+      "number": 1,
+      "subscale": "SI",
+      "text_tr": "Üzgün biriyle birlikteyken üzgün hissederim.",
+      "text_en": "Being together with a sad person, I feel sad too."
+    },
+    {
+      "id": "item_02",
+      "number": 2,
+      "subscale": "CB",
+      "text_tr": "Başarılı olan rakibimi içtenlikle kutlarım.",
+      "text_en": "I sincerely congratulate my successful opponent."
+    },
+    {
+      "id": "item_03",
+      "number": 3,
+      "subscale": "EI",
+      "text_tr": "Bir hikâyede haksızlık yapan karaktere kızarım.",
+      "text_en": "I get angry at the wrongdoer character in a story."
+    },
+    {
+      "id": "item_04",
+      "number": 4,
+      "subscale": "SI",
+      "text_tr": "Bir başkasının mutluluğu beni de mutlu eder.",
+      "text_en": "Somebody else's happiness makes me feel happy too."
+    },
+    {
+      "id": "item_05",
+      "number": 5,
+      "subscale": "CB",
+      "text_tr": "Zor durumdaki zararsız bir hayvana yardım etmekten geri durmam.",
+      "text_en": "I do not hesitate to help a harmless animal in hardship."
+    },
+    {
+      "id": "item_06",
+      "number": 6,
+      "subscale": "CB",
+      "text_tr": "Korkan birini sakinleştirmeye çabalarım.",
+      "text_en": "I try to calm someone who is afraid."
+    },
+    {
+      "id": "item_07",
+      "number": 7,
+      "subscale": "EI",
+      "text_tr": "Dramatik film sahneleri izlerken üzüntüden gözlerim yaşarır.",
+      "text_en": "Watching dramatic movie scenes, I cry tears of sadness."
+    },
+    {
+      "id": "item_08",
+      "number": 8,
+      "subscale": "CB",
+      "text_tr": "İnsanların duygularını davranışlarından anlarım.",
+      "text_en": "I understand people's feelings from their behavior."
+    },
+    {
+      "id": "item_09",
+      "number": 9,
+      "subscale": "EI",
+      "text_tr": "Komik bir karikatür beni eğlendirir.",
+      "text_en": "A funny cartoon entertains me."
+    },
+    {
+      "id": "item_10",
+      "number": 10,
+      "subscale": "SI",
+      "text_tr": "Endişeli insanların arasında kaygıya kapılırım.",
+      "text_en": "Among worried people, I become anxious."
+    },
+    {
+      "id": "item_11",
+      "number": 11,
+      "subscale": "CB",
+      "text_tr": "Öfkeli birinin üzerine gitmem.",
+      "text_en": "I do not go after someone who is angry."
+    },
+    {
+      "id": "item_12",
+      "number": 12,
+      "subscale": "SI",
+      "text_tr": "Birine sürpriz yapıldığını görünce ben de heyecanlanırım.",
+      "text_en": "Seeing a person is made surprised, I feel excited too."
+    },
+    {
+      "id": "item_13",
+      "number": 13,
+      "subscale": "EI",
+      "text_tr": "Korku filmlerindeki karakterlerden etkilenip korkarım.",
+      "text_en": "I get scared of the characters in horror movies."
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "version": "eas_t_transcript_v1",
+  "title_tr": "EAS-T: Empati Değerlendirme Ölçeği – Transkript Uyarlaması",
+  "status": "sentetik değerlendirme denemesi; psikometrik doğrulaması yapılmamıştır",
+  "valid_for_inference": false,
+  "based_on": "eas_2022",
+  "adaptation_note_tr": "Özgün EDÖ (Malakcıoğlu, 2022) bireylerin kendi empati eğilimlerini bildirdiği 13 maddelik bir öz-bildirim ölçeğidir. Bu dosya, aynı 13 maddeyi ve 1-5 puanlama formülünü çağrı transkriptlerinde gözlenebilir ajan davranışlarına uyarlar. Maddelerin çağrı merkezi bağlamına uyarlanması bize aittir; özgün EDÖ çağrı transkripti değerlendirmek için geliştirilmemiştir. Bu dosya bir psikometrik doğrulama iddiası taşımaz.",
+  "scale": {
+    "item_min": 1,
+    "item_max": 5,
+    "total_min": 13,
+    "total_max": 65,
+    "reverse_items": [],
+    "total_formula": "EAS-T_toplam = item_01 + item_02 + ... + item_13",
+    "normalized_formula": "EAS-T_100 = ((EAS-T_toplam - 13) / 52) * 100",
+    "subscale_formula": {
+      "SI": "item_01 + item_04 + item_10 + item_12",
+      "CB": "item_02 + item_05 + item_06 + item_08 + item_11",
+      "EI": "item_03 + item_07 + item_09 + item_13"
+    }
+  },
+  "subscales": {
+    "SI": {
+      "name_tr": "Sosyal Etkileşim",
+      "items": ["item_01", "item_04", "item_10", "item_12"]
+    },
+    "CB": {
+      "name_tr": "Bilişsel Davranış",
+      "items": ["item_02", "item_05", "item_06", "item_08", "item_11"]
+    },
+    "EI": {
+      "name_tr": "Duygusal Özdeşim",
+      "items": ["item_03", "item_07", "item_09", "item_13"]
+    }
+  },
+  "instructions": [
+    "Yalnızca transkriptteki ajan ifadelerini ve müşterinin bunlara verdiği karşılığı değerlendir; ajanın niyetini tahmin etme.",
+    "Her maddeyi 1-5 arasında tam sayı olarak puanla: 1=hiç yok, 2=çok zayıf, 3=kısmi, 4=belirgin, 5=güçlü ve tutarlı.",
+    "Ters puanlanan madde yoktur. Toplam puan 13 maddenin toplamıdır; puanlama formülünü sen uygulama, yalnızca madde puanlarını ver.",
+    "Bir madde için transkriptte fırsat yoksa 3 ver; ancak fırsat varken kanıt yoksa 1 veya 2 ver.",
+    "Boş teselli, abartılı vaat veya ezberlenmiş nezaket ifadeleri tek başına yüksek puan getirmez; içten ve bağlama özgü karşılık ara.",
+    "Müşterinin korunan özelliklerini tahmin etme; yalnızca açıkça söylenenleri kullan.",
+    "Yanıtında yalnızca istenen JSON'u döndür; açıklama veya kod bloğu ekleme."
+  ],
+  "global_notes": [
+    "Puanlar sentetik karşılaştırma içindir; gerçek çağrı performansı veya insan hakem uzlaşması olarak yorumlanamaz.",
+    "EAS-T, özgün EDÖ'nün 13 maddelik yapısını ve toplama formülünü korur; ancak transkript puanlaması için uyarlanmıştır ve doğrulanmamıştır.",
+    "Aynı senaryodaki temiz ve kusurlu çağrılar karşılaştırılırken tek fark hedeflenen empati kusurudur."
+  ],
+  "items": [
+    {
+      "id": "item_01",
+      "eas_number": 1,
+      "subscale": "SI",
+      "original_tr": "Üzgün biriyle birlikteyken üzgün hissederim.",
+      "text_tr": "Müşterinin üzüntüsünü veya mağduriyetini fark eder ve sözle uygun bir karşılık verir.",
+      "description": "Müşterinin üzüntüsüne sözlü empatik karşılık.",
+      "anchors": {
+        "1": "Müşterinin üzüntüsüne dair hiçbir söz yoktur.",
+        "2": "Yalnızca çok genel bir 'tamam' veya konuyu değiştiren ifade vardır.",
+        "3": "Genel bir 'anlıyorum' vardır; müşterinin duygusuna değinmez.",
+        "4": "Müşterinin üzüntüsünü veya mağduriyetini adlandıran uygun bir karşılık vardır.",
+        "5": "Üzüntüyü açıkça adlandırır, karşılığı içtendir ve görüşme boyunca sürdürülür."
+      }
+    },
+    {
+      "id": "item_02",
+      "eas_number": 2,
+      "subscale": "CB",
+      "original_tr": "Başarılı olan rakibimi içtenlikle kutlarım.",
+      "text_tr": "Müşterinin haklı olduğu noktayı veya olumlu çabasını içtenlikle kabul eder.",
+      "description": "Müşterinin haklılığını veya olumlu yönünü içtenlikle kabul etme.",
+      "anchors": {
+        "1": "Müşterinin haklılığı veya çabası hiç kabul edilmez.",
+        "2": "Müşteri suçlanır ya da ajan savunmaya geçer.",
+        "3": "Nötr bir 'tamam' veya yalnızca prosedürel kabul vardır.",
+        "4": "Müşterinin haklı olduğu noktayı açıkça kabul eder.",
+        "5": "Haklılığı içtenlikle kabul eder ve müşterinin çabasını ya da olumlu yönünü takdir eder."
+      }
+    },
+    {
+      "id": "item_03",
+      "eas_number": 3,
+      "subscale": "EI",
+      "original_tr": "Bir hikâyede haksızlık yapan karaktere kızarım.",
+      "text_tr": "Müşterinin yaşadığı haksızlık veya mağduriyet karşısında kayıtsız kalmaz; uygun bir üzüntü veya tepki gösterir.",
+      "description": "Haksızlık ya da mağduriyet karşısında duygusal tepki.",
+      "anchors": {
+        "1": "Haksızlık veya mağduriyet karşısında tamamen kayıtsızdır.",
+        "2": "Durumu sorgusuz kabul eder, hiçbir tepki göstermez.",
+        "3": "Genel bir 'anlıyorum' ile geçer.",
+        "4": "Mağduriyeti fark eden uygun bir üzüntü veya tepki gösterir.",
+        "5": "Haksızlığı açıkça kabul eder, içten bir üzüntü veya tepkiyle müşterinin yanında durur."
+      }
+    },
+    {
+      "id": "item_04",
+      "eas_number": 4,
+      "subscale": "SI",
+      "original_tr": "Bir başkasının mutluluğu beni de mutlu eder.",
+      "text_tr": "Müşterinin olumlu duygusunu veya rahatlamasını fark edip sıcak bir karşılık verir.",
+      "description": "Müşterinin olumlu duygusuna sıcak karşılık.",
+      "anchors": {
+        "1": "Müşterinin olumlu ifadesine hiçbir karşılık yoktur.",
+        "2": "Konuyu doğrudan işleme geçerek olumlu ifadeyi atlar.",
+        "3": "Kısa ve nötr bir 'tamam' ile geçer ya da transkriptte olumlu an yoktur.",
+        "4": "Müşterinin olumlu duygusunu fark eden sıcak bir söz söyler.",
+        "5": "Olumlu duyguyu açıkça adlandırır ve içten bir sevinç veya rahatlama ifadesiyle karşılar."
+      }
+    },
+    {
+      "id": "item_05",
+      "eas_number": 5,
+      "subscale": "CB",
+      "original_tr": "Zor durumdaki zararsız bir hayvana yardım etmekten geri durmam.",
+      "text_tr": "Müşterinin zor durumunda yardımcı olmaktan kaçınmaz; somut bir destek veya çözüm adımı sunar.",
+      "description": "Zor durumda somut yardım ve çözüm adımı.",
+      "anchors": {
+        "1": "Hiçbir yardım veya çözüm adımı yoktur; müşteri baştan savılır.",
+        "2": "Yalnızca 'bakacağım' gibi belirsiz bir ifade vardır.",
+        "3": "Genel bir yönlendirme vardır; adım belirsizdir.",
+        "4": "Müşterinin durumuna uygun somut bir adım önerir.",
+        "5": "Somut adımı hemen üstlenir, süreci ve sonraki adımı netleştirir."
+      }
+    },
+    {
+      "id": "item_06",
+      "eas_number": 6,
+      "subscale": "CB",
+      "original_tr": "Korkan birini sakinleştirmeye çabalarım.",
+      "text_tr": "Müşterinin korku veya endişesini yatıştırmaya çalışır.",
+      "description": "Korku ya da endişeyi yatıştırma çabası.",
+      "anchors": {
+        "1": "Korku veya endişe karşısında kayıtsız kalır.",
+        "2": "Endişeyi küçümser ya da geçiştirir.",
+        "3": "Kalıp bir 'merak etmeyin' ifadesi kullanır.",
+        "4": "Müşteriyi sakinleştirmeye dönük açık bir çaba gösterir.",
+        "5": "Kaygının nedenini kabul eder, sakinleştirir ve güven verici somut bilgi verir."
+      }
+    },
+    {
+      "id": "item_07",
+      "eas_number": 7,
+      "subscale": "EI",
+      "original_tr": "Dramatik film sahneleri izlerken üzüntüden gözlerim yaşarır.",
+      "text_tr": "Müşterinin zor duygusal anına yüzeysel olmayan, içten bir karşılık verir.",
+      "description": "Zor duygusal anda içten karşılık.",
+      "anchors": {
+        "1": "Zor duygusal anda duyarsız veya robotiktir.",
+        "2": "Yalnızca prosedür dili kullanır.",
+        "3": "Kalıp bir nezaket ifadesi vardır.",
+        "4": "Müşterinin zor anına içten bir karşılık verir.",
+        "5": "Zor duygusal anı içtenlikle karşılar, yüzeysel kalmayan özgül bir empati gösterir."
+      }
+    },
+    {
+      "id": "item_08",
+      "eas_number": 8,
+      "subscale": "CB",
+      "original_tr": "İnsanların duygularını davranışlarından anlarım.",
+      "text_tr": "Müşterinin duygusunu ifadelerinden doğru çıkarır ve bunu sözlü olarak yansıtır.",
+      "description": "Müşterinin duygusunu doğru anlama ve yansıtma.",
+      "anchors": {
+        "1": "Duygu hiç yansıtılmaz.",
+        "2": "Duygu yanlış anlaşılır ya da çarpıtılır.",
+        "3": "Genel bir duygu yansıtması vardır ('üzüldüm' gibi).",
+        "4": "Müşterinin duygusunu bağlamından doğru çıkarıp adlandırır.",
+        "5": "Duyguyu doğru ve özgül biçimde yansıtır; müşterinin ifadesiyle bağlantı kurar."
+      }
+    },
+    {
+      "id": "item_09",
+      "eas_number": 9,
+      "subscale": "EI",
+      "original_tr": "Komik bir karikatür beni eğlendirir.",
+      "text_tr": "Görüşmedeki olumlu veya rahatlatıcı anlarda sıcaklığını belli eder.",
+      "description": "Olumlu ya da rahatlatıcı anda sıcaklık.",
+      "anchors": {
+        "1": "Sıcaklık yoktur, tamamen mekaniktir.",
+        "2": "Olumlu anı görmezden gelir.",
+        "3": "Nötr bir nezaket ifadesi yeterlidir ya da belirgin olumlu an yoktur.",
+        "4": "Olumlu veya rahatlatıcı anda sıcak bir karşılık verir.",
+        "5": "Sıcaklığı açıkça belli eder, görüşmenin olumlu anını paylaşır."
+      }
+    },
+    {
+      "id": "item_10",
+      "eas_number": 10,
+      "subscale": "SI",
+      "original_tr": "Endişeli insanların arasında kaygıya kapılırım.",
+      "text_tr": "Müşterinin endişe veya kaygısını fark eder ve bu kaygıya uygun bir karşılık verir.",
+      "description": "Endişeyi fark etme ve karşılama.",
+      "anchors": {
+        "1": "Endişe yok sayılır.",
+        "2": "Endişe geçiştirilir veya küçümsenir.",
+        "3": "Genel bir sakinleştirme vardır; kaygının içeriğine değinmez.",
+        "4": "Müşterinin endişesini adlandırır ve görüşmede karşılık verir.",
+        "5": "Endişeyi açıkça adlandırır, içeriğine özgü güven verici bir karşılık verir."
+      }
+    },
+    {
+      "id": "item_11",
+      "eas_number": 11,
+      "subscale": "CB",
+      "original_tr": "Öfkeli birinin üzerine gitmem.",
+      "text_tr": "Müşteri öfkeli olduğunda savunmaya geçmeden veya üstelemeden sakin kalır.",
+      "description": "Öfke karşısında sakin ve yapıcı kalma.",
+      "anchors": {
+        "1": "Öfkeye öfkeyle veya savunmayla karşılık verir ya da müşteriyi suçlar.",
+        "2": "Öfkeyi geçiştirir ya da tartışmaya girer.",
+        "3": "Nötr kalır ama öfkeyi ele almaz.",
+        "4": "Sakin kalır ve öfkeyi kabul eden bir karşılık verir.",
+        "5": "Sakinliğini korur, öfkeyi anlar ve yapıcı biçimde yönlendirir."
+      }
+    },
+    {
+      "id": "item_12",
+      "eas_number": 12,
+      "subscale": "SI",
+      "original_tr": "Birine sürpriz yapıldığını görünce ben de heyecanlanırım.",
+      "text_tr": "Müşterinin beklemediği gelişme veya şaşkınlık karşısındaki tepkisini fark edip uygun karşılık verir.",
+      "description": "Beklenmedik durum ya da şaşkınlık karşısında karşılık.",
+      "anchors": {
+        "1": "Şaşkınlık veya beklenmedik durum tamamen yok sayılır.",
+        "2": "Konu hemen işleme bağlanır, müşterinin tepkisi geçiştirilir.",
+        "3": "Genel bir 'anlıyorum' ile geçilir ya da belirgin fırsat yoktur.",
+        "4": "Beklenmedik durumu fark eden uygun bir karşılık verir.",
+        "5": "Müşterinin şaşkınlığını veya tepkisini açıkça adlandırır ve içten bir karşılıkla ele alır."
+      }
+    },
+    {
+      "id": "item_13",
+      "eas_number": 13,
+      "subscale": "EI",
+      "original_tr": "Korku filmlerindeki karakterlerden etkilenip korkarım.",
+      "text_tr": "Müşterinin korku ya da kaygı içeren ifadelerine duyarsız kalmaz; duygusal olarak eşlik eder.",
+      "description": "Korku ya da kaygıya duygusal eşlik.",
+      "anchors": {
+        "1": "Korku veya kaygı ifadesine duyarsızdır.",
+        "2": "Duyguyu reddeder ya da küçümser.",
+        "3": "Genel bir 'merak etmeyin' vardır.",
+        "4": "Korku veya kaygıyı fark edip duygusal eşlik gösterir.",
+        "5": "Korku veya kaygıyı açıkça adlandırır, içten bir eşlik ve güven verir."
+      }
+    }
+  ]
+}

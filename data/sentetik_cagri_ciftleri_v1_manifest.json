@@ -1,0 +1,44 @@
+{
+  "version": "sentetik_cagri_ciftleri_v1",
+  "created_with": "scripts/generate_dataset.py",
+  "seed": 2026,
+  "n_pairs": 60,
+  "n_calls": 120,
+  "conditions": {
+    "clean": 60,
+    "defect": 60
+  },
+  "defects": {
+    "missing_empathy": 12,
+    "dismissive_tone": 12,
+    "empty_reassurance": 12,
+    "premature_close": 12,
+    "overtalk": 12
+  },
+  "defect_labels_tr": {
+    "missing_empathy": "Empati ifadelerinin kaldırılması",
+    "dismissive_tone": "Küçümseyen / duyarsız ton",
+    "empty_reassurance": "İçi boş teselli / abartılı vaat",
+    "premature_close": "Erken kapatma",
+    "overtalk": "Aşırı konuşma / müşteriyi dinlememe"
+  },
+  "scenarios": {
+    "billing_dispute": 5,
+    "internet_outage": 5,
+    "tariff_change": 5,
+    "device_installment": 5,
+    "cancellation_retention": 5,
+    "number_portability": 5,
+    "roaming_charge": 5,
+    "sim_loss": 5,
+    "payment_arrangement": 5,
+    "fair_usage": 5,
+    "device_warranty": 5,
+    "complaint_escalation": 5
+  },
+  "synthetic": true,
+  "label_origin": "sentetik_kontrollu_kusur",
+  "human_validation": false,
+  "valid_for_inference": false,
+  "caveat_tr": "Tüm etiketler sentetik olarak enjekte edilmiş kusurlara dayanır. Bu veri gerçek çağrı performansı, insan uzlaşması veya saha doğrulaması değildir."
+}

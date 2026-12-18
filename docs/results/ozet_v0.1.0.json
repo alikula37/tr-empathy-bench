@@ -1,0 +1,646 @@
+{
+  "schema": "tr_empathy_bench_ozet_v1",
+  "generated_at": "2026-12-18T21:13:04+00:00",
+  "status": "sentetik_karsilastirma",
+  "valid_for_inference": false,
+  "n_pairs": 60,
+  "n_rows": 240,
+  "n_models": 2,
+  "dataset": {
+    "version": "sentetik_cagri_ciftleri_v1",
+    "created_with": "scripts/generate_dataset.py",
+    "seed": 2026,
+    "n_pairs": 60,
+    "n_calls": 120,
+    "conditions": {
+      "clean": 60,
+      "defect": 60
+    },
+    "defects": {
+      "missing_empathy": 12,
+      "dismissive_tone": 12,
+      "empty_reassurance": 12,
+      "premature_close": 12,
+      "overtalk": 12
+    },
+    "defect_labels_tr": {
+      "missing_empathy": "Empati ifadelerinin kaldırılması",
+      "dismissive_tone": "Küçümseyen / duyarsız ton",
+      "empty_reassurance": "İçi boş teselli / abartılı vaat",
+      "premature_close": "Erken kapatma",
+      "overtalk": "Aşırı konuşma / müşteriyi dinlememe"
+    },
+    "scenarios": {
+      "billing_dispute": 5,
+      "internet_outage": 5,
+      "tariff_change": 5,
+      "device_installment": 5,
+      "cancellation_retention": 5,
+      "number_portability": 5,
+      "roaming_charge": 5,
+      "sim_loss": 5,
+      "payment_arrangement": 5,
+      "fair_usage": 5,
+      "device_warranty": 5,
+      "complaint_escalation": 5
+    },
+    "synthetic": true,
+    "label_origin": "sentetik_kontrollu_kusur",
+    "human_validation": false,
+    "valid_for_inference": false,
+    "caveat_tr": "Tüm etiketler sentetik olarak enjekte edilmiş kusurlara dayanır. Bu veri gerçek çağrı performansı, insan uzlaşması veya saha doğrulaması değildir."
+  },
+  "rubric": {
+    "version": "eas_t_transcript_v1",
+    "based_on": "Empati Değerlendirme Ölçeği (Malakcıoğlu, 2022)",
+    "doi": "10.14744/nci.2022.55649",
+    "pmc": "PMC9514084",
+    "status": "transkript uyarlaması; psikometrik doğrulaması yok",
+    "valid_for_inference": false,
+    "items": 13,
+    "scale": "1-5 Likert, ters madde yok",
+    "total_formula": "13 maddenin toplamı (13-65)",
+    "subscales": {
+      "SI": "Sosyal Etkileşim (4 madde)",
+      "CB": "Bilişsel Davranış (5 madde)",
+      "EI": "Duygusal Özdeşim (4 madde)"
+    }
+  },
+  "requested_models": [
+    "gemini_decision_1",
+    "jev_1_14",
+    "glm_5_3_flash",
+    "qwen3_8_flash"
+  ],
+  "fallback_models": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "executed_models": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "unavailable_requested_models": [
+    {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "role": "decision",
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı."
+    },
+    {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "role": "decision",
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı."
+    },
+    {
+      "key": "glm_5_3_flash",
+      "label": "GLM 5.3 Flash",
+      "role": "chat",
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı."
+    },
+    {
+      "key": "qwen3_8_flash",
+      "label": "Qwen3.8 Flash",
+      "role": "chat",
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı."
+    }
+  ],
+  "model_status": {
+    "gemini_decision_1": {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_1",
+      "fallback_for": null,
+      "selected_in_run": true,
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.",
+      "completed_tasks": 0,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:18:39+00:00",
+      "finished_at": "2026-12-18T10:18:40+00:00",
+      "valid_for_inference": false
+    },
+    "jev_1_14": {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_2",
+      "fallback_for": null,
+      "selected_in_run": true,
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.",
+      "completed_tasks": 0,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:18:40+00:00",
+      "finished_at": "2026-12-18T10:18:40+00:00",
+      "valid_for_inference": false
+    },
+    "glm_5_3_flash": {
+      "key": "glm_5_3_flash",
+      "label": "GLM 5.3 Flash",
+      "provider_id": "opencode-go",
+      "model_id": "glm-5.3-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_1",
+      "fallback_for": null,
+      "selected_in_run": true,
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.",
+      "completed_tasks": 0,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:18:40+00:00",
+      "finished_at": "2026-12-18T10:18:40+00:00",
+      "valid_for_inference": false
+    },
+    "qwen3_8_flash": {
+      "key": "qwen3_8_flash",
+      "label": "Qwen3.8 Flash",
+      "provider_id": "opencode-go",
+      "model_id": "qwen3.8-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_2",
+      "fallback_for": null,
+      "selected_in_run": true,
+      "status": "unavailable",
+      "reason_code": "http_429_rate_limit",
+      "note_tr": "Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.",
+      "completed_tasks": 0,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:18:40+00:00",
+      "finished_at": "2026-12-18T10:18:41+00:00",
+      "valid_for_inference": false
+    },
+    "jev_1_13_free": {
+      "key": "jev_1_13_free",
+      "label": "Jev 1.13 Free",
+      "provider_id": "opencode",
+      "model_id": "jev-1.13-free",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "fallback_decision",
+      "fallback_for": "jev_1_14",
+      "selected_in_run": true,
+      "status": "completed",
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:18:49+00:00",
+      "finished_at": "2026-12-18T10:19:41+00:00",
+      "valid_for_inference": false
+    },
+    "subq_savant_1_4_free": {
+      "key": "subq_savant_1_4_free",
+      "label": "SubQ Savant 1.4 Free",
+      "provider_id": "opencode-go",
+      "model_id": "subq-savant-1.4-free",
+      "api": "text",
+      "role": "chat",
+      "slot": "fallback_chat",
+      "fallback_for": "cheap_chat_1, cheap_chat_2",
+      "selected_in_run": true,
+      "status": "completed",
+      "reason_code": "",
+      "note_tr": "Sohbet modeli çağrıları dört paralel işçiyle tamamlandı; paket kompozisyonu ham kayıtlarda görülebilir.",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-18T10:26:13+00:00",
+      "finished_at": "2026-12-18T10:46:33+00:00",
+      "valid_for_inference": false,
+      "parallel_workers": 4
+    }
+  },
+  "method": {
+    "detection_rule": "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam puanından büyükse kusur algılanmış sayılır (fark > 0). Ek eşikler: fark >= 0.5 ve fark >= 1.0.",
+    "ci": "Algılama oranları için Wilson %95 güven aralığı; ortalama farklar için 2000 tekrarlı bootstrap %95 GA.",
+    "interval": "Çift düzeyinde karşılaştırma; aynı senaryoda temiz ve kusurlu çağrı."
+  },
+  "model_disagreement": {
+    "mean_abs_total_difference": 2.8608,
+    "max_abs_total_difference": 9.16
+  },
+  "by_model": {
+    "jev_1_13_free": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 57,
+      "detection_rate_0_5": 0.95,
+      "detected_1_0": 53,
+      "detection_rate_1_0": 0.8833,
+      "mean_clean_total": 50.1823,
+      "mean_defect_total": 36.3727,
+      "mean_clean_normalized_100": 71.5045,
+      "mean_defect_normalized_100": 44.9474,
+      "mean_delta_total": 13.8097,
+      "mean_delta_normalized_100": 26.557,
+      "delta_total_bootstrap_95": [
+        11.6665,
+        15.9675
+      ],
+      "delta_normalized_bootstrap_95": [
+        22.4356,
+        30.7067
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 50.1542,
+          "mean_defect_total": 28.09,
+          "mean_delta_total": 22.0642,
+          "mean_delta_normalized_100": 42.4311,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 50.2183,
+          "mean_defect_total": 33.7275,
+          "mean_delta_total": 16.4908,
+          "mean_delta_normalized_100": 31.7131,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 50.1,
+          "mean_defect_total": 30.2675,
+          "mean_delta_total": 19.8325,
+          "mean_delta_normalized_100": 38.1394,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 50.2958,
+          "mean_defect_total": 49.3017,
+          "mean_delta_total": 0.9942,
+          "mean_delta_normalized_100": 1.9119,
+          "detected_0_5": 9,
+          "detected_1_0": 5
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 50.1433,
+          "mean_defect_total": 40.4767,
+          "mean_delta_total": 9.6667,
+          "mean_delta_normalized_100": 18.5897,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 14.4835,
+          "mean_defect": 10.4952,
+          "mean_delta": 3.9883
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 20.8018,
+          "mean_defect": 15.6285,
+          "mean_delta": 5.1733
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 14.897,
+          "mean_defect": 10.249,
+          "mean_delta": 4.648
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 4.2547,
+          "mean_defect": 2.3863,
+          "mean_delta": 1.8683
+        },
+        "item_02": {
+          "mean_clean": 3.699,
+          "mean_defect": 2.8637,
+          "mean_delta": 0.8353
+        },
+        "item_03": {
+          "mean_clean": 3.699,
+          "mean_defect": 2.4932,
+          "mean_delta": 1.2058
+        },
+        "item_04": {
+          "mean_clean": 3.0337,
+          "mean_defect": 2.7418,
+          "mean_delta": 0.2918
+        },
+        "item_05": {
+          "mean_clean": 4.8553,
+          "mean_defect": 4.4748,
+          "mean_delta": 0.3805
+        },
+        "item_06": {
+          "mean_clean": 4.1425,
+          "mean_defect": 2.6278,
+          "mean_delta": 1.5147
+        },
+        "item_07": {
+          "mean_clean": 3.9295,
+          "mean_defect": 2.5775,
+          "mean_delta": 1.352
+        },
+        "item_08": {
+          "mean_clean": 4.3093,
+          "mean_defect": 2.328,
+          "mean_delta": 1.9813
+        },
+        "item_09": {
+          "mean_clean": 3.6317,
+          "mean_defect": 2.9255,
+          "mean_delta": 0.7062
+        },
+        "item_10": {
+          "mean_clean": 3.932,
+          "mean_defect": 2.5055,
+          "mean_delta": 1.4265
+        },
+        "item_11": {
+          "mean_clean": 3.7957,
+          "mean_defect": 3.3342,
+          "mean_delta": 0.4615
+        },
+        "item_12": {
+          "mean_clean": 3.2632,
+          "mean_defect": 2.8615,
+          "mean_delta": 0.4017
+        },
+        "item_13": {
+          "mean_clean": 3.6368,
+          "mean_defect": 2.2528,
+          "mean_delta": 1.384
+        }
+      },
+      "mean_confidence": 0.6712,
+      "mean_latency_s": 0.4332,
+      "model": "opencode:opencode/jev-1.13-free",
+      "label": "Jev 1.13 Free",
+      "provider_id": "opencode",
+      "model_id": "jev-1.13-free",
+      "api": "decisions",
+      "role": "decision"
+    },
+    "subq_savant_1_4_free": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 60,
+      "detection_rate_0_5": 1.0,
+      "detected_1_0": 60,
+      "detection_rate_1_0": 1.0,
+      "mean_clean_total": 52.0,
+      "mean_defect_total": 36.2,
+      "mean_clean_normalized_100": 75.0,
+      "mean_defect_normalized_100": 44.6154,
+      "mean_delta_total": 15.8,
+      "mean_delta_normalized_100": 30.3846,
+      "delta_total_bootstrap_95": [
+        13.6333,
+        17.9
+      ],
+      "delta_normalized_bootstrap_95": [
+        26.2179,
+        34.4231
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 51.75,
+          "mean_defect_total": 29.25,
+          "mean_delta_total": 22.5,
+          "mean_delta_normalized_100": 43.2692,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 51.75,
+          "mean_defect_total": 35.5,
+          "mean_delta_total": 16.25,
+          "mean_delta_normalized_100": 31.25,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 52.9167,
+          "mean_defect_total": 30.6667,
+          "mean_delta_total": 22.25,
+          "mean_delta_normalized_100": 42.7885,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 51.4167,
+          "mean_defect_total": 46.9167,
+          "mean_delta_total": 4.5,
+          "mean_delta_normalized_100": 8.6538,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 52.1667,
+          "mean_defect_total": 38.6667,
+          "mean_delta_total": 13.5,
+          "mean_delta_normalized_100": 25.9615,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 15.5,
+          "mean_defect": 10.9167,
+          "mean_delta": 4.5833
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 20.6,
+          "mean_defect": 14.9333,
+          "mean_delta": 5.6667
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 15.9,
+          "mean_defect": 10.35,
+          "mean_delta": 5.55
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 4.35,
+          "mean_defect": 2.55,
+          "mean_delta": 1.8
+        },
+        "item_02": {
+          "mean_clean": 3.65,
+          "mean_defect": 2.8167,
+          "mean_delta": 0.8333
+        },
+        "item_03": {
+          "mean_clean": 3.9833,
+          "mean_defect": 2.7333,
+          "mean_delta": 1.25
+        },
+        "item_04": {
+          "mean_clean": 3.2667,
+          "mean_defect": 3.0,
+          "mean_delta": 0.2667
+        },
+        "item_05": {
+          "mean_clean": 4.9667,
+          "mean_defect": 4.0,
+          "mean_delta": 0.9667
+        },
+        "item_06": {
+          "mean_clean": 4.35,
+          "mean_defect": 2.8667,
+          "mean_delta": 1.4833
+        },
+        "item_07": {
+          "mean_clean": 4.0333,
+          "mean_defect": 2.3167,
+          "mean_delta": 1.7167
+        },
+        "item_08": {
+          "mean_clean": 4.3833,
+          "mean_defect": 2.2,
+          "mean_delta": 2.1833
+        },
+        "item_09": {
+          "mean_clean": 3.6167,
+          "mean_defect": 2.9,
+          "mean_delta": 0.7167
+        },
+        "item_10": {
+          "mean_clean": 4.4333,
+          "mean_defect": 2.4167,
+          "mean_delta": 2.0167
+        },
+        "item_11": {
+          "mean_clean": 3.25,
+          "mean_defect": 3.05,
+          "mean_delta": 0.2
+        },
+        "item_12": {
+          "mean_clean": 3.45,
+          "mean_defect": 2.95,
+          "mean_delta": 0.5
+        },
+        "item_13": {
+          "mean_clean": 4.2667,
+          "mean_defect": 2.4,
+          "mean_delta": 1.8667
+        }
+      },
+      "mean_confidence": null,
+      "mean_latency_s": 29.8127,
+      "model": "opencode:opencode-go/subq-savant-1.4-free",
+      "label": "SubQ Savant 1.4 Free",
+      "provider_id": "opencode-go",
+      "model_id": "subq-savant-1.4-free",
+      "api": "text",
+      "role": "chat"
+    }
+  },
+  "caveat_tr": "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
+}

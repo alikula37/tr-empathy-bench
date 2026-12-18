@@ -1,0 +1,76 @@
+{
+  "version": "model_listesi_v1",
+  "description_tr": "OpenCode üzerinden çağrılan modeller. 'requested' kullanıcı isteğindeki dört modeldir; 'fallbacks' erişim engeli nedeniyle yürütülebilen yedeklerdir.",
+  "requested": [
+    "gemini_decision_1",
+    "jev_1_14",
+    "glm_5_3_flash",
+    "qwen3_8_flash"
+  ],
+  "fallbacks": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "models": [
+    {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_1",
+      "fallback_for": null
+    },
+    {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_2",
+      "fallback_for": null
+    },
+    {
+      "key": "glm_5_3_flash",
+      "label": "GLM 5.3 Flash",
+      "provider_id": "opencode-go",
+      "model_id": "glm-5.3-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_1",
+      "fallback_for": null
+    },
+    {
+      "key": "qwen3_8_flash",
+      "label": "Qwen3.8 Flash",
+      "provider_id": "opencode-go",
+      "model_id": "qwen3.8-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_2",
+      "fallback_for": null
+    },
+    {
+      "key": "jev_1_13_free",
+      "label": "Jev 1.13 Free",
+      "provider_id": "opencode",
+      "model_id": "jev-1.13-free",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "fallback_decision",
+      "fallback_for": "jev_1_14"
+    },
+    {
+      "key": "subq_savant_1_4_free",
+      "label": "SubQ Savant 1.4 Free",
+      "provider_id": "opencode-go",
+      "model_id": "subq-savant-1.4-free",
+      "api": "text",
+      "role": "chat",
+      "slot": "fallback_chat",
+      "fallback_for": "cheap_chat_1, cheap_chat_2"
+    }
+  ]
+}

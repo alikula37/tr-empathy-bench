@@ -1,0 +1,302 @@
+"""Satır düzeyi sonuçlardan özet, tablo ve çift analizi üretir."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from empathy_bench.data import DEFECT_LABELS_TR  # noqa: E402
+from empathy_bench.scoring import pairwise_detection, summarize_all  # noqa: E402
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def pct(value: float | None) -> str:
+    return "-" if value is None else f"{value * 100:.1f}%"
+
+
+def num(value: float | None, digits: int = 2) -> str:
+    return "-" if value is None else f"{value:.{digits}f}"
+
+
+def build_markdown(
+    summary: dict[str, Any],
+    status: dict[str, Any],
+    config: dict[str, Any],
+) -> str:
+    model_labels = {model["key"]: model["label"] for model in config["models"]}
+    model_by_key = {model["key"]: model for model in config["models"]}
+    lines: list[str] = []
+    lines.append("# Otomatik Sonuç Özeti")
+    lines.append("")
+    lines.append(
+        "> **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü "
+        "kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı "
+        "performansı veya insan hakem doğrulaması değildir."
+    )
+    lines.append("")
+    lines.append(f"- Üretim zamanı (UTC): {summary['generated_at']}")
+    lines.append(
+        f"- Çift sayısı: {summary['n_pairs']} / çağrı sayısı: {summary['dataset']['n_calls']}"
+    )
+    lines.append(f"- Çalıştırılan model sayısı: {summary['n_models']}")
+    lines.append("")
+
+    lines.append("## İstenen dört modelin erişim durumu")
+    lines.append("")
+    lines.append("| Anahtar | Model | Rol | Durum | Tamamlanan | Not |")
+    lines.append("|---|---|---|---|---:|---|")
+    models_status = status.get("models", {})
+    for key in config["requested"]:
+        entry = models_status.get(key, {})
+        meta = model_by_key[key]
+        note = entry.get("note_tr", "") or "-"
+        lines.append(
+            f"| `{key}` | {model_labels.get(key, key)} | "
+            f"{entry.get('role', meta['role'])} | "
+            f"`{entry.get('status', 'çalıştırılmadı')}` | "
+            f"{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)} | {note} |"
+        )
+    lines.append("")
+    if config.get("fallbacks"):
+        lines.append("## Erişilebilir yedek modeller")
+        lines.append("")
+        lines.append("| Anahtar | Model | Rol | Durum | Tamamlanan | Yerine |")
+        lines.append("|---|---|---|---|---:|---|")
+        for key in config["fallbacks"]:
+            entry = models_status.get(key, {})
+            meta = model_by_key[key]
+            lines.append(
+                f"| `{key}` | {model_labels.get(key, key)} | "
+                f"{entry.get('role', meta['role'])} | "
+                f"`{entry.get('status', 'çalıştırılmadı')}` | "
+                f"{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)} | "
+                f"{entry.get('fallback_for', meta.get('fallback_for') or '-')} |"
+            )
+        lines.append("")
+
+    lines.append("## Model karşılaştırması (EAS-T toplam puanı, 13-65)")
+    lines.append("")
+    lines.append(
+        "| Model | Rol | Çağrı | Algılanan çift | Oran | %95 Wilson GA | "
+        "Temiz ort. | Kusurlu ort. | Ort. fark | Normalize fark (0-100) | "
+        "Fark %95 GA |"
+    )
+    lines.append("|---|---|---:|---:|---:|---|---:|---:|---:|---:|---|")
+    for model in summary["by_model"].values():
+        ci = model.get("wilson_95") or [None, None]
+        dci = model.get("delta_total_bootstrap_95") or [None, None]
+        ci_text = f"{pct(ci[0])}–{pct(ci[1])}" if ci[0] is not None else "-"
+        dci_text = f"{num(dci[0])}–{num(dci[1])}" if dci[0] is not None else "-"
+        lines.append(
+            f"| {model['label']} | {model['role']} | {model['n_calls']} | "
+            f"{model['detected']}/{model['n_pairs']} | {pct(model['detection_rate'])} | "
+            f"{ci_text} | {num(model['mean_clean_total'])} | "
+            f"{num(model['mean_defect_total'])} | {num(model['mean_delta_total'])} | "
+            f"{num(model['mean_delta_normalized_100'])} | {dci_text} |"
+        )
+    lines.append("")
+
+    lines.append("## Kusur türüne göre algılama")
+    lines.append("")
+    header = (
+        "| Model | "
+        + " | ".join(f"{DEFECT_LABELS_TR.get(defect, defect)}" for defect in DEFECT_LABELS_TR)
+        + " |"
+    )
+    lines.append(header)
+    lines.append("|---|" + "---|" * len(DEFECT_LABELS_TR))
+    for model in summary["by_model"].values():
+        cells = []
+        for defect in DEFECT_LABELS_TR:
+            item = model["by_defect"].get(defect)
+            if item:
+                cells.append(
+                    f"{item['detected']}/{item['n_pairs']} ({pct(item['detection_rate'])})"
+                )
+            else:
+                cells.append("-")
+        lines.append(f"| {model['label']} | " + " | ".join(cells) + " |")
+    lines.append("")
+
+    lines.append("## Alt ölçek ortalamaları")
+    lines.append("")
+    lines.append("| Model | Alt ölçek | Temiz ort. | Kusurlu ort. | Ort. fark |")
+    lines.append("|---|---|---:|---:|---:|")
+    for model in summary["by_model"].values():
+        for subscale, item in model["by_subscale"].items():
+            lines.append(
+                f"| {model['label']} | {subscale} – {item['name_tr']} | "
+                f"{num(item['mean_clean'])} | {num(item['mean_defect'])} | "
+                f"{num(item['mean_delta'])} |"
+            )
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--rows",
+        type=Path,
+        default=ROOT / "docs" / "results" / "satir_duzeyi_v0.1.0.jsonl",
+    )
+    parser.add_argument(
+        "--status",
+        type=Path,
+        default=ROOT / "docs" / "results" / "model_durumu_v0.1.0.json",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=ROOT / "configs" / "models.json",
+    )
+    parser.add_argument(
+        "--dataset-manifest",
+        type=Path,
+        default=ROOT / "data" / "sentetik_cagri_ciftleri_v1_manifest.json",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=ROOT / "docs" / "results" / "ozet_v0.1.0.json",
+    )
+    parser.add_argument(
+        "--pairwise-out",
+        type=Path,
+        default=ROOT / "docs" / "results" / "cift_analizi_v0.1.0.jsonl",
+    )
+    parser.add_argument(
+        "--markdown-out",
+        type=Path,
+        default=ROOT / "docs" / "sonuclar" / "otomatik_ozet.md",
+    )
+    args = parser.parse_args()
+
+    rows = load_jsonl(args.rows)
+    if not rows:
+        raise SystemExit(f"Satır düzeyi sonuç bulunamadı: {args.rows}")
+    config = json.loads(args.config.read_text(encoding="utf-8"))
+    status = (
+        json.loads(args.status.read_text(encoding="utf-8"))
+        if args.status.exists()
+        else {"models": {}}
+    )
+    manifest = (
+        json.loads(args.dataset_manifest.read_text(encoding="utf-8"))
+        if args.dataset_manifest.exists()
+        else {}
+    )
+    model_meta = {model["key"]: model for model in config["models"]}
+    result = summarize_all(rows, model_meta=model_meta)
+
+    executed_models = sorted(result["by_model"])
+    unavailable_models = []
+    for key in config["requested"]:
+        entry = status.get("models", {}).get(key, {})
+        if entry.get("status") not in {"completed", "partial"} or key not in result["by_model"]:
+            unavailable_models.append(
+                {
+                    "key": key,
+                    "label": model_meta[key]["label"],
+                    "role": model_meta[key]["role"],
+                    "status": entry.get("status", "not_run"),
+                    "reason_code": entry.get("reason_code", ""),
+                    "note_tr": entry.get("note_tr", ""),
+                }
+            )
+
+    summary: dict[str, Any] = {
+        "schema": "tr_empathy_bench_ozet_v1",
+        "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "status": "sentetik_karsilastirma",
+        "valid_for_inference": False,
+        "n_pairs": result["n_pairs"],
+        "n_rows": result["n_rows"],
+        "n_models": result["n_models"],
+        "dataset": manifest,
+        "rubric": {
+            "version": "eas_t_transcript_v1",
+            "based_on": "Empati Değerlendirme Ölçeği (Malakcıoğlu, 2022)",
+            "doi": "10.14744/nci.2022.55649",
+            "pmc": "PMC9514084",
+            "status": "transkript uyarlaması; psikometrik doğrulaması yok",
+            "valid_for_inference": False,
+            "items": 13,
+            "scale": "1-5 Likert, ters madde yok",
+            "total_formula": "13 maddenin toplamı (13-65)",
+            "subscales": {
+                "SI": "Sosyal Etkileşim (4 madde)",
+                "CB": "Bilişsel Davranış (5 madde)",
+                "EI": "Duygusal Özdeşim (4 madde)",
+            },
+        },
+        "requested_models": config["requested"],
+        "fallback_models": config.get("fallbacks", []),
+        "executed_models": executed_models,
+        "unavailable_requested_models": unavailable_models,
+        "model_status": status.get("models", {}),
+        "method": {
+            "detection_rule": (
+                "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam "
+                "puanından büyükse kusur algılanmış sayılır (fark > 0). Ek eşikler: "
+                "fark >= 0.5 ve fark >= 1.0."
+            ),
+            "ci": (
+                "Algılama oranları için Wilson %95 güven aralığı; ortalama farklar için "
+                "2000 tekrarlı bootstrap %95 GA."
+            ),
+            "interval": "Çift düzeyinde karşılaştırma; aynı senaryoda temiz ve kusurlu çağrı.",
+        },
+        "model_disagreement": result["model_disagreement"],
+        "by_model": result["by_model"],
+        "caveat_tr": (
+            "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve "
+            "EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; "
+            "gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik "
+            "iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle "
+            "çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
+        ),
+    }
+    args.out.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    pairwise = pairwise_detection(rows)
+    write_jsonl(args.pairwise_out, pairwise)
+    args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
+    args.markdown_out.write_text(
+        build_markdown(summary, status, config),
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"Özet yazıldı: {args.out}")
+    print(f"Çift analizi yazıldı: {args.pairwise_out}")
+    print(f"Markdown tablolar yazıldı: {args.markdown_out}")
+    print("Çalıştırılan modeller:", ", ".join(executed_models))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
