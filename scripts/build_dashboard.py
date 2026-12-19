@@ -95,7 +95,7 @@ def render_model_table(summary: dict[str, Any]) -> str:
     for model in summary["by_model"].values():
         rows.append(
             "<tr>"
-            f"<td><strong>{esc(model['label'])}</strong><br><code>{esc(model['model'])}</code></td>"
+            f"<td><strong>{esc(model['label'])}</strong><br><code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code></td>"
             f"<td>{esc(model.get('role', '-'))}</td>"
             f"<td class='num'>{model['n_calls']}</td>"
             f"<td class='num'>{model['detected']}/{model['n_pairs']}</td>"
@@ -224,7 +224,7 @@ def render_dashboard(
         for label, value in kpis
     )
     executed_html = "".join(
-        f"<li>{esc(model['label'])} (<code>{esc(model['model'])}</code>)</li>"
+        f"<li>{esc(model['label'])} (<code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code>)</li>"
         for model in summary["by_model"].values()
     )
     unavailable_html = ""
