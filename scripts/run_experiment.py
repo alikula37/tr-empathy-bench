@@ -36,6 +36,13 @@ def now_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
+def _repo_relative(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -332,6 +339,11 @@ def main() -> int:
         type=Path,
         default=ROOT / "docs" / "results" / "model_durumu_v0.1.0.json",
     )
+    parser.add_argument(
+        "--status-version",
+        default="model_durumu_v1",
+        help="Durum dosyasının sürüm etiketi (v2 için model_durumu_v2).",
+    )
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--parse-retries", type=int, default=1)
     parser.add_argument("--chat-batch-size", type=int, default=8)
@@ -368,7 +380,9 @@ def main() -> int:
 
     existing_rows = load_jsonl(args.out_rows)
     rows_by_other = [row for row in existing_rows if row["model_key"] not in selected_keys]
-    rows_by_model: dict[str, list[dict]] = {key: [] for key in selected_keys}
+    rows_by_model: dict[str, list[dict]] = {
+        key: [row for row in existing_rows if row["model_key"] == key] for key in selected_keys
+    }
 
     existing_status: dict[str, Any] = {}
     if args.out_status.exists():
@@ -385,18 +399,22 @@ def main() -> int:
         model = model_map[model_key]
         started_at = now_iso()
         raw_path = args.out_raw_dir / f"{model_key}.jsonl"
-        completed = 0
+        done_ids = {row["task_id"] for row in rows_by_model[model_key]}
+        pending_tasks = [task for task in tasks if task["task_id"] not in done_ids]
+        completed = len(rows_by_model[model_key])
+        resumed = completed > 0
         status_entry: dict[str, Any] = {
             **model,
             "selected_in_run": True,
             "status": "running",
             "reason_code": "",
             "note_tr": "",
-            "completed_tasks": 0,
+            "completed_tasks": completed,
             "total_tasks": len(tasks),
             "started_at": started_at,
             "finished_at": "",
             "valid_for_inference": False,
+            "resumed": resumed,
         }
         try:
             if args.probe:
@@ -430,14 +448,25 @@ def main() -> int:
                     }
                 )
                 print(f"[{model_key}] DENEME: erişilebilir", flush=True)
+            elif not pending_tasks:
+                status_entry.update(
+                    {
+                        "status": "completed",
+                        "reason_code": "",
+                        "note_tr": "",
+                    }
+                )
+                print(
+                    f"[{model_key}] atlandı: {completed}/{len(tasks)} zaten tamamlanmış", flush=True
+                )
             else:
-                with raw_path.open("w", encoding="utf-8", newline="\n") as raw_handle:
+                with raw_path.open("a", encoding="utf-8", newline="\n") as raw_handle:
                     if model["api"] == "text" and args.chat_batch_size > 1:
                         chunk_size = args.chat_batch_size
                     else:
                         chunk_size = 1
-                    for chunk_start in range(0, len(tasks), chunk_size):
-                        chunk = tasks[chunk_start : chunk_start + chunk_size]
+                    for chunk_start in range(0, len(pending_tasks), chunk_size):
+                        chunk = pending_tasks[chunk_start : chunk_start + chunk_size]
                         chunk_results: list[tuple[dict, dict, float, int, int, float | None]] = []
                         raw_records: list[dict] = []
                         if model["api"] == "decisions":
@@ -567,6 +596,7 @@ def main() -> int:
                             rows_by_model[model_key].append(row)
                             completed += 1
                         for record in raw_records:
+                            record.setdefault("valid_for_inference", False)
                             raw_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                         raw_handle.flush()
                         checkpoint()
@@ -601,9 +631,11 @@ def main() -> int:
             raw_path.unlink()
 
     status_payload = {
-        "version": "model_durumu_v1",
+        "version": args.status_version,
         "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "valid_for_inference": False,
+        "dataset": _repo_relative(args.dataset),
+        "rubric": _repo_relative(args.rubric),
         "requested": config["requested"],
         "fallbacks": config["fallbacks"],
         "note_tr": (

@@ -13,18 +13,30 @@ yapısı ve kaynak künyesi şu makaleden alınmıştır:
   `rubrics/eas_t_transcript_v1.json` dosyaları yalnızca atıf yapılarak ve
   ticari olmayan amaçlarla kullanılabilir.
 
-## EAS-T transkript uyarlaması
+## EAS-T transkript uyarlaması (v1 ve v2)
 
-`rubrics/eas_t_transcript_v1.json` dosyası bu depo kapsamında üretilmiş bir
-transkript uyarlamasıdır. Özgün EDÖ bireylerin kendi empati eğilimlerini
-bildirdiği bir öz-bildirim ölçeğidir; EAS-T bağımsız bir çağrı merkezi
-değerlendirme aracı değildir, psikometrik doğrulaması yapılmamıştır ve
-yalnızca bu depodaki sentetik karşılaştırma deneyi için kullanılır.
+`rubrics/eas_t_transcript_v1.json` ve `rubrics/eas_t_transcript_v2.json` bu depo
+kapsamında üretilmiş transkript uyarlamalarıdır. Özgün EDÖ bireylerin kendi empati
+eğilimlerini bildirdiği bir öz-bildirim ölçeğidir; EAS-T bağımsız bir çağrı merkezi
+değerlendirme aracı değildir, psikometrik doğrulaması yapılmamıştır ve yalnızca bu
+depodaki sentetik/yarı-sentetik karşılaştırma düzeneği için kullanılır. v2, v1'in
+13 maddelik yapısını ve toplama formülünü korur; sıra alma (söz kesme, monolog)
+ve ASR hata toleransı kurallarını ekler. Her iki rubrik de EDÖ maddelerinden
+türediği için CC BY-NC 4.0 kapsamındadır ve `valid_for_inference: false` taşır.
 
-## Sentetik veri ve kod
+## Sentetik ve yarı-sentetik veri ile kod
 
 - `data/sentetik_cagri_ciftleri_v1.jsonl` ve manifest dosyası tamamen sentetik
-  şablonlardan üretilmiştir; gerçek çağrı, müşteri veya çalışan verisi
-  içermez.
+  şablonlardan üretilmiştir; gerçek çağrı, müşteri veya çalışan verisi içermez.
+- `data/gercekci_cagri_ciftleri_v2.jsonl`, manifesti ve
+  `data/seeds/v2_case_seeds.jsonl` dosyası, gerçek müşteri şikayeti
+  senaryolarından soyutlanarak bu depo için yazılmış özgün vaka tohumlarından
+  kural tabanlı diyalog, ASR gürültüsü ve gri alan kusur enjeksiyonuyla
+  üretilmiştir. Kayıtlar PII maskeli yer tutucular kullanır; gerçek kişi, çağrı,
+  müşteri veya şirket verisi içermez. Hiçbir üçüncü taraf veri kümesi
+  kullanılmamış veya dağıtılmamıştır. Veri ve etiketler kural tabanlıdır; insan
+  hakem doğrulaması yapılmamıştır ve `valid_for_inference: false` taşır.
+- v2 veri kümesi gerçek çağrı performansı, çalışan değerlendirmesi veya klinik
+  ölçüm amacıyla kullanılamaz.
 - Kaynak kodu MIT lisansı altındadır (`LICENSE`). Yukarıda belirtilen EDÖ
   kaynaklı rubrik dosyaları bu MIT lisansının kapsamı dışındadır.

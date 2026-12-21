@@ -1,0 +1,108 @@
+{
+  "version": "model_listesi_v2",
+  "description_tr": "v2 yarı-sentetik veri kümesi için model listesi. Ucuz sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine Hy4 flash ve MiMo-V2.6-Flash kullanılır. İstenen dört model 21 Aralık 2026'da 120/120 tamamlanmıştır; sonuçlar docs/results/ altında valid_for_inference: false ve insan doğrulaması olmadan tutulur.",
+  "dataset": "data/gercekci_cagri_ciftleri_v2.jsonl",
+  "rubric": "rubrics/eas_t_transcript_v2.json",
+  "status": "calistirildi",
+  "valid_for_inference": false,
+  "human_validation": false,
+  "requested": [
+    "gemini_decision_1",
+    "jev_1_14",
+    "hy4_flash",
+    "mimo_v2_6_flash"
+  ],
+  "fallbacks": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "run": {
+    "rows": "docs/results/satir_duzeyi_v0.2.0.jsonl",
+    "status": "docs/results/model_durumu_v0.2.0.json",
+    "summary": "docs/results/ozet_v0.2.0.json",
+    "pairwise": "docs/results/cift_analizi_v0.2.0.jsonl",
+    "raw_dir": "docs/results/raw_v0.2.0",
+    "generated_at": "2026-12-21T08:29:55+00:00",
+    "valid_for_inference": false
+  },
+  "models": [
+    {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_1",
+      "fallback_for": null,
+      "status": "calistirildi"
+    },
+    {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_2",
+      "fallback_for": null,
+      "status": "calistirildi"
+    },
+    {
+      "key": "hy4_flash",
+      "label": "Hy4 flash",
+      "provider_id": "opencode-go",
+      "model_id": "hy4-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_1",
+      "fallback_for": null,
+      "status": "calistirildi",
+      "replaces": "glm_5_3_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.07,
+        "output": 0.281,
+        "cache_read": 0.003
+      }
+    },
+    {
+      "key": "mimo_v2_6_flash",
+      "label": "MiMo-V2.6-Flash",
+      "provider_id": "opencode-go",
+      "model_id": "mimo-v2.6-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_2",
+      "fallback_for": null,
+      "status": "calistirildi",
+      "replaces": "qwen3_8_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.14,
+        "output": 0.28,
+        "cache_read": 0.0028
+      }
+    },
+    {
+      "key": "jev_1_13_free",
+      "label": "Jev 1.13 Free",
+      "provider_id": "opencode",
+      "model_id": "jev-1.13-free",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "fallback_decision",
+      "fallback_for": "jev_1_14",
+      "status": "calistirilmadi"
+    },
+    {
+      "key": "subq_savant_1_4_free",
+      "label": "SubQ Savant 1.4 Free",
+      "provider_id": "opencode-go",
+      "model_id": "subq-savant-1.4-free",
+      "api": "text",
+      "role": "chat",
+      "slot": "fallback_chat",
+      "fallback_for": "hy4_flash, mimo_v2_6_flash",
+      "status": "calistirilmadi"
+    }
+  ]
+}

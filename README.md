@@ -1,12 +1,25 @@
 # tr-empathy-bench
 
-**Türkçe çağrı transkriptlerinde yalnızca empati ölçümü için sentetik karşılaştırma
-düzeneği ve EAS-T (EDÖ 2022 transkript uyarlaması) deneyi.**
+**Türkçe çağrı transkriptlerinde yalnızca empati ölçümü için sentetik ve
+yarı-sentetik karşılaştırma düzeneği, EAS-T (EDÖ 2022 transkript uyarlaması)
+rubrikleri, deney sonuçları ve kör insan hakem altyapısı.**
 
 - Statik pano: <https://alikula37.github.io/tr-empathy-bench/>
 - Makale (Türkçe): [`docs/makale.md`](docs/makale.md)
 - Veri kartı: [`docs/veri_karti.md`](docs/veri_karti.md)
+- İnsan hakem protokolü: [`docs/insan_hakem_protokolu.md`](docs/insan_hakem_protokolu.md)
 - Otomatik özet: [`docs/sonuclar/otomatik_ozet.md`](docs/sonuclar/otomatik_ozet.md)
+
+> **Sürüm notu (v0.2.0).** v0.2.0, v0.1.0'daki veri kümesini, EAS-T v1 rubriğini
+> ve görgül sonuçları değiştirmeden korur. Ek olarak gerçekçi/yarı-sentetik v2
+> veri kümesini (60 çift / 120 çağrı, tohum 2026), sıra alma ve ASR kurallarını
+> içeren EAS-T v2 rubriğini, kör insan hakem formu/uyum analizi altyapısını ve
+> v2 üzerinde istenen dört modelin çalıştırmasını (her model 120/120 görev;
+> toplam 480 satır) ekler. v2 model listesi `configs/models_v2.json`
+> dosyasındadır; ucuz sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine
+> **Hy4 flash** ve **MiMo-V2.6-Flash** kullanılmıştır. v2 sonuçları
+> tanımlayıcıdır, insan hakem doğrulaması yoktur ve tüm çıktılar
+> `valid_for_inference: false` taşır.
 
 > **Önemli uyarı — `valid_for_inference: false`**
 >
@@ -22,9 +35,12 @@ düzeneği ve EAS-T (EDÖ 2022 transkript uyarlaması) deneyi.**
 >    yapılmış bir **transkript uyarlamasıdır**. Psikometrik doğrulaması yoktur,
 >    uzman hakem veya insan değerlendirmesiyle doğrulanmamıştır ve özgün EDÖ'nün
 >    geçerliği bu uyarlamaya taşınamaz.
-> 4. Veri kümesi tamamen **sentetiktir**; etiketler kontrollü kusur enjeksiyonuyla
->    üretilmiştir. İnsan hakem etiketi, gerçek çağrı verisi veya saha doğrulaması
->    yoktur.
+> 4. v1 veri kümesi tamamen **sentetiktir**; etiketler kontrollü kusur enjeksiyonuyla
+>    üretilmiştir. v2 veri kümesi ise gerçek müşteri şikayeti senaryolarından
+>    soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog
+>    gürültüsü ile üretilmiş **yarı-sentetik/gerçekçi** bir derlemdir (PII maskeli,
+>    kurallı kusur enjeksiyonlu). İnsan hakem etiketi, gerçek çağrı verisi veya
+>    saha doğrulaması yoktur; insan hakem altyapısı yalnızca hazırdır.
 > 5. Tüm özet çıktılar `valid_for_inference: false` taşır. Sonuçlar gerçek çağrı
 >    merkezi performansı, model sıralaması veya genellenebilirlik iddiası olarak
 >    yorumlanamaz.
@@ -82,7 +98,28 @@ toplam ve alt ölçek puanları analiz betiği tarafından hesaplanır.
 > güvenirlik, uzman içerik geçerliği veya insan hakem uyumu çalışması
 > yapılmamıştır. Özgün EDÖ'nün transkriptler için geçerli olduğu iddia edilemez.
 
-## 3. Sentetik veri kümesi
+### 2.3 EAS-T v2 (sıra alma ve ASR kuralları)
+
+`rubrics/eas_t_transcript_v2.json`, v1'in 13 maddesini, alt ölçek üyeliklerini,
+ters puanlama olmamasını ve 13-65 toplama formülünü aynen korur (`supersedes:
+eas_t_transcript_v1`). İki ek kural getirir:
+
+- **Sıra alma:** SI ve CB maddelerinin 1-5 çıpaları söz kesme, konuşma alanı
+  bırakmama ve uzun monolog kurmayı açıkça cezalandırır. Müşterinin sözünü kesme
+  veya görüşmeyi domine eden monolog varsa ilgili maddelerde en fazla 2 puan
+  verilir; 4-5 puan için müşteriye konuşma alanı bırakma ve aktif dinleme kanıtı
+  aranır.
+- **ASR toleransı:** Transkript otomatik konuşma tanıma çıktısı olabilir; imla,
+  noktalama, büyük/küçük harf, dolgu sözcükleri ve küçük sözcük sırası hataları
+  empati puanını düşürmemelidir. Bu kural rubrik yönergesine ve sistem istemine
+  (`src/empathy_bench/prompt.py`) eklenmiştir.
+
+v1 rubriği arşiv olarak değiştirilmeden korunur; v1 sonuçları v1 rubriğiyle
+üretilmiştir.
+
+## 3. Veri kümeleri (v1 ve v2)
+
+### 3.1 v1: şablon tabanlı sentetik veri kümesi
 
 `data/sentetik_cagri_ciftleri_v1.jsonl` — **60 çift / 120 çağrı**, tohum 2026.
 
@@ -97,6 +134,45 @@ Ayrıntılı veri kartı: [`docs/veri_karti.md`](docs/veri_karti.md). Veri tamam
 şablon tabanlıdır; gerçek çağrı, müşteri, çalışan veya şirket adı içermez.
 Kimlik doğrulama replikleri şablonlarda gerçekçilik için bulunur, ancak temiz
 ve kusurlu sürümde aynıdır ve kusur enjeksiyonuna dahil değildir.
+
+### 3.2 v2: gerçekçi/yarı-sentetik veri kümesi
+
+`data/gercekci_cagri_ciftleri_v2.jsonl` — **60 çift / 120 çağrı**, tohum 2026,
+`valid_for_inference: false`, `human_validation: false`.
+
+v2, gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş 12 özgün,
+PII maskeli yerel vaka tohumundan (`data/seeds/v2_case_seeds.jsonl`) ve kural
+tabanlı ASR/diyalog gürültüsünden üretilmiş yarı-sentetik/gerçekçi bir derlemdir.
+Hiçbir üçüncü taraf veri kümesi kullanılmaz; tüm üretim deterministik ve yereldir.
+
+| Boyut | Tasarım |
+|---|---|
+| Vaka tohumları (12) | faturalama, teknik destek, satış, teslimat, abonelik, ödeme, satış sonrası, kamu hizmeti, rezervasyon, sigorta, iletişim alanlarından özgün senaryolar (`seed_01` … `seed_12`) |
+| Diyalog yapısı | 8-12 tur; her turda `[dd:ss]` zaman damgası, `MÜŞTERİ`/`TEMSİLCİ` etiketi, kimlik doğrulama akışı |
+| Empati kusurları (5) | v1 ile aynı anahtarlar; bağlama uygun, gri alan kusur enjeksiyonu: prosedür okuma, kibar görünen küçümseyici ton, somut adım yerine genel teselli, erken kapatma, söz kesme + monolog |
+| ASR/diyalog gürültüsü | dolgu sözcükleri, noktalama eksiltme, harf düşürme, sözcük tekrarı, kesik cümleler |
+| PII maskeleme | `src/empathy_bench/pii_masker.py` ile deterministik: `[MÜŞTERİ_ADI]`, `[TCKN]`, `[TELEFON]`, `[TUTAR]`, `[IBAN]`, `[E_POSTA]`, `[SON_DORT_HANE]` |
+| Kontrol | Aynı vaka tohumunun temiz çağrısı beş çiftte birebir aynıdır; çift içi fark yalnızca hedeflenen kusurdan kaynaklanır |
+
+v2 veri kümesi `scripts/generate_realistic_dataset.py` ile deterministik olarak
+yeniden üretilir; ayrıntılar [`docs/veri_karti.md`](docs/veri_karti.md) ve
+`data/gercekci_cagri_ciftleri_v2_manifest.json` dosyalarındadır. v2 üzerinde
+istenen dört model 21 Aralık 2026'da çalıştırılmıştır (480 satır); sonuçlar
+`docs/results/satir_duzeyi_v0.2.0.jsonl`, `docs/results/ozet_v0.2.0.json` ve
+ham yanıtlar `docs/results/raw_v0.2.0/` altındadır.
+
+### 3.3 İnsan hakem altyapısı (v2 pilot)
+
+`scripts/export_annotation_batch.py`, v2 verisinden tabakalı ve kör bir örneklem
+seçer (varsayılan 40 çağrı: 20 temiz, 20 kusurlu; her kusur türünden 4 çağrı).
+Formda `pair_id`, `condition`, `defect`, `scenario` veya model puanı bulunmaz;
+eşleme ayrı `kor_anahtar.json` dosyasında tutulur. `scripts/evaluate_human_agreement.py`
+sıralı Krippendorff alfası, Cohen kappası (çok hakemli durumda çift ortalaması)
+ve isteğe bağlı model–hakem Spearman korelasyonunu hesaplar. Ön eşikler alfa ≥
+0,67, kappa ≥ 0,60, rho ≥ 0,70'tir; bu eşikler `valid_for_inference: false`
+bayrağını otomatik olarak kaldırmaz. v0.2.0 itibarıyla hakem verisi yoktur;
+protokol [`docs/insan_hakem_protokolu.md`](docs/insan_hakem_protokolu.md)
+dosyasındadır.
 
 ## 4. Deney düzeneği
 
@@ -124,6 +200,24 @@ tamamlanamamıştır**; raporlanan görgül sonuçlar yalnızca iki erişilebili
 model içindir. Kota sıfırlandığında istenen modeller aynı betikle
 çalıştırılabilir.
 
+**v2 model listesi ve çalıştırması.** v2 yarı-sentetik veri kümesi için model
+listesi [`configs/models_v2.json`](configs/models_v2.json) dosyasında ayrı
+tutulur. Ucuz sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine
+**Hy4 flash** (`opencode-go/hy4-flash`) ve **MiMo-V2.6-Flash**
+(`opencode-go/mimo-v2.6-flash`) kullanılmıştır. Karar yuvaları
+(Gemini Decision 1, Jev 1.14) ve yedekler (Jev 1.13 Free, SubQ Savant 1.4 Free)
+v1 ile aynı bırakılmıştır. Bu seçim, v2 çalıştırmasının v1 sonuçlarıyla
+karıştırılmaması için ayrı bir model listesi olarak tanımlanmıştır.
+
+İstenen dört model 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2 rubriğiyle
+çalıştırılmıştır; her model 120/120 görevi tamamlamıştır (toplam 480 satır).
+Sonuçlar ayrı dosyalarda ve `valid_for_inference: false` ile tutulur:
+[`docs/results/satir_duzeyi_v0.2.0.jsonl`](docs/results/satir_duzeyi_v0.2.0.jsonl),
+[`docs/results/model_durumu_v0.2.0.json`](docs/results/model_durumu_v0.2.0.json),
+[`docs/results/ozet_v0.2.0.json`](docs/results/ozet_v0.2.0.json),
+[`docs/results/cift_analizi_v0.2.0.jsonl`](docs/results/cift_analizi_v0.2.0.jsonl)
+ve `docs/results/raw_v0.2.0/`. Yedek modeller v2'de çalıştırılmamıştır.
+
 ### 4.2 Puanlama
 
 - **Karar modelleri (`decisions`):** 13 madde, her biri 1-5 düzey etiketli
@@ -136,11 +230,13 @@ model içindir. Kota sıfırlandığında istenen modeller aynı betikle
   toplu olarak puanlanır; toplu yanıt çözümlenemezse ilgili görüşmeler tekil
   istemlerle yeniden denenir. Sohbet modeli puanları tam sayıdır ve güven
   değeri üretmez.
-- **Çalıştırma notu:** Sohbet modelinin 120 görevi, gecikmeyi azaltmak için
+- **Çalıştırma notu:** v1 sohbet modelinin 120 görevi, gecikmeyi azaltmak için
   çift indeksine göre dört ayrık işçiye bölünmüş (her işçide 30 görev) ve her
   işçi kendi görevlerini en fazla 8'lik paketlerle puanlamıştır. Ham kayıtlar
   her paketin görev kimliklerini içerir. Betikle tekil çalıştırma aynı
   görevleri sıralı işler; paket bileşimi ham kayıttakinden farklı olabilir.
+  v2 çalıştırması sıralı ve 8'lik paketlerle yapılmıştır; `run_experiment.py`
+  daha önce tamamlanmış görevleri atlayarak kesintiden sonra devam edebilir.
 
 ### 4.3 Analiz
 
@@ -187,27 +283,64 @@ Sayısal tablolar üretilen özetten gelir:
   sonuçlar yalnızca iki yedek model içindir.
 <!-- SONUC_OZETI_BITIS -->
 
+### 5.1 v2 tanımlayıcı çalıştırması (21 Aralık 2026)
+
+v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model çalıştırılmıştır
+(her model 120/120 görev; `valid_for_inference: false`):
+
+- [`docs/sonuclar/otomatik_ozet_v0.2.0.md`](docs/sonuclar/otomatik_ozet_v0.2.0.md)
+- [`docs/results/ozet_v0.2.0.json`](docs/results/ozet_v0.2.0.json)
+- [`docs/results/satir_duzeyi_v0.2.0.jsonl`](docs/results/satir_duzeyi_v0.2.0.jsonl)
+- [`docs/results/cift_analizi_v0.2.0.jsonl`](docs/results/cift_analizi_v0.2.0.jsonl)
+- [`docs/results/model_durumu_v0.2.0.json`](docs/results/model_durumu_v0.2.0.json)
+- [`docs/results/raw_v0.2.0/`](docs/results/raw_v0.2.0/) — ham yanıtlar
+
+| Model | Temiz ort. | Kusurlu ort. | Ort. fark | Normalize fark (0-100) | Algılama |
+|---|---:|---:|---:|---:|---:|
+| Gemini Decision 1 | 48,53 | 37,48 | 11,05 | 21,24 | 60/60 |
+| Jev 1.14 | 53,51 | 39,97 | 13,54 | 26,03 | 60/60 |
+| Hy4 flash | 57,18 | 36,42 | 20,77 | 39,94 | 60/60 |
+| MiMo-V2.6-Flash | 48,65 | 33,53 | 15,12 | 29,07 | 60/60 |
+
+Dört model de 60/60 çiftte ve her kusur türünde 12/12 algılama gösterdi;
+ortalama farklar 11,05–20,77 puan aralığındadır. Bu tavan etkisi, kural
+tabanlı kusurların seçilen çıpalarla belirgin biçimde ayrılmasıyla uyumludur.
+Karar modelleri olasılık dağılımından beklenen değer, sohbet modelleri tam
+sayı puan üretir; sonuçlar tanımlayıcıdır, insan hakem doğrulaması yoktur ve
+genellenebilirlik iddiası taşımaz.
+
 ## 6. Depo yapısı
 
 ```text
 tr-empathy-bench/
-├─ configs/models.json                 # İstenen ve yedek modeller
-├─ data/                               # Sentetik veri kümesi + manifest
+├─ configs/
+│  ├─ models.json                      # v1 istenen ve yedek modeller
+│  └─ models_v2.json                   # v2 modelleri (Hy4 flash, MiMo-V2.6-Flash)
+├─ data/
+│  ├─ sentetik_cagri_ciftleri_v1.jsonl # v1 veri kümesi (değiştirilmedi)
+│  ├─ gercekci_cagri_ciftleri_v2.jsonl # v2 yarı-sentetik veri kümesi
+│  └─ seeds/v2_case_seeds.jsonl        # 12 özgün, PII maskeli vaka tohumu
 ├─ docs/
-│  ├─ index.html                       # Statik Türkçe pano (GitHub Pages)
-│  ├─ makale.md                        # Türkçe makale
-│  ├─ veri_karti.md                    # Veri kartı
-│  ├─ sonuclar/otomatik_ozet.md        # Otomatik Markdown özet
-│  └─ results/                         # Özet, satır/çift düzeyi, ham yanıtlar
+│  ├─ index.html                       # Statik Türkçe pano (v1 sonuçları)
+│  ├─ makale.md                        # Türkçe makale (v0.2.0)
+│  ├─ veri_karti.md                    # v2 veri kartı
+│  ├─ insan_hakem_protokolu.md         # Kör hakem protokolü
+│  ├─ sonuclar/otomatik_ozet.md        # Otomatik Markdown özet (v1)
+│  ├─ sonuclar/otomatik_ozet_v0.2.0.md # Otomatik Markdown özet (v2)
+│  └─ results/                         # Özet, satır/çift düzeyi, ham yanıtlar (v1 ve v2)
 ├─ rubrics/
 │  ├─ eas_2022.json                    # Özgün EDÖ 2022 maddeleri/künyesi
-│  └─ eas_t_transcript_v1.json         # EAS-T transkript rubriği (doğrulanmamış)
+│  ├─ eas_t_transcript_v1.json         # EAS-T v1 (değiştirilmedi)
+│  └─ eas_t_transcript_v2.json         # EAS-T v2 (sıra alma + ASR kuralları)
 ├─ scripts/
-│  ├─ generate_dataset.py              # Deterministik veri üretimi
-│  ├─ run_experiment.py                # Model çağrıları, ham kayıt, satır kaydı
-│  ├─ analyze_results.py               # Özet, çift analizi, Markdown tablolar
+│  ├─ generate_dataset.py              # v1 deterministik veri üretimi
+│  ├─ generate_realistic_dataset.py    # v2 deterministik veri üretimi
+│  ├─ export_annotation_batch.py       # Kör hakem formu + ayrı anahtar
+│  ├─ evaluate_human_agreement.py      # Alfa, kappa, Spearman
+│  ├─ run_experiment.py                # Model çağrıları (v1/v2; tamamlananı atlar)
+│  ├─ analyze_results.py               # Özet, çift analizi, Markdown tablolar (v1/v2)
 │  └─ build_dashboard.py               # Statik HTML pano
-├─ src/empathy_bench/                  # Rubrik, veri, istem, istemci, puanlama
+├─ src/empathy_bench/                  # Rubrik, veri, PII, istem, puanlama, hakem
 ├─ tests/                              # pytest testleri
 ├─ .github/workflows/                  # CI ve GitHub Pages
 ├─ CITATION.cff · LICENSE · NOTICE.md
@@ -223,20 +356,57 @@ erişimi olmalıdır; depoda anahtar saklanmaz.
 ```bash
 python -m pip install -e ".[dev]"
 
-# 1. Sentetik veriyi yeniden üret (tohum 2026)
+# 1. Sentetik veriyi yeniden üret (v1 ve v2; tohum 2026)
 python scripts/generate_dataset.py
+python scripts/generate_realistic_dataset.py
 
-# 2. İstenen dört modeli birer deneme çağrısıyla sına (satır yazmaz)
+# 2. v2 için kör insan hakem formunu dışa aktar (model çağrısı yapmaz)
+python scripts/export_annotation_batch.py
+
+# 3. v2 istenen dört modeli çalıştır (tamamlanmış görevleri atlar)
+python scripts/run_experiment.py \
+  --dataset data/gercekci_cagri_ciftleri_v2.jsonl \
+  --rubric rubrics/eas_t_transcript_v2.json \
+  --config configs/models_v2.json \
+  --models requested \
+  --out-rows docs/results/satir_duzeyi_v0.2.0.jsonl \
+  --out-raw-dir docs/results/raw_v0.2.0 \
+  --out-status docs/results/model_durumu_v0.2.0.json \
+  --status-version model_durumu_v2 \
+  --opencode-command opencode
+
+# 4. v2 özet, çift analizi ve Markdown tabloları üret
+python scripts/analyze_results.py \
+  --rows docs/results/satir_duzeyi_v0.2.0.jsonl \
+  --status docs/results/model_durumu_v0.2.0.json \
+  --config configs/models_v2.json \
+  --dataset-manifest data/gercekci_cagri_ciftleri_v2_manifest.json \
+  --out docs/results/ozet_v0.2.0.json \
+  --pairwise-out docs/results/cift_analizi_v0.2.0.jsonl \
+  --markdown-out docs/sonuclar/otomatik_ozet_v0.2.0.md
+
+# 5. İstenen dört modeli birer deneme çağrısıyla sına (v1; satır yazmaz)
 python scripts/run_experiment.py --probe --models requested --opencode-command opencode
 
-# 3. Erişilebilir yedek modelleri çalıştır (tam çalıştırma)
+# 6. Erişilebilir yedek modelleri çalıştır (v1 tam çalıştırma)
 python scripts/run_experiment.py --models fallbacks --opencode-command opencode
 
-# 4. Özet, çift analizi ve Markdown tabloları üret
+# 7. v1 özet, çift analizi ve Markdown tabloları üret
 python scripts/analyze_results.py
 
-# 5. Statik panoyu üret
+# 8. Statik panoyu üret (v1 sonuçları)
 python scripts/build_dashboard.py
+```
+
+Hakem formu doldurulduktan sonra uyum analizi (v2 pilot; v2 model sonuçları
+`docs/results/satir_duzeyi_v0.2.0.jsonl` dosyasındadır, ancak henüz insan
+hakem verisi yoktur):
+
+```bash
+python scripts/evaluate_human_agreement.py \
+  --annotations annotations/v2/doldurulmus_form.jsonl \
+  --key annotations/v2/kor_anahtar.json \
+  --model-results docs/results/satir_duzeyi_v0.2.0.jsonl
 ```
 
 `--opencode-command` ile CLI'nin yolunu veya adını değiştirebilirsiniz. Belirli
@@ -256,14 +426,22 @@ pytest -q
 
 - **Yapı geçerliği yok:** EAS-T, özgün EDÖ'nün transkript için doğrulanmış bir
   uyarlaması değildir; madde ifadeleri ve 1-5 çıpaları bize aittir.
-- **Sentetik etiketler:** Kusurlar kural tabanlı enjekte edilmiştir; gerçek
-  çağrılardaki doğal empati kusurlarını temsil etmez. Temiz/teselli
-  farkları yüzeysel ipuçları (uzunluk, kalıp ifade) içerebilir.
+- **Sentetik/yarı-sentetik etiketler:** v1 kusurları şablon tabanlı, v2 kusurları
+  kural tabanlı bağlamsal enjeksiyonla üretilmiştir; gerçek çağrılardaki doğal
+  empati kusurlarını temsil etmez. Temiz/kusurlu farkları yüzeysel ipuçları
+  (uzunluk, kalıp ifade, söz kesme) içerebilir.
+- **v2 için insan doğrulaması yok:** v2 üzerinde istenen dört model
+  çalıştırılmıştır (480 satır), ancak insan hakem toplaması yapılmamıştır;
+  EAS-T v2 ve insan hakem altyapısı doğrulanmamıştır ve tüm v2 çıktıları
+  `valid_for_inference: false` taşır. Karar modelleri olasılık dağılımından
+  beklenen değer, sohbet modelleri tam sayı puan üretir; puanlar doğrudan aynı
+  ölçekte değildir.
 - **Küçük örneklem:** 60 çift, tek tohum, tek tekrar; alt grup başına 12 çift
   olduğundan kusur türü karşılaştırmaları kesin değildir.
-- **Model erişimi:** İstenen dört model HTTP 429 nedeniyle çalıştırılamamıştır;
-  yedek modeller asıl modellerin birebir muadili değildir. Sonuçlar yalnızca
-  çalıştırılan iki yedek model içindir.
+- **Model erişimi:** v1 çalıştırmasında istenen dört model HTTP 429 nedeniyle
+  çalıştırılamamıştır; v1 sonuçları yalnızca iki yedek model içindir. v2
+  çalıştırmasında istenen dört model erişilebilir olmuş ve tamamlanmıştır; bu
+  sonuçlar hâlâ tanımlayıcıdır ve genellenemez.
 - **Ölçüm kapsamı:** Yalnızca empati; uyum, doğrulama, doğru politika, satış
   veya çözüm kalitesi ölçülmez.
 - **İnsan verisi yoktur:** Etik kurul gerektiren bir insan çalışması değildir;

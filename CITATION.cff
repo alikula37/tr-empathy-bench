@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Bu yazılımı veya makaleyi kullanırsanız lütfen aşağıdaki künyeyi atıf yapınız."
 type: software
 title: "tr-empathy-bench: Türkçe çağrı transkriptlerinde EAS-T empati ölçümü"
-version: 0.1.0
-date-released: "2026-12-18"
+version: 0.2.0
+date-released: "2026-12-20"
 authors:
   - name: "alikula37"
 repository-code: "https://github.com/alikula37/tr-empathy-bench"
@@ -20,5 +20,8 @@ keywords:
 abstract: >-
   Türkçe çağrı transkriptlerinde yalnızca empati düzeyini ölçmek üzere
   Malakcıoğlu (2022) EDÖ'sünün 13 maddelik yapısından türetilmiş, psikometrik
-  doğrulaması olmayan EAS-T transkript uyarlaması ve 60 sentetik çiftlik
-  kontrollü karşılaştırma. Tüm sonuçlar valid_for_inference: false taşır.
+  doğrulaması olmayan EAS-T transkript uyarlaması (v1 ve sıra alma/ASR kurallı
+  v2), 60 sentetik çiftlik v1 karşılaştırması, 12 özgün vaka tohumundan üretilen
+  60 yarı-sentetik çiftlik v2 derlemi ve kör insan hakem altyapısı. v2 için model
+  sonucu veya insan hakem verisi yoktur. Tüm çıktılar valid_for_inference: false
+  taşır.

@@ -1,0 +1,112 @@
+{
+  "version": "model_durumu_v2",
+  "generated_at": "2026-12-21T08:29:55+00:00",
+  "valid_for_inference": false,
+  "dataset": "data/gercekci_cagri_ciftleri_v2.jsonl",
+  "rubric": "rubrics/eas_t_transcript_v2.json",
+  "requested": [
+    "gemini_decision_1",
+    "jev_1_14",
+    "hy4_flash",
+    "mimo_v2_6_flash"
+  ],
+  "fallbacks": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "note_tr": "Durum kaydı yalnızca çağrı erişimini ve çalıştırma sonucunu belgeler; kota engelleri nedeniyle istenen modellerin bir kısmı çalıştırılamamış olabilir.",
+  "models": {
+    "gemini_decision_1": {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_1",
+      "fallback_for": null,
+      "status": "completed",
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:15:27+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "jev_1_14": {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_2",
+      "fallback_for": null,
+      "status": "completed",
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:15:27+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "hy4_flash": {
+      "key": "hy4_flash",
+      "label": "Hy4 flash",
+      "provider_id": "opencode-go",
+      "model_id": "hy4-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_1",
+      "fallback_for": null,
+      "status": "completed",
+      "replaces": "glm_5_3_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.07,
+        "output": 0.281,
+        "cache_read": 0.003
+      },
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:33:41+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "mimo_v2_6_flash": {
+      "key": "mimo_v2_6_flash",
+      "label": "MiMo-V2.6-Flash",
+      "provider_id": "opencode-go",
+      "model_id": "mimo-v2.6-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_2",
+      "fallback_for": null,
+      "status": "completed",
+      "replaces": "qwen3_8_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.14,
+        "output": 0.28,
+        "cache_read": 0.0028
+      },
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:33:41+00:00",
+      "finished_at": "2026-12-21T08:29:55+00:00",
+      "valid_for_inference": false,
+      "resumed": false
+    }
+  }
+}

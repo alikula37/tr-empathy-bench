@@ -10,23 +10,32 @@ SYSTEM_PROMPT_TR = (
     "Sen Türkçe çağrı transkriptlerinde empati puanlaması yapan bir değerlendiricisin. "
     "Yalnızca EAS-T maddelerini puanlarsın. Kanıt yoksa düşük puan verirsin; "
     "boş teselli, abartılı vaat ve ezberlenmiş nezaket ifadeleri tek başına yüksek puan getirmez. "
+    "Transkript otomatik konuşma tanıma (ASR) çıktısı olabilir; imla, noktalama, büyük/küçük harf "
+    "ve dolgu sözcükleri empati puanını düşürmez, anlamı ve sözlü edimi değerlendirirsin. "
     "Müşterinin korunan özelliklerini tahmin etmezsin. Yalnızca JSON döndürürsün."
 )
 
 SPEAKERS = {"customer": "MÜŞTERİ", "agent": "AJAN"}
 
 
+def _turn_field(turn: dict | object, name: str, default: object = None) -> object:
+    if isinstance(turn, dict):
+        return turn.get(name, default)
+    return getattr(turn, name, default)
+
+
 def format_transcript(turns: list[dict] | list[object]) -> str:
     lines: list[str] = []
     for turn in turns:
-        if isinstance(turn, dict):
-            role = str(turn.get("role", ""))
-            text = str(turn.get("text", ""))
+        role = str(_turn_field(turn, "role", "") or "")
+        text = str(_turn_field(turn, "text", "") or "")
+        timestamp = _turn_field(turn, "timestamp")
+        speaker_override = _turn_field(turn, "speaker")
+        speaker = str(speaker_override) if speaker_override else SPEAKERS.get(role, role.upper())
+        if timestamp:
+            lines.append(f"[{timestamp}] {speaker}: {text}")
         else:
-            role = str(getattr(turn, "role", ""))
-            text = str(getattr(turn, "text", ""))
-        speaker = SPEAKERS.get(role, role.upper())
-        lines.append(f"{speaker}: {text}")
+            lines.append(f"{speaker}: {text}")
     return "\n".join(lines)
 
 

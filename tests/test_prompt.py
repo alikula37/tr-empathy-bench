@@ -4,7 +4,12 @@ import json
 from pathlib import Path
 
 from empathy_bench.eas import load_rubric
-from empathy_bench.prompt import build_chat_batch_prompt, build_decision_payload
+from empathy_bench.prompt import (
+    SYSTEM_PROMPT_TR,
+    build_chat_batch_prompt,
+    build_decision_payload,
+    format_transcript,
+)
 from empathy_bench.scoring import parse_chat_batch_response
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +52,38 @@ def test_decision_payload_has_13_score_questions() -> None:
         "5",
     ]
     assert payload["input"][0]["type"] == "text"
+
+
+def test_system_prompt_has_asr_tolerance() -> None:
+    assert "ASR" in SYSTEM_PROMPT_TR
+    assert "imla" in SYSTEM_PROMPT_TR.lower()
+    assert "noktalama" in SYSTEM_PROMPT_TR.lower()
+
+
+def test_format_transcript_supports_timestamps_and_speaker() -> None:
+    transcript = format_transcript(
+        [
+            {
+                "timestamp": "00:12",
+                "speaker": "MÜŞTERİ",
+                "role": "customer",
+                "text": "merhaba",
+            },
+            {"timestamp": "00:18", "role": "agent", "text": "buyurun"},
+        ]
+    )
+    assert transcript == "[00:12] MÜŞTERİ: merhaba\n[00:18] AJAN: buyurun"
+    assert format_transcript([{"role": "customer", "text": "eski biçim"}]) == (
+        "MÜŞTERİ: eski biçim"
+    )
+
+
+def test_v2_rubric_prompt_mentions_turn_taking() -> None:
+    rubric = load_rubric(ROOT / "rubrics" / "eas_t_transcript_v2.json")
+    prompt = build_chat_batch_prompt(rubric, [("ornek", "MÜŞTERİ: merhaba")])
+    assert "sözünü kes" in prompt.lower()
+    assert "monolog" in prompt.lower()
+    assert "ASR" in prompt
 
 
 def test_parse_chat_batch_response() -> None:

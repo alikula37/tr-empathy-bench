@@ -46,14 +46,23 @@ def build_markdown(
 ) -> str:
     model_labels = {model["key"]: model["label"] for model in config["models"]}
     model_by_key = {model["key"]: model for model in config["models"]}
+    semi_synthetic = bool(summary.get("dataset", {}).get("semi_synthetic"))
+    defect_labels = summary.get("dataset", {}).get("defect_labels_tr") or DEFECT_LABELS_TR
     lines: list[str] = []
     lines.append("# Otomatik Sonuç Özeti")
     lines.append("")
-    lines.append(
-        "> **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü "
-        "kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı "
-        "performansı veya insan hakem doğrulaması değildir."
-    )
+    if semi_synthetic:
+        lines.append(
+            "> **Uyarı:** `valid_for_inference: false`. Bu tablolar yarı-sentetik, kurallı "
+            "gri alan kusur enjeksiyonlu çağrı çiftleriyle ve EAS-T v2 ile üretilmiştir; "
+            "gerçek çağrı performansı veya insan hakem doğrulaması değildir."
+        )
+    else:
+        lines.append(
+            "> **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü "
+            "kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı "
+            "performansı veya insan hakem doğrulaması değildir."
+        )
     lines.append("")
     lines.append(f"- Üretim zamanı (UTC): {summary['generated_at']}")
     lines.append(
@@ -121,7 +130,7 @@ def build_markdown(
     lines.append("")
     header = (
         "| Model | "
-        + " | ".join(f"{DEFECT_LABELS_TR.get(defect, defect)}" for defect in DEFECT_LABELS_TR)
+        + " | ".join(f"{defect_labels.get(defect, defect)}" for defect in DEFECT_LABELS_TR)
         + " |"
     )
     lines.append(header)
@@ -226,21 +235,45 @@ def main() -> int:
                 }
             )
 
+    semi_synthetic = bool(manifest.get("semi_synthetic"))
+    rubric_version = "eas_t_transcript_v2" if semi_synthetic else "eas_t_transcript_v1"
+    rubric_status = (
+        "v2 altyapı sürümü; psikometrik doğrulaması ve insan hakem doğrulaması yapılmamıştır"
+        if semi_synthetic
+        else "transkript uyarlaması; psikometrik doğrulaması yok"
+    )
+    summary_status = "yarisentetik_karsilastirma" if semi_synthetic else "sentetik_karsilastirma"
+    schema = "tr_empathy_bench_ozet_v2" if semi_synthetic else "tr_empathy_bench_ozet_v1"
+    if semi_synthetic:
+        caveat_tr = (
+            "Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı "
+            "çiftlerine ve EAS-T v2'ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı "
+            "merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. "
+            "Sonuçlar dört planlanan modelin tamamı için geçerlidir."
+        )
+    else:
+        caveat_tr = (
+            "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve "
+            "EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; "
+            "gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik "
+            "iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle "
+            "çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
+        )
     summary: dict[str, Any] = {
-        "schema": "tr_empathy_bench_ozet_v1",
+        "schema": schema,
         "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
-        "status": "sentetik_karsilastirma",
+        "status": summary_status,
         "valid_for_inference": False,
         "n_pairs": result["n_pairs"],
         "n_rows": result["n_rows"],
         "n_models": result["n_models"],
         "dataset": manifest,
         "rubric": {
-            "version": "eas_t_transcript_v1",
+            "version": rubric_version,
             "based_on": "Empati Değerlendirme Ölçeği (Malakcıoğlu, 2022)",
             "doi": "10.14744/nci.2022.55649",
             "pmc": "PMC9514084",
-            "status": "transkript uyarlaması; psikometrik doğrulaması yok",
+            "status": rubric_status,
             "valid_for_inference": False,
             "items": 13,
             "scale": "1-5 Likert, ters madde yok",
@@ -270,13 +303,7 @@ def main() -> int:
         },
         "model_disagreement": result["model_disagreement"],
         "by_model": result["by_model"],
-        "caveat_tr": (
-            "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve "
-            "EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; "
-            "gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik "
-            "iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle "
-            "çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
-        ),
+        "caveat_tr": caveat_tr,
     }
     args.out.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",

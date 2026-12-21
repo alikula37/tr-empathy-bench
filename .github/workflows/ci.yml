@@ -30,6 +30,10 @@ jobs:
         run: |
           python scripts/generate_dataset.py > /dev/null
           git diff --exit-code data/
+      - name: v2 veri determinizmi
+        run: |
+          python scripts/generate_realistic_dataset.py > /dev/null
+          git diff --exit-code data/
       - name: Özet ve pano üretimini doğrula
         run: |
           python scripts/analyze_results.py

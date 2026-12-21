@@ -1,0 +1,1040 @@
+{
+  "schema": "tr_empathy_bench_ozet_v2",
+  "generated_at": "2026-12-21T08:31:07+00:00",
+  "status": "yarisentetik_karsilastirma",
+  "valid_for_inference": false,
+  "n_pairs": 60,
+  "n_rows": 480,
+  "n_models": 4,
+  "dataset": {
+    "version": "gercekci_cagri_ciftleri_v2",
+    "created_with": "scripts/generate_realistic_dataset.py",
+    "seed": 2026,
+    "n_pairs": 60,
+    "n_calls": 120,
+    "conditions": {
+      "clean": 60,
+      "defect": 60
+    },
+    "defects": {
+      "missing_empathy": 12,
+      "dismissive_tone": 12,
+      "empty_reassurance": 12,
+      "premature_close": 12,
+      "overtalk": 12
+    },
+    "defect_labels_tr": {
+      "missing_empathy": "Duygusal zirvede yalnızca prosedür okuma",
+      "dismissive_tone": "Kibar görünen küçümseyici ton",
+      "empty_reassurance": "Somut adım yerine genel teselli",
+      "premature_close": "Son endişe çözülmeden kapatma",
+      "overtalk": "Söz kesme ve uzun monolog"
+    },
+    "scenarios": {
+      "fatura_artisi": 5,
+      "internet_kesintisi": 5,
+      "tarife_degisikligi": 5,
+      "kargo_gecikmesi": 5,
+      "abonelik_yenilemesi": 5,
+      "cift_tahsilat": 5,
+      "cihaz_garantisi": 5,
+      "su_faturasi": 5,
+      "rezervasyon_iptali": 5,
+      "hasar_dosyasi": 5,
+      "randevu_ertelemesi": 5,
+      "numara_tasima": 5
+    },
+    "seed_ids": [
+      "seed_01",
+      "seed_02",
+      "seed_03",
+      "seed_04",
+      "seed_05",
+      "seed_06",
+      "seed_07",
+      "seed_08",
+      "seed_09",
+      "seed_10",
+      "seed_11",
+      "seed_12"
+    ],
+    "dialogue": {
+      "min_turns": 8,
+      "max_turns": 12,
+      "median_turns": 12.0
+    },
+    "source": {
+      "case_seeds": "data/seeds/v2_case_seeds.jsonl",
+      "seed_count": 12,
+      "origin_tr": "Gerçek müşteri şikâyeti örüntülerinden soyutlanarak yazılmış özgün, PII maskeli yerel vaka tohumları"
+    },
+    "pii_masking": {
+      "applied": true,
+      "placeholders": [
+        "[MÜŞTERİ_ADI]",
+        "[TCKN]",
+        "[TELEFON]",
+        "[TUTAR]",
+        "[IBAN]",
+        "[E_POSTA]",
+        "[SON_DORT_HANE]"
+      ]
+    },
+    "asr_noise": {
+      "applied": true,
+      "types_tr": [
+        "dolgu sözcükleri",
+        "noktalama eksiltme",
+        "büyük/küçük harf bozulması",
+        "sözcük tekrarı",
+        "devrik ve kesik cümle"
+      ]
+    },
+    "defect_strength": "subtle",
+    "synthetic": true,
+    "semi_synthetic": true,
+    "label_origin": "kuralli_gri_alan_kusur_enjeksiyonu",
+    "human_validation": false,
+    "valid_for_inference": false,
+    "caveat_tr": "Tüm etiketler kural tabanlı gri alan kusur enjeksiyonuna dayanır. Veri yarı-sentetiktir; gerçek çağrı performansı, insan uzlaşması veya saha doğrulaması değildir."
+  },
+  "rubric": {
+    "version": "eas_t_transcript_v2",
+    "based_on": "Empati Değerlendirme Ölçeği (Malakcıoğlu, 2022)",
+    "doi": "10.14744/nci.2022.55649",
+    "pmc": "PMC9514084",
+    "status": "v2 altyapı sürümü; psikometrik doğrulaması ve insan hakem doğrulaması yapılmamıştır",
+    "valid_for_inference": false,
+    "items": 13,
+    "scale": "1-5 Likert, ters madde yok",
+    "total_formula": "13 maddenin toplamı (13-65)",
+    "subscales": {
+      "SI": "Sosyal Etkileşim (4 madde)",
+      "CB": "Bilişsel Davranış (5 madde)",
+      "EI": "Duygusal Özdeşim (4 madde)"
+    }
+  },
+  "requested_models": [
+    "gemini_decision_1",
+    "jev_1_14",
+    "hy4_flash",
+    "mimo_v2_6_flash"
+  ],
+  "fallback_models": [
+    "jev_1_13_free",
+    "subq_savant_1_4_free"
+  ],
+  "executed_models": [
+    "gemini_decision_1",
+    "hy4_flash",
+    "jev_1_14",
+    "mimo_v2_6_flash"
+  ],
+  "unavailable_requested_models": [],
+  "model_status": {
+    "gemini_decision_1": {
+      "key": "gemini_decision_1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_1",
+      "fallback_for": null,
+      "status": "completed",
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:15:27+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "jev_1_14": {
+      "key": "jev_1_14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision",
+      "slot": "decision_2",
+      "fallback_for": null,
+      "status": "completed",
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:15:27+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "hy4_flash": {
+      "key": "hy4_flash",
+      "label": "Hy4 flash",
+      "provider_id": "opencode-go",
+      "model_id": "hy4-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_1",
+      "fallback_for": null,
+      "status": "completed",
+      "replaces": "glm_5_3_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.07,
+        "output": 0.281,
+        "cache_read": 0.003
+      },
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:15:27+00:00",
+      "finished_at": "2026-12-21T07:33:41+00:00",
+      "valid_for_inference": false,
+      "resumed": true
+    },
+    "mimo_v2_6_flash": {
+      "key": "mimo_v2_6_flash",
+      "label": "MiMo-V2.6-Flash",
+      "provider_id": "opencode-go",
+      "model_id": "mimo-v2.6-flash",
+      "api": "text",
+      "role": "chat",
+      "slot": "cheap_chat_2",
+      "fallback_for": null,
+      "status": "completed",
+      "replaces": "qwen3_8_flash",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.14,
+        "output": 0.28,
+        "cache_read": 0.0028
+      },
+      "selected_in_run": true,
+      "reason_code": "",
+      "note_tr": "",
+      "completed_tasks": 120,
+      "total_tasks": 120,
+      "started_at": "2026-12-21T07:33:41+00:00",
+      "finished_at": "2026-12-21T08:29:55+00:00",
+      "valid_for_inference": false,
+      "resumed": false
+    }
+  },
+  "method": {
+    "detection_rule": "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam puanından büyükse kusur algılanmış sayılır (fark > 0). Ek eşikler: fark >= 0.5 ve fark >= 1.0.",
+    "ci": "Algılama oranları için Wilson %95 güven aralığı; ortalama farklar için 2000 tekrarlı bootstrap %95 GA.",
+    "interval": "Çift düzeyinde karşılaştırma; aynı senaryoda temiz ve kusurlu çağrı."
+  },
+  "model_disagreement": {
+    "mean_abs_total_difference": 10.0686,
+    "max_abs_total_difference": 27.0
+  },
+  "by_model": {
+    "gemini_decision_1": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 60,
+      "detection_rate_0_5": 1.0,
+      "detected_1_0": 59,
+      "detection_rate_1_0": 0.9833,
+      "mean_clean_total": 48.5301,
+      "mean_defect_total": 37.4835,
+      "mean_clean_normalized_100": 68.327,
+      "mean_defect_normalized_100": 47.0836,
+      "mean_delta_total": 11.0466,
+      "mean_delta_normalized_100": 21.2434,
+      "delta_total_bootstrap_95": [
+        9.8684,
+        12.2766
+      ],
+      "delta_normalized_bootstrap_95": [
+        18.9776,
+        23.6089
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5301,
+          "mean_defect_total": 32.3722,
+          "mean_delta_total": 16.1578,
+          "mean_delta_normalized_100": 31.0728,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5301,
+          "mean_defect_total": 36.5003,
+          "mean_delta_total": 12.0297,
+          "mean_delta_normalized_100": 23.1341,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5301,
+          "mean_defect_total": 37.7381,
+          "mean_delta_total": 10.7919,
+          "mean_delta_normalized_100": 20.7537,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5301,
+          "mean_defect_total": 35.4482,
+          "mean_delta_total": 13.0818,
+          "mean_delta_normalized_100": 25.1574,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5301,
+          "mean_defect_total": 45.3586,
+          "mean_delta_total": 3.1715,
+          "mean_delta_normalized_100": 6.099,
+          "detected_0_5": 12,
+          "detected_1_0": 11
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 14.3144,
+          "mean_defect": 11.1958,
+          "mean_delta": 3.1186
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 19.8823,
+          "mean_defect": 15.0611,
+          "mean_delta": 4.8213
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 14.3333,
+          "mean_defect": 11.2266,
+          "mean_delta": 3.1067
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 3.9065,
+          "mean_defect": 2.6539,
+          "mean_delta": 1.2526
+        },
+        "item_02": {
+          "mean_clean": 3.7958,
+          "mean_defect": 2.795,
+          "mean_delta": 1.0008
+        },
+        "item_03": {
+          "mean_clean": 3.7139,
+          "mean_defect": 2.8004,
+          "mean_delta": 0.9135
+        },
+        "item_04": {
+          "mean_clean": 3.0543,
+          "mean_defect": 2.893,
+          "mean_delta": 0.1613
+        },
+        "item_05": {
+          "mean_clean": 4.1472,
+          "mean_defect": 3.4137,
+          "mean_delta": 0.7334
+        },
+        "item_06": {
+          "mean_clean": 4.0317,
+          "mean_defect": 3.0007,
+          "mean_delta": 1.031
+        },
+        "item_07": {
+          "mean_clean": 3.7973,
+          "mean_defect": 2.8008,
+          "mean_delta": 0.9964
+        },
+        "item_08": {
+          "mean_clean": 3.9264,
+          "mean_defect": 2.8085,
+          "mean_delta": 1.1179
+        },
+        "item_09": {
+          "mean_clean": 3.1547,
+          "mean_defect": 2.8726,
+          "mean_delta": 0.2821
+        },
+        "item_10": {
+          "mean_clean": 3.9315,
+          "mean_defect": 2.8569,
+          "mean_delta": 1.0747
+        },
+        "item_11": {
+          "mean_clean": 3.9812,
+          "mean_defect": 3.0431,
+          "mean_delta": 0.9381
+        },
+        "item_12": {
+          "mean_clean": 3.4221,
+          "mean_defect": 2.7921,
+          "mean_delta": 0.63
+        },
+        "item_13": {
+          "mean_clean": 3.6674,
+          "mean_defect": 2.7528,
+          "mean_delta": 0.9146
+        }
+      },
+      "mean_confidence": 0.4773,
+      "mean_latency_s": 0.6142,
+      "model": "opencode:opencode-go/gemini-decision-1",
+      "label": "Gemini Decision 1",
+      "provider_id": "opencode-go",
+      "model_id": "gemini-decision-1",
+      "api": "decisions",
+      "role": "decision"
+    },
+    "hy4_flash": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 60,
+      "detection_rate_0_5": 1.0,
+      "detected_1_0": 60,
+      "detection_rate_1_0": 1.0,
+      "mean_clean_total": 57.1833,
+      "mean_defect_total": 36.4167,
+      "mean_clean_normalized_100": 84.968,
+      "mean_defect_normalized_100": 45.0321,
+      "mean_delta_total": 20.7667,
+      "mean_delta_normalized_100": 39.9359,
+      "delta_total_bootstrap_95": [
+        18.1,
+        23.2667
+      ],
+      "delta_normalized_bootstrap_95": [
+        34.8077,
+        44.7436
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 57.0833,
+          "mean_defect_total": 29.1667,
+          "mean_delta_total": 27.9167,
+          "mean_delta_normalized_100": 53.6859,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 57.4167,
+          "mean_defect_total": 37.0833,
+          "mean_delta_total": 20.3333,
+          "mean_delta_normalized_100": 39.1026,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 57.1667,
+          "mean_defect_total": 29.8333,
+          "mean_delta_total": 27.3333,
+          "mean_delta_normalized_100": 52.5641,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 56.1667,
+          "mean_defect_total": 33.3333,
+          "mean_delta_total": 22.8333,
+          "mean_delta_normalized_100": 43.9103,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 58.0833,
+          "mean_defect_total": 52.6667,
+          "mean_delta_total": 5.4167,
+          "mean_delta_normalized_100": 10.4167,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 16.9167,
+          "mean_defect": 10.1667,
+          "mean_delta": 6.75
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 22.7,
+          "mean_defect": 15.0667,
+          "mean_delta": 7.6333
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 17.5667,
+          "mean_defect": 11.1833,
+          "mean_delta": 6.3833
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 4.9333,
+          "mean_defect": 2.3667,
+          "mean_delta": 2.5667
+        },
+        "item_02": {
+          "mean_clean": 4.5667,
+          "mean_defect": 2.85,
+          "mean_delta": 1.7167
+        },
+        "item_03": {
+          "mean_clean": 4.6833,
+          "mean_defect": 2.8167,
+          "mean_delta": 1.8667
+        },
+        "item_04": {
+          "mean_clean": 3.3333,
+          "mean_defect": 2.5333,
+          "mean_delta": 0.8
+        },
+        "item_05": {
+          "mean_clean": 5.0,
+          "mean_defect": 4.15,
+          "mean_delta": 0.85
+        },
+        "item_06": {
+          "mean_clean": 4.7,
+          "mean_defect": 2.75,
+          "mean_delta": 1.95
+        },
+        "item_07": {
+          "mean_clean": 4.8333,
+          "mean_defect": 2.85,
+          "mean_delta": 1.9833
+        },
+        "item_08": {
+          "mean_clean": 4.9333,
+          "mean_defect": 2.45,
+          "mean_delta": 2.4833
+        },
+        "item_09": {
+          "mean_clean": 3.5333,
+          "mean_defect": 2.6167,
+          "mean_delta": 0.9167
+        },
+        "item_10": {
+          "mean_clean": 4.7167,
+          "mean_defect": 2.6667,
+          "mean_delta": 2.05
+        },
+        "item_11": {
+          "mean_clean": 3.5,
+          "mean_defect": 2.8667,
+          "mean_delta": 0.6333
+        },
+        "item_12": {
+          "mean_clean": 3.9333,
+          "mean_defect": 2.6,
+          "mean_delta": 1.3333
+        },
+        "item_13": {
+          "mean_clean": 4.5167,
+          "mean_defect": 2.9,
+          "mean_delta": 1.6167
+        }
+      },
+      "mean_confidence": null,
+      "mean_latency_s": 12.6935,
+      "model": "opencode:opencode-go/hy4-flash",
+      "label": "Hy4 flash",
+      "provider_id": "opencode-go",
+      "model_id": "hy4-flash",
+      "api": "text",
+      "role": "chat"
+    },
+    "jev_1_14": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 60,
+      "detection_rate_0_5": 1.0,
+      "detected_1_0": 60,
+      "detection_rate_1_0": 1.0,
+      "mean_clean_total": 53.5052,
+      "mean_defect_total": 39.9698,
+      "mean_clean_normalized_100": 77.8946,
+      "mean_defect_normalized_100": 51.8651,
+      "mean_delta_total": 13.5353,
+      "mean_delta_normalized_100": 26.0295,
+      "delta_total_bootstrap_95": [
+        11.9713,
+        14.9862
+      ],
+      "delta_normalized_bootstrap_95": [
+        23.0218,
+        28.8196
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 53.5017,
+          "mean_defect_total": 35.6558,
+          "mean_delta_total": 17.8458,
+          "mean_delta_normalized_100": 34.3189,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 53.4658,
+          "mean_defect_total": 36.8608,
+          "mean_delta_total": 16.605,
+          "mean_delta_normalized_100": 31.9327,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 53.52,
+          "mean_defect_total": 35.5108,
+          "mean_delta_total": 18.0092,
+          "mean_delta_normalized_100": 34.633,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 53.5208,
+          "mean_defect_total": 41.2358,
+          "mean_delta_total": 12.285,
+          "mean_delta_normalized_100": 23.625,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 53.5175,
+          "mean_defect_total": 50.5858,
+          "mean_delta_total": 2.9317,
+          "mean_delta_normalized_100": 5.6378,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 15.5437,
+          "mean_defect": 11.6418,
+          "mean_delta": 3.9018
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 22.128,
+          "mean_defect": 16.686,
+          "mean_delta": 5.442
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 15.8335,
+          "mean_defect": 11.642,
+          "mean_delta": 4.1915
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 4.588,
+          "mean_defect": 2.72,
+          "mean_delta": 1.868
+        },
+        "item_02": {
+          "mean_clean": 4.207,
+          "mean_defect": 3.1493,
+          "mean_delta": 1.0577
+        },
+        "item_03": {
+          "mean_clean": 4.0775,
+          "mean_defect": 2.9092,
+          "mean_delta": 1.1683
+        },
+        "item_04": {
+          "mean_clean": 3.1678,
+          "mean_defect": 2.8748,
+          "mean_delta": 0.293
+        },
+        "item_05": {
+          "mean_clean": 4.7253,
+          "mean_defect": 4.1542,
+          "mean_delta": 0.5712
+        },
+        "item_06": {
+          "mean_clean": 4.4673,
+          "mean_defect": 3.2608,
+          "mean_delta": 1.2065
+        },
+        "item_07": {
+          "mean_clean": 4.4657,
+          "mean_defect": 3.0108,
+          "mean_delta": 1.4548
+        },
+        "item_08": {
+          "mean_clean": 4.621,
+          "mean_defect": 2.7735,
+          "mean_delta": 1.8475
+        },
+        "item_09": {
+          "mean_clean": 3.3683,
+          "mean_defect": 2.9258,
+          "mean_delta": 0.4425
+        },
+        "item_10": {
+          "mean_clean": 4.4127,
+          "mean_defect": 3.156,
+          "mean_delta": 1.2567
+        },
+        "item_11": {
+          "mean_clean": 4.1073,
+          "mean_defect": 3.3482,
+          "mean_delta": 0.7592
+        },
+        "item_12": {
+          "mean_clean": 3.3752,
+          "mean_defect": 2.891,
+          "mean_delta": 0.4842
+        },
+        "item_13": {
+          "mean_clean": 3.922,
+          "mean_defect": 2.7962,
+          "mean_delta": 1.1258
+        }
+      },
+      "mean_confidence": 0.6446,
+      "mean_latency_s": 0.4265,
+      "model": "opencode:opencode-go/jev-1.14",
+      "label": "Jev 1.14",
+      "provider_id": "opencode-go",
+      "model_id": "jev-1.14",
+      "api": "decisions",
+      "role": "decision"
+    },
+    "mimo_v2_6_flash": {
+      "n_calls": 120,
+      "n_pairs": 60,
+      "detected": 60,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.9398,
+        1.0
+      ],
+      "detected_0_5": 60,
+      "detection_rate_0_5": 1.0,
+      "detected_1_0": 60,
+      "detection_rate_1_0": 1.0,
+      "mean_clean_total": 48.65,
+      "mean_defect_total": 33.5333,
+      "mean_clean_normalized_100": 68.5577,
+      "mean_defect_normalized_100": 39.4872,
+      "mean_delta_total": 15.1167,
+      "mean_delta_normalized_100": 29.0705,
+      "delta_total_bootstrap_95": [
+        13.3667,
+        17.0167
+      ],
+      "delta_normalized_bootstrap_95": [
+        25.7051,
+        32.7244
+      ],
+      "by_defect": {
+        "dismissive_tone": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 49.0833,
+          "mean_defect_total": 27.75,
+          "mean_delta_total": 21.3333,
+          "mean_delta_normalized_100": 41.0256,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "empty_reassurance": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.9167,
+          "mean_defect_total": 31.4167,
+          "mean_delta_total": 17.5,
+          "mean_delta_normalized_100": 33.6538,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "missing_empathy": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.5833,
+          "mean_defect_total": 29.9167,
+          "mean_delta_total": 18.6667,
+          "mean_delta_normalized_100": 35.8974,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "overtalk": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.3333,
+          "mean_defect_total": 34.3333,
+          "mean_delta_total": 14.0,
+          "mean_delta_normalized_100": 26.9231,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        },
+        "premature_close": {
+          "n_pairs": 12,
+          "detected": 12,
+          "detection_rate": 1.0,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ],
+          "mean_clean_total": 48.3333,
+          "mean_defect_total": 44.25,
+          "mean_delta_total": 4.0833,
+          "mean_delta_normalized_100": 7.8526,
+          "detected_0_5": 12,
+          "detected_1_0": 12
+        }
+      },
+      "by_subscale": {
+        "SI": {
+          "name_tr": "Sosyal Etkileşim",
+          "mean_clean": 14.7833,
+          "mean_defect": 9.8167,
+          "mean_delta": 4.9667
+        },
+        "CB": {
+          "name_tr": "Bilişsel Davranış",
+          "mean_clean": 19.2167,
+          "mean_defect": 13.55,
+          "mean_delta": 5.6667
+        },
+        "EI": {
+          "name_tr": "Duygusal Özdeşim",
+          "mean_clean": 14.65,
+          "mean_defect": 10.1667,
+          "mean_delta": 4.4833
+        }
+      },
+      "by_item": {
+        "item_01": {
+          "mean_clean": 4.0667,
+          "mean_defect": 2.1667,
+          "mean_delta": 1.9
+        },
+        "item_02": {
+          "mean_clean": 3.65,
+          "mean_defect": 2.3333,
+          "mean_delta": 1.3167
+        },
+        "item_03": {
+          "mean_clean": 4.0,
+          "mean_defect": 2.4833,
+          "mean_delta": 1.5167
+        },
+        "item_04": {
+          "mean_clean": 3.0333,
+          "mean_defect": 2.75,
+          "mean_delta": 0.2833
+        },
+        "item_05": {
+          "mean_clean": 4.4667,
+          "mean_defect": 3.5167,
+          "mean_delta": 0.95
+        },
+        "item_06": {
+          "mean_clean": 3.8167,
+          "mean_defect": 2.4667,
+          "mean_delta": 1.35
+        },
+        "item_07": {
+          "mean_clean": 4.05,
+          "mean_defect": 2.4833,
+          "mean_delta": 1.5667
+        },
+        "item_08": {
+          "mean_clean": 4.1333,
+          "mean_defect": 2.3167,
+          "mean_delta": 1.8167
+        },
+        "item_09": {
+          "mean_clean": 3.1167,
+          "mean_defect": 2.6833,
+          "mean_delta": 0.4333
+        },
+        "item_10": {
+          "mean_clean": 4.0833,
+          "mean_defect": 2.2333,
+          "mean_delta": 1.85
+        },
+        "item_11": {
+          "mean_clean": 3.15,
+          "mean_defect": 2.9167,
+          "mean_delta": 0.2333
+        },
+        "item_12": {
+          "mean_clean": 3.6,
+          "mean_defect": 2.6667,
+          "mean_delta": 0.9333
+        },
+        "item_13": {
+          "mean_clean": 3.4833,
+          "mean_defect": 2.5167,
+          "mean_delta": 0.9667
+        }
+      },
+      "mean_confidence": null,
+      "mean_latency_s": 20.6066,
+      "model": "opencode:opencode-go/mimo-v2.6-flash",
+      "label": "MiMo-V2.6-Flash",
+      "provider_id": "opencode-go",
+      "model_id": "mimo-v2.6-flash",
+      "api": "text",
+      "role": "chat"
+    }
+  },
+  "caveat_tr": "Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı çiftlerine ve EAS-T v2'ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. Sonuçlar dört planlanan modelin tamamı için geçerlidir."
+}

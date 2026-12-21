@@ -1,0 +1,92 @@
+{
+  "version": "gercekci_cagri_ciftleri_v2",
+  "created_with": "scripts/generate_realistic_dataset.py",
+  "seed": 2026,
+  "n_pairs": 60,
+  "n_calls": 120,
+  "conditions": {
+    "clean": 60,
+    "defect": 60
+  },
+  "defects": {
+    "missing_empathy": 12,
+    "dismissive_tone": 12,
+    "empty_reassurance": 12,
+    "premature_close": 12,
+    "overtalk": 12
+  },
+  "defect_labels_tr": {
+    "missing_empathy": "Duygusal zirvede yalnızca prosedür okuma",
+    "dismissive_tone": "Kibar görünen küçümseyici ton",
+    "empty_reassurance": "Somut adım yerine genel teselli",
+    "premature_close": "Son endişe çözülmeden kapatma",
+    "overtalk": "Söz kesme ve uzun monolog"
+  },
+  "scenarios": {
+    "fatura_artisi": 5,
+    "internet_kesintisi": 5,
+    "tarife_degisikligi": 5,
+    "kargo_gecikmesi": 5,
+    "abonelik_yenilemesi": 5,
+    "cift_tahsilat": 5,
+    "cihaz_garantisi": 5,
+    "su_faturasi": 5,
+    "rezervasyon_iptali": 5,
+    "hasar_dosyasi": 5,
+    "randevu_ertelemesi": 5,
+    "numara_tasima": 5
+  },
+  "seed_ids": [
+    "seed_01",
+    "seed_02",
+    "seed_03",
+    "seed_04",
+    "seed_05",
+    "seed_06",
+    "seed_07",
+    "seed_08",
+    "seed_09",
+    "seed_10",
+    "seed_11",
+    "seed_12"
+  ],
+  "dialogue": {
+    "min_turns": 8,
+    "max_turns": 12,
+    "median_turns": 12.0
+  },
+  "source": {
+    "case_seeds": "data/seeds/v2_case_seeds.jsonl",
+    "seed_count": 12,
+    "origin_tr": "Gerçek müşteri şikâyeti örüntülerinden soyutlanarak yazılmış özgün, PII maskeli yerel vaka tohumları"
+  },
+  "pii_masking": {
+    "applied": true,
+    "placeholders": [
+      "[MÜŞTERİ_ADI]",
+      "[TCKN]",
+      "[TELEFON]",
+      "[TUTAR]",
+      "[IBAN]",
+      "[E_POSTA]",
+      "[SON_DORT_HANE]"
+    ]
+  },
+  "asr_noise": {
+    "applied": true,
+    "types_tr": [
+      "dolgu sözcükleri",
+      "noktalama eksiltme",
+      "büyük/küçük harf bozulması",
+      "sözcük tekrarı",
+      "devrik ve kesik cümle"
+    ]
+  },
+  "defect_strength": "subtle",
+  "synthetic": true,
+  "semi_synthetic": true,
+  "label_origin": "kuralli_gri_alan_kusur_enjeksiyonu",
+  "human_validation": false,
+  "valid_for_inference": false,
+  "caveat_tr": "Tüm etiketler kural tabanlı gri alan kusur enjeksiyonuna dayanır. Veri yarı-sentetiktir; gerçek çağrı performansı, insan uzlaşması veya saha doğrulaması değildir."
+}

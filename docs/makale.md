@@ -1,9 +1,23 @@
-# Türkçe Çağrı Transkriptlerinde Empatinin Otomatik Ölçümü: EDÖ 2022'ye Dayalı EAS-T Uyarlaması ve Sentetik Çift Deneyi
+# Türkçe Çağrı Transkriptlerinde Empatinin Otomatik Ölçümü: EDÖ 2022'ye Dayalı EAS-T Uyarlaması, Yarı-Sentetik Çiftler ve İnsan Hakem Altyapısı
 
 **Yazar:** alikula37 · Bağımsız araştırma notu
-**Sürüm:** v0.1.0 (ön baskı) · **Tarih:** 18 Aralık 2026
+**Sürüm:** v0.2.0 (altyapı eki) · İlk sürüm: v0.1.0 (18 Aralık 2026) · **Tarih:** 20 Aralık 2026
 **Depo:** <https://github.com/alikula37/tr-empathy-bench> · **Pano:** <https://alikula37.github.io/tr-empathy-bench/>
 **Veri ve kod:** Açık; tüm sonuçlar `valid_for_inference: false` taşır.
+
+> **v0.2.0 sürüm notu.** Bu sürüm, v0.1.0'daki veri kümesini, EAS-T v1 rubriğini ve
+> tüm görgül sonuçları değiştirmeden korur. Ek olarak (i) gerçek müşteri şikayeti
+> senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı
+> ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlem olan
+> `gercekci_cagri_ciftleri_v2` (60 çift / 120 çağrı, tohum 2026), (ii) söz kesme,
+> monolog ve ASR hatalarına karşı açık kurallar içeren EAS-T v2 rubriği,
+> (iii) kör insan hakem formu, uzlaşma metrikleri ve protokol belgesinden oluşan
+> insan doğrulama altyapısı ve (iv) v2 üzerinde istenen dört modelin (Gemini
+> Decision 1, Jev 1.14, Hy4 flash, MiMo-V2.6-Flash) tanımlayıcı çalıştırmasını
+> (her model 120/120; toplam 480 satır) sunar. v2 model sonuçları
+> `valid_for_inference: false` taşır ve insan hakem verisi yoktur. Aşağıdaki
+> Bulgular bölümü öncelikle v1 veri kümesi üzerinde elde edilen v0.1.0
+> sonuçlarını raporlar; v2 çalıştırması §5.6'da ayrı ve tanımlayıcı olarak verilir.
 
 ---
 
@@ -35,9 +49,13 @@ GA 13,63–17,90) oldu. Fark en çok küçümseyen/duyarsız tonda (22,06 ve 22,
 az aşırı konuşmada (0,99 ve 4,50) gözlendi; Jev 1.13 Free'de aşırı konuşma
 çiftlerinin yalnızca 5/12'si 1,0 puan eşiğine ulaştı. **Sınırlılıklar.** EAS-T
 doğrulanmamış bir uyarlamadır; veri ve etiketler tamamen sentetiktir, insan
-hakem doğrulaması yoktur ve istenen dört modelin tamamı çalıştırılamamıştır.
-Sonuçlar gerçek çağrı merkezi performansı veya model sıralaması iddiası olarak
-yorumlanamaz.
+hakem doğrulaması yoktur ve v1'de istenen dört modelin tamamı çalıştırılamamıştır.
+**v0.2.0 eki.** 12 özgün vaka tohumundan kural tabanlı ASR/diyalog gürültüsüyle
+üretilen yarı-sentetik/gerçekçi v2 (60 çift, 120 çağrı), söz kesme ve ASR
+kurallarını içeren EAS-T v2 ve kör insan hakem altyapısı eklenmiştir; istenen
+dört modelle yapılan tanımlayıcı v2 çalıştırmasında her model 120/120 görevi
+tamamlamış, dört model de 60/60 çiftte kusuru algılamıştır. Sonuçlar gerçek
+çağrı merkezi performansı veya model sıralaması iddiası olarak yorumlanamaz.
 
 **Anahtar kelimeler:** empati, EAS-T, Empati Değerlendirme Ölçeği, Türkçe çağrı
 transkripti, dil modelleri, sentetik değerlendirme, ölçüm geçerliği
@@ -82,10 +100,108 @@ yayımlanmış, maddeleri ve alt ölçekleri açık olan bir ölçeğe dayandır
 4. **Açık analiz ve pano:** Çift düzeyinde algılama oranları, Wilson güven
    aralıkları, bootstrap ortalama fark aralıkları, kusur/alt ölçek/madde
    kırılımları ve ham model yanıtları depoda izlenebilir biçimde sunulur.
+5. **v2 genişletmesi:** 12 özgün vaka tohumundan üretilen yarı-sentetik v2
+   veri kümesi, sıra alma ve ASR kurallarını içeren EAS-T v2 rubriği, kör insan
+   hakem altyapısı ve v2 üzerinde dört modelin tanımlayıcı çalıştırması.
 
-## 2. Kuramsal ve Ölçümsel Arka Plan
+## 2. İlgili Çalışmalar ve Literatürdeki Boşluk
 
-### 2.1 Empati Değerlendirme Ölçeği (EDÖ, 2022)
+### 2.1 EDÖ/EAS: öz-bildirimden transkript ölçümüne
+
+Bu çalışmanın ölçüm çerçevesi Malakcıoğlu (2022) tarafından geliştirilen Empati
+Değerlendirme Ölçeği'ne (EDÖ; İng. Empathy Assessment Scale, EAS) dayanır. EDÖ,
+13 maddelik, 5'li Likert yapıda, ters maddesi olmayan ve üç faktörlü (Sosyal
+Etkileşim, Bilişsel Davranış, Duygusal Özdeşim) bir **öz-bildirim** ölçeğidir;
+bireylerin kendi empati eğilimlerini bildirmelerini ister ve çağrı transkripti
+gibi üçüncü kişi davranışını değerlendirmek üzere geliştirilmemiştir. Bu nedenle
+EDÖ'nün iç tutarlılık, test-tekrar test ve eşzamanlı geçerlik değerleri, bu
+çalışmada önerilen EAS-T transkript uyarlamasına doğrudan taşınamaz. Literatürde
+Türkçe için çağrı merkezi transkriptlerinde ajan empatisini yalnızca bu boyutla
+ölçen, maddeleri ve çıpaları açıkça yayımlanmış bir rubrik bulunmamaktadır; bu
+boşluk, çalışmanın EAS-T v1 ve v2 uyarlamalarının gerekçesidir.
+
+### 2.2 Metin tabanlı empati ölçümü ve EPITOME
+
+Metin tabanlı empatinin hesaplamalı ölçümünde öne çıkan çalışma EPITOME'dir
+(Sharma, Miner, Atkins ve Althoff, 2020). EPITOME, destek konuşmalarındaki
+empatiyi üç mekanizmayla (duygusal tepkiler, yorumlar ve keşifler) tanımlar ve
+empati ifadelerini bu boyutlarda sınıflandıran bir çerçeve sunar. EPITOME
+öncelikle İngilizce, ruh sağlığı desteği bağlamına ve yardım arayan kişiye
+yönelik yanıtlara odaklanır; çağrı merkezi gibi kurumsal, görev odaklı ve
+kimlik doğrulama gibi zorunlu adımlar içeren Türkçe görüşmelere doğrudan
+uygulanabilir bir transkript rubriği değildir. Yine de EPITOME'nin empatiyi tek
+bir genel "sıcaklık" puanına indirmeyip davranışsal bileşenlere ayırma yaklaşımı,
+EAS-T'nin madde düzeyinde çıpa tanımlama ve alt ölçek kırılımı fikrini
+desteklemiştir.
+
+### 2.3 LLM-as-a-Judge ve insan uzlaşması
+
+Son yıllarda büyük dil modellerinin değerlendirici olarak kullanılması
+(LLM-as-a-Judge) yaygınlaşmıştır. Zheng vd. (2023), MT-Bench ve Chatbot Arena
+üzerinden LLM hakemlerin insan tercihleriyle yüksek oranda örtüştüğünü, ancak
+konum yanlılığı, uzun yanıt/ayrıntı yanlılığı ve kendi ürettiği yanıtları
+kayırma gibi sistematik yanlılıklar taşıdığını göstermiştir. Bu bulgular,
+otomatik puanların yalnızca insan hakemlere kıyasla değil, aynı zamanda açık
+bir rubrik, çıpa tanımı ve hakemler arası güvenirlik kanıtıyla birlikte
+yorumlanması gerektiğini gösterir. Türkçe çağrı transkriptleri özelinde ise
+ASR kaynaklı imla, noktalama ve sözcük sırası gürültüsünün LLM puanlarına
+etkisini inceleyen ve bunu kör insan hakem uyumuyla sınayan bir çalışma
+bulunmamaktadır. Bu nedenle v0.2.0, EAS-T v2'yi ve kör hakem formunu, önceden
+tanımlanmış Krippendorff alfası, Cohen kappası ve Spearman korelasyonu
+eşikleriyle birlikte yayımlar ve v2 model çalıştırmasını tanımlayıcı olarak
+raporlar.
+
+### 2.4 Türkçe duygu ve konuşma kaynakları: BUEMODB, ITUDB ve TURK-SER
+
+Türkçe duygu hesaplama literatürü büyük ölçüde **konuşmacının duygusunu ses
+sinyalinden tanıma** (speech emotion recognition, SER) üzerinedir ve bu
+kaynaklar aktör/dinleyici tarafından canlandırılmış kısa cümlelerden oluşur:
+
+- **BUEMODB:** Boğaziçi Üniversitesi Türkçe duygusal konuşma veritabanı, 11
+  amatör aktörün dört temel duygusal durumda seslendirdiği 484 cümleden oluşur
+  (Meral, Ekenel ve Özsoy, 2003; protokol ve temel çizgi için bkz. Kaya, Salah,
+  Gürgen ve Ekenel, 2014).
+- **ITUDB:** 588 cümle ve yedi duygusal durum içeren Türkçe duygusal konuşma
+  veritabanıdır (Çalışkan ve İnce, 2015).
+- **TURK-SER (2026):** 90 konuşmacıdan beş duygu kategorisinde 2.150 kayıt içeren
+  yeni bir Türkçe SER veri kümesi ve Wav2Vec2 tabanlı bir temel çizgi sunar
+  (Eriş, Güneş Eriş ve Akbal, 2026).
+
+Bu kaynaklar ses sinyalindeki duygu tanıma için değerlidir; ancak hiçbiri
+müşteri–temsilci etkileşimini, sıra almayı, kimlik doğrulama adımlarını, ASR
+gürültüsünü veya ajanın empatik sözlü davranışını transkript düzeyinde
+etiketlemez. Dahası, bu veri kümelerindeki duygular konuşmacının kendi
+duygusudur; bu çalışmada ölçülen yapı ise temsilcinin müşteri duygusuna verdiği
+karşılıktır.
+
+### 2.5 Literatürdeki boşluk ve v0.2.0'ın konumu
+
+Yukarıdaki dört alan (öz-bildirim empati ölçekleri, metin tabanlı empati
+hesaplaması, LLM-as-a-Judge değerlendirmeleri ve Türkçe SER kaynakları)
+kesişiminde üç boşluk vardır:
+
+1. **Ölçüm boşluğu:** Türkçe çağrı transkriptlerinde yalnızca empati boyutunu
+   hedefleyen, 13 maddelik EDÖ yapısına bağlı, söz kesme ve monolog gibi sıra
+   alma davranışlarını açıkça cezalandıran bir rubrik yoktur.
+2. **Veri boşluğu:** Temiz/kusurlu eşleştirilmiş, aynı vaka tohumundan üretilen,
+   ASR gürültüsü ve zaman damgası içeren, PII maskeli Türkçe yarı-sentetik çağrı
+   çiftleri bulunmamaktadır. Gerçek çağrı verisi gizlilik nedeniyle erişilebilir
+   olmadığından, kontrollü yarı-sentetik bir karşılaştırma düzeneği bu boşluğu
+   geçici olarak doldurmak için tasarlanmıştır.
+3. **Doğrulama boşluğu:** Otomatik empati puanlayıcıları için kör insan hakem
+   formu, hakemler arası uyum ve model–hakem korelasyonunu raporlayan açık bir
+   protokol Türkçe için yoktur.
+
+v0.2.0 bu boşluklara dört katkıyla yanıt verir: EAS-T v2 rubriği, 12 özgün vaka
+tohumundan üretilen 120 çağrılık `gercekci_cagri_ciftleri_v2` veri kümesi, kör
+insan hakem altyapısı ve v2 üzerinde dört modelin tanımlayıcı çalıştırması.
+Bununla birlikte insan hakem toplaması tamamlanmamıştır; v2 sonuçları insan
+puanlarıyla doğrulanmamıştır ve gerçek çağrı verisiyle geçerlik çalışması
+gelecekteki araştırmalara kalmıştır.
+
+## 3. Kuramsal ve Ölçümsel Arka Plan
+
+### 3.1 Empati Değerlendirme Ölçeği (EDÖ, 2022)
 
 Malakcıoğlu (2022), İstanbul'da tıp öğrencilerinden (N = 651) oluşan bir
 örneklemde Empathy Assessment Scale (EAS) adlı ölçeğin Türkçe formunu geliştirmiş
@@ -110,7 +226,7 @@ geliştirilmemiştir; maddeler bireyin kendi duygu ve davranışı hakkındadır
 psikometrik nitelikleri, aşağıda tanımlanan transkript uyarlamasına doğrudan
 taşınamaz.
 
-### 2.2 Neden bir transkript uyarlaması?
+### 3.2 Neden bir transkript uyarlaması?
 
 Bir çağrı transkriptinde gözlenebilir olan şey, ajanın **sözlü davranışıdır**;
 ajanın içsel duygusu değil. Bu nedenle özgün maddelerin birebir kullanılması
@@ -131,9 +247,9 @@ yapıyla bağlantıyı korumak içindir; EAS-T'nin üç faktörlü bir yapıya s
 olduğu doğrulanmamıştır ve bu çalışmada alt ölçekler yalnızca tanımlayıcı
 kırılım olarak raporlanır.
 
-## 3. Yöntem
+## 4. Yöntem
 
-### 3.1 EAS-T v1 rubriği
+### 4.1 EAS-T v1 rubriği
 
 Rubrik [`rubrics/eas_t_transcript_v1.json`](../rubrics/eas_t_transcript_v1.json)
 dosyasındadır. Her madde için 1-5 arası davranışsal çıpa tanımlanır:
@@ -173,7 +289,7 @@ Toplam puan `13-65`, 0-100 normalize puanı `((toplam - 13) / 52) × 100`
 şeklindedir; normalize puan yalnızca raporlamayı kolaylaştırmak için eklenmiş
 doğrusal bir dönüşümdür ve EDÖ'nün özgün bir puanı değildir.
 
-### 3.2 Sentetik veri kümesi
+### 4.2 Sentetik veri kümesi
 
 Veri kümesi 12 Türkçe çağrı senaryosu ve 5 empati kusurundan oluşur. Her
 senaryo için bir temiz çağrı şablonu yazılmış, ardından beş kusurun her biri
@@ -203,7 +319,7 @@ Veri kümesi şablon tabanlıdır; adlar, son dört haneler ve tutarlar kurgusal
 Gerçek çağrı, müşteri veya çalışan verisi kullanılmamıştır. Ayrıntılar için veri
 kartına bakınız ([`docs/veri_karti.md`](veri_karti.md)).
 
-### 3.3 Modeller ve çalıştırma
+### 4.3 Modeller ve çalıştırma
 
 Deney için iki karar API'si modeli ve iki ucuz sohbet modeli istendi. Tüm
 çağrılar OpenCode CLI üzerinden yapıldı; model yapılandırması
@@ -248,7 +364,7 @@ parametreleri API varsayılanında bırakılmıştır. Ham yanıtlar
 [`docs/results/satir_duzeyi_v0.1.0.jsonl`](results/satir_duzeyi_v0.1.0.jsonl)
 dosyasında saklanır.
 
-### 3.4 Analiz
+### 4.4 Analiz
 
 Her çift için temiz ve kusurlu çağrının EAS-T toplam puanı hesaplanır.
 **Algılama** kuralı, temiz toplam puanının kusurlu toplam puanından büyük
@@ -258,11 +374,89 @@ güven aralığı, ortalama farklar için 2000 tekrarlı bootstrap %95 güven ar
 (tohum 2026) hesaplanır. Analizler kusur türü, alt ölçek ve 13 madde düzeyinde
 kırılımlanır. Tüm çıktılar `valid_for_inference: false` taşır.
 
-## 4. Bulgular
+### 4.5 v0.2.0 eki: yarı-sentetik v2 veri kümesi, EAS-T v2 ve insan hakem altyapısı
 
-### 4.1 Erişim durumu ve çalıştırma bütünlüğü
+v0.2.0, v1'deki tamamen şablon tabanlı sentetik kurguyu bozmadan ona ikinci bir
+veri kümesi ve ölçüm katmanı ekler. `data/gercekci_cagri_ciftleri_v2.jsonl`,
+gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka
+tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi
+derlem niteliğindedir. 12 vaka tohumu (`data/seeds/v2_case_seeds.jsonl`), 5 empati
+kusuru ve tohum 2026 ile 60 dengeli çift (120 çağrı) üretilir. Her vaka tohumu
+için temiz çağrı beş çiftte birebir aynıdır; çift içi fark yalnızca hedeflenen
+gri alan kusurundan kaynaklanır.
 
-İstenen dört modelin (Gemini Decision 1, Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash)
+**Tablo 2b. v2 veri kümesinin v1'den temel farkları**
+
+| Boyut | v1 | v2 |
+|---|---|---|
+| Kaynak | 12 şablon senaryo | 12 özgün, PII maskeli yerel vaka tohumu |
+| Vaka yapısı | Kısa, şablon replikler | Müşteri açılışı, kimlik doğrulama, ayrıntı, endişe, takip ve kapanış içeren 12 turluk diyalog |
+| Zaman damgası | Yok | Her turda `[dd:ss]` |
+| Konuşmacı etiketi | `MÜŞTERİ` / `AJAN` | `MÜŞTERİ` / `TEMSİLCİ` |
+| ASR gürültüsü | Yok | Dolgu sözcükleri, noktalama eksiltme, harf düşürme, sözcük tekrarı |
+| Kusur uygulaması | Kaba şablon değişikliği | Bağlama uygun, gri alan kusur enjeksiyonu |
+| Anonimleştirme | Kurgusal yer tutucular | Deterministik `pii_masker` ile `[MÜŞTERİ_ADI]`, `[TCKN]`, `[TELEFON]`, `[TUTAR]`, `[IBAN]`, `[E_POSTA]`, `[SON_DORT_HANE]` |
+| İnsan doğrulama | Yok | Kör form ve uyum analizi altyapısı; henüz hakem verisi yok |
+| Model sonucu | v0.1.0'daki iki yedek model | v2 üzerinde dört istenen model (480 satır; tanımlayıcı) |
+
+v2'deki beş kusur, v1'deki anahtarlarla karşılaştırılabilirliği korumak için aynı
+adları taşır; ancak uygulanış biçimleri daha bağlamsaldır: `missing_empathy`
+duygusal zirvede yalnızca prosedür okumaya, `dismissive_tone` kibar görünen
+küçümseyici bir cümleye, `empty_reassurance` somut adım yerine genel teselliye,
+`premature_close` son endişe çözülmeden 8. turda kapatmaya, `overtalk` ise
+müşterinin sözünü kesip 2-3 cümlelik süreç monoloğu anlatmaya karşılık gelir.
+Tüm çağrılar en az 8, en fazla 12 tur içerir.
+
+EAS-T v2 rubriği (`rubrics/eas_t_transcript_v2.json`) v1'in 13 maddesini, alt
+ölçek üyeliklerini, ters puanlama olmamasını ve 13-65 toplama formülünü korur;
+v1'i yürürlükten kaldırmadan ona eklenir. v2'nin iki temel değişikliği vardır:
+(i) SI ve CB maddelerinin 1-5 çıpaları söz kesme, konuşma alanı bırakmama ve
+monolog kurma davranışlarını açıkça cezalandırır; söz kesme veya görüşmeyi domine
+eden monolog varken ilgili maddelerde en fazla 2 puan verilir, 4-5 puan için
+müşteriye konuşma alanı bırakma ve aktif dinleme kanıtı aranır. (ii) Transkriptin
+ASR çıktısı olabileceği; imla, noktalama, büyük/küçük harf, dolgu sözcükleri ve
+küçük sözcük sırası hatalarının empati puanını düşürmemesi gerektiği hem rubrik
+yönergesine hem sistem istemine eklenir.
+
+İnsan doğrulama altyapısı üç parçadan oluşur: `scripts/export_annotation_batch.py`
+120 çağrıdan tabakalı ve kör bir örneklem seçer (varsayılan 40 çağrı: 20 temiz,
+20 kusurlu; her kusur türünden 4 çağrı). Formda `pair_id`, `condition`, `defect`,
+`scenario` veya model puanı bulunmaz; eşleme ayrı bir `kor_anahtar.json` dosyasında
+tutulur. `src/empathy_bench/human_eval.py` ve
+`scripts/evaluate_human_agreement.py` sırasıyla sıralı Krippendorff alfasını
+(eksik veriye toleranslı), Cohen kappasını (ikiden fazla hakemde tüm çiftlerin
+ortalaması ve toplam puan bantlı kappa) ve isteğe bağlı model–hakem Spearman
+korelasyonunu (permütasyon p-değeriyle) hesaplar. Ön eşikler alfa ≥ 0,67, kappa
+≥ 0,60 ve rho ≥ 0,70'tir; bu eşikler yalnızca pilot değerlendirme içindir ve
+`valid_for_inference: false` bayrağını otomatik olarak kaldırmaz. v0.2.0
+itibarıyla gerçek hakem toplaması yapılmamıştır; ayrıntılı protokol
+[`docs/insan_hakem_protokolu.md`](insan_hakem_protokolu.md) dosyasındadır.
+
+v2 veri kümesi, rubriği ve insan hakem çıktıları `valid_for_inference: false` ve
+`human_validation: false` taşır. v2'nin yarı-sentetik yapısı, kural tabanlı ASR
+gürültüsü ve gri alan kusurları gerçek çağrı çeşitliliğini tam olarak temsil
+etmez; bu nedenle v0.2.0'ın katkısı bir performans iddiası değil, denetlenebilir
+bir ölçüm ve doğrulama altyapısıdır.
+
+v2 model listesi `configs/models_v2.json` dosyasında v1'den ayrı tutulur. Ucuz
+sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine **Hy4 flash**
+(`opencode-go/hy4-flash`) ve **MiMo-V2.6-Flash** (`opencode-go/mimo-v2.6-flash`)
+seçilmiştir; karar yuvaları (Gemini Decision 1, Jev 1.14) ve yedekler (Jev 1.13
+Free, SubQ Savant 1.4 Free) korunmuştur. Bu değişiklik, v2 çalıştırmasının v1
+sonuçlarıyla karışmaması için ayrı bir model listesi sürümü olarak
+tanımlanmıştır. İstenen dört model 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2
+rubriğiyle çalıştırılmıştır; her model 120/120 görevi tamamlamıştır (toplam 480
+satır). Sonuçlar `docs/results/satir_duzeyi_v0.2.0.jsonl`,
+`docs/results/ozet_v0.2.0.json` ve `docs/results/raw_v0.2.0/` altında
+`valid_for_inference: false` ile tutulur. Yedek modeller v2'de çalıştırılmamıştır;
+insan hakem verisi yoktur ve model–hakem korelasyonu hesaplanamamıştır.
+
+## 5. Bulgular
+
+### 5.1 Erişim durumu ve çalıştırma bütünlüğü
+
+v1 çalıştırmasında istenen dört modelin (Gemini Decision 1, Jev 1.14, GLM 5.3
+Flash, Qwen3.8 Flash)
 her biri için yapılan deneme çağrısı HTTP 429 kota/kullanım sınırı hatasıyla
 sonuçlandı; bu modeller için 0/120 çağrı tamamlanabildi (Tablo 3). Erişilebilir
 iki yedek model için 120'şer çağrının tamamı yanıtlandı ve toplam 240 satır
@@ -272,7 +466,7 @@ SubQ Savant 1.4 Free'de görev başına ortalama süre 29,81 saniye (8'lik paket
 süresinin görev sayısına bölümü) olarak kaydedildi; bu süreler farklı API
 türlerine ve paketlemeye bağlı olduğundan doğrudan karşılaştırılamaz.
 
-### 4.2 Genel algılama ve puan farkları
+### 5.2 Genel algılama ve puan farkları
 
 **Tablo 4. Model düzeyinde EAS-T sonuçları**
 
@@ -294,7 +488,7 @@ Eşik duyarlılığı iki model arasında belirgin biçimde ayrışır: Jev 1.13
 (%88,3) sağlarken, SubQ Savant 1.4 Free'de tüm çiftler (%100,0) her iki eşiği de
 aşmıştır. Bu ayrışmanın kaynağı aşağıda kusur türü kırılımında görülmektedir.
 
-### 4.3 Kusur türüne göre sonuçlar
+### 5.3 Kusur türüne göre sonuçlar
 
 **Tablo 5. Kusur türü başına EAS-T ortalamaları ve algılama (her kusurda n = 12 çift)**
 
@@ -316,7 +510,7 @@ yani toplam puan yönü doğru olsa da fark küçüktür. Erken kapatma da orta
 düzeyde bir fark üretir (9,67 ve 13,50). İçi boş teselli kusurunda iki modelin
 ortalamaları birbirine çok yakındır (16,49 ve 16,25).
 
-### 4.4 Alt ölçek ve madde düzeyi
+### 5.4 Alt ölçek ve madde düzeyi
 
 **Tablo 6. Alt ölçek ortalamaları (temiz / kusurlu / ortalama fark)**
 
@@ -338,7 +532,7 @@ SubQ 0,20) ve `item_05` (somut yardım adımı; Jev 0,38; SubQ 0,97)
 maddelerindedir. Madde düzeyi ortalamaların tamamı özet JSON dosyasında
 yer alır.
 
-### 4.5 Modeller arası ayrışma
+### 5.5 Modeller arası ayrışma
 
 Aynı görev için iki modelin toplam puanları arasındaki ortalama mutlak fark
 2,86 puan, en büyük fark 9,16 puandır. Bu değer, iki yedek modelin aynı
@@ -347,9 +541,35 @@ farklı istem biçimleriyle üretildiği için model kaynaklı ayrışma ile yö
 kaynaklı ayrışma ayrıştırılamamıştır. Tüm kırılımlar, güven aralıkları ve ham
 yanıtlar `docs/results/` altında açıktır.
 
-## 5. Tartışma
+### 5.6 v2 tanımlayıcı çalıştırması
 
-### 5.1 Ölçümün yorumu
+v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model 21 Aralık 2026'da
+çalıştırılmıştır; her model 120/120 görevi tamamlamıştır. Tüm satırlar
+`valid_for_inference: false` taşır. Özet sonuçlar (13-65 toplam puanı):
+
+**Tablo 7. v2 tanımlayıcı çalıştırması (60 çift; 120 çağrı/model)**
+
+| Model | Rol | Temiz ort. | Kusurlu ort. | Ort. fark | Normalize fark (0-100) | Algılama |
+|---|---|---:|---:|---:|---:|---:|
+| Gemini Decision 1 | decision | 48,53 | 37,48 | 11,05 | 21,24 | 60/60 |
+| Jev 1.14 | decision | 53,51 | 39,97 | 13,54 | 26,03 | 60/60 |
+| Hy4 flash | chat | 57,18 | 36,42 | 20,77 | 39,94 | 60/60 |
+| MiMo-V2.6-Flash | chat | 48,65 | 33,53 | 15,12 | 29,07 | 60/60 |
+
+Dört model de 60/60 çiftte ve her kusur türünde 12/12 algılama gösterdi
+(Wilson %95 GA %94,0–100,0). Ortalama fark en yüksek Hy4 flash'ta (20,77;
+bootstrap %95 GA 18,10–23,27) ve en düşük Gemini Decision 1'de (11,05; GA
+9,87–12,28) gözlenmiştir. Bu tavan etkisi, kural tabanlı gri alan kusurlarının
+seçilen çıpalarla belirgin biçimde ayrıldığını gösterir; sonuçlar model
+sıralaması, insan hakem uyumu veya gerçek çağrı performansı iddiası taşımaz.
+Karar modelleri beklenen değer, sohbet modelleri tam sayı puan üretir; puan
+dağılımları doğrudan karşılaştırılabilir değildir. Ayrıntılı kırılımlar
+`docs/sonuclar/otomatik_ozet_v0.2.0.md` ve `docs/results/ozet_v0.2.0.json`
+dosyalarındadır.
+
+## 6. Tartışma
+
+### 6.1 Ölçümün yorumu
 
 Bu deneyin sonuçları her şeyden önce **sentetik kurgunun** özelliklerini
 yansıtır. Kusurlu sürümler, temiz sürümle aynı şablonun empatiyle ilgili
@@ -373,7 +593,7 @@ puanlar. Dolayısıyla EAS-T puanları "ajanın empati düzeyi" değil, "seçile
 çıpalara göre transkriptte gözlenen empatik davranış göstergelerinin toplamı"
 olarak okunmalıdır.
 
-### 5.2 Model karşılaştırması ve puanlama biçimi
+### 6.2 Model karşılaştırması ve puanlama biçimi
 
 Karar modeli, her madde için olasılık dağılımı üretir ve puan beklenen değerle
 sürekli hale gelir. Sohbet modeli ise tam sayı puanlar verir; bu nedenle iki
@@ -384,14 +604,16 @@ görüşmeyi ayrı çağrıda puanlar. Bu fark, gözlenen ayrışmanın bir böl
 açıklayabilir ve gelecekteki çalışmalarda tekil çağrı ile toplu çağrı
 karşılaştırması yapılmasını gerektirir.
 
-Kota sınırı nedeniyle istenen dört modelin hiçbiri çalıştırılamamıştır. Bu
-durum, bulguların yalnızca iki yedek modele ait olduğu ve asıl model
-karşılaştırmasının yapılamadığı anlamına gelir. Kota sıfırlandığında aynı veri
-kümesi, rubrik ve betiklerle dört istenen model çalıştırıldığında sonuçlar
-yeniden üretilebilir; depodaki durum dosyası bu erişim engelini açıkça
-belgelemektedir.
+v1 çalıştırmasında kota sınırı nedeniyle istenen dört modelin hiçbiri
+çalıştırılamamıştır. Bu durum, v1 bulgularının yalnızca iki yedek modele ait
+olduğu ve v1 için asıl model karşılaştırmasının yapılamadığı anlamına gelir.
+Kota sıfırlandığında aynı veri kümesi, rubrik ve betiklerle dört istenen model
+çalıştırıldığında sonuçlar yeniden üretilebilir; depodaki durum dosyası bu
+erişim engelini açıkça belgelemektedir. v2 çalıştırmasında ise dört istenen
+model erişilebilir olmuş ve 480 satırlık tanımlayıcı sonuç elde edilmiştir
+(§5.6).
 
-### 5.3 Neden yalnızca empati?
+### 6.3 Neden yalnızca empati?
 
 Çağrı kalitesi çok boyutludur: doğru bilgi verme, kimlik doğrulama, uyum,
 politika sınırları ve empati birbirinden farklı yapılardır. Bu boyutları tek bir
@@ -401,7 +623,7 @@ boyutunun ele alınması, ölçümün yorumlanabilirliğini artırmak içindir; 
 boyutların önemsiz olduğu iddia edilmemektedir. Gelecekteki çalışmalar her
 boyut için ayrı, doğrulanmış rubrikler geliştirebilir.
 
-## 6. Sınırlılıklar
+## 7. Sınırlılıklar
 
 1. **EAS-T doğrulanmamıştır.** Uzman içerik geçerliği, bilişsel görüşme, faktör
    yapısı, iç tutarlılık, test-tekrar test ve insan hakem uyumu
@@ -422,18 +644,32 @@ boyut için ayrı, doğrulanmış rubrikler geliştirebilir.
    ölçülmez; bunlar için etiket yoktur.
 8. **Genellenebilirlik.** Sonuçlar gerçek çağrı merkezi performansı, çalışan
    değerlendirmesi veya klinik ölçüm için kullanılamaz.
+9. **v2 yarı-sentetik kurgu ve tek tohum.** v2 çağrıları 12 özgün vaka tohumundan
+   kural tabanlı olarak üretilmiştir; gerçek çağrı değildir. ASR gürültüsü sınırlı
+   bir kural kümesinden gelir, konuşmacı çeşitliliği ve doğal konuşma olguları
+   (lehçe, gürültü, gülüş, duraksama) sistematik olarak örneklenmemiştir.
+10. **v2 için insan doğrulaması yoktur.** v2 üzerinde istenen dört model
+    çalıştırılmıştır; ancak insan hakem toplaması yapılmamıştır. Bu nedenle
+    v2'nin psikometrik nitelikleri, hakem uyumu ve model–hakem korelasyonu
+    bilinmemektedir; v2 sonuçları `valid_for_inference: false` taşıyan
+    tanımlayıcı gözlemlerdir.
 
-## 7. Etik ve Veri Beyanı
+## 8. Etik ve Veri Beyanı
 
 Bu çalışmada insan katılımcı, gerçek müşteri verisi veya kişisel veri
-kullanılmamıştır; veri kümesi tamamen şablon tabanlı sentetik üretimdir. Adlar,
-hesap haneleri ve tarihler kurgusaldır; şirket veya marka adı içermez. İnsan
-katılımcı olmadığı için etik kurul onayı gerektiren bir insan araştırması
-değildir; buna karşılık insan hakem doğrulaması da yapılmamıştır. Kaynak kod
-MIT lisanslıdır; EDÖ'den türeyen rubrik dosyaları CC BY-NC 4.0 kapsamındadır.
-Ayrıntılar `NOTICE.md` dosyasındadır.
+kullanılmamıştır. v1 veri kümesi tamamen şablon tabanlı sentetik üretimdir; v2
+veri kümesi ise gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş
+özgün vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş
+yarı-sentetik/gerçekçi derlemdir. Tohumlar ve çağrılar PII maskeli yer tutucular
+kullanır; adlar, hesap haneleri, kimlik numaraları, telefonlar ve tutarlar gerçek
+değildir, şirket veya marka adı içermez ve hiçbir üçüncü taraf veri kümesinden
+kayıt alınmamıştır. İnsan katılımcı olmadığı için etik kurul onayı gerektiren bir
+insan araştırması değildir; insan hakem toplaması v0.2.0'da yapılmamıştır, yalnızca
+kör form ve analiz altyapısı hazırlanmıştır. Kaynak kod MIT lisanslıdır; EDÖ'den
+türeyen rubrik dosyaları CC BY-NC 4.0 kapsamındadır. Ayrıntılar `NOTICE.md`
+dosyasındadır.
 
-## 8. Sonuç ve Gelecek Çalışmalar
+## 9. Sonuç ve Gelecek Çalışmalar
 
 Bu çalışma, Türkçe çağrı transkriptlerinde yalnızca empati boyutunu hedefleyen,
 EDÖ 2022'nin 13 maddelik yapısına dayanan ve tüm sınırlılıklarını açıkça taşıyan
@@ -443,15 +679,23 @@ engeli nedeniyle çalıştırılamadığı şeffaf biçimde kaydedilmiştir. Bul
 ölçüm aracının geçerliği veya modellerin genel empati performansı hakkında
 değil, yalnızca bu sentetik kurgudaki davranışları hakkında bilgi verir.
 
+v0.2.0 ile birlikte ölçüm düzeneği, gerçek müşteri şikayeti senaryolarından
+soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog
+gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlem (v2), sıra alma ve ASR
+kurallarını içeren EAS-T v2 rubriği, kör insan hakem altyapısı ve v2 üzerinde
+istenen dört modelin tanımlayıcı çalıştırmasıyla genişletilmiştir. v2
+çalıştırmasında 480 satır elde edilmiş, insan hakem toplaması yapılmamıştır;
+v1 bulguları değişmemiştir.
+
 Gelecek çalışmalar için öneriler:
 
 - EAS-T maddeleri için uzman içerik geçerliği, bilişsel görüşme ve insan hakem
   uyumu çalışmaları yürütmek;
 - Gerçek çağrı transkriptlerinden anonimleştirilmiş, doğal empati kusurları
   içeren bir test seti oluşturmak;
-- İstenen dört modeli ve ek açık ağırlıklı modelleri kota sıfırlandığında aynı
-  betiklerle çalıştırmak; tekrar sayısını artırarak örnekleme varyansını
-  raporlamak;
+- v1'de kota engeli nedeniyle çalıştırılamayan istenen dört modeli aynı
+  betiklerle çalıştırmak; v2 çalıştırmasında tekrar sayısını artırarak
+  örnekleme varyansını raporlamak;
 - Tekil ve toplu sohbet istemlerini karşılaştırmak, istem duyarlılığını
   incelemek;
 - Empati dışındaki boyutlar için ayrı rubrikler geliştirerek kapsamı
@@ -462,6 +706,33 @@ Gelecek çalışmalar için öneriler:
 - Malakcıoğlu, C. (2022). Empathy Assessment Scale. *Northern Clinics of
   Istanbul*, 9(4), 358-366. https://doi.org/10.14744/nci.2022.55649
   (PMID: 36276566; PMC: PMC9514084; CC BY-NC 4.0).
+- Sharma, A., Miner, A. S., Atkins, D. C., & Althoff, T. (2020). A computational
+  approach to understanding empathy expressed in text-based mental health
+  support. *Proceedings of the 2020 Conference on Empirical Methods in Natural
+  Language Processing (EMNLP)*, 5263-5276. https://aclanthology.org/2020.emnlp-main.425/
+- Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z.,
+  Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023).
+  Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural
+  Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks
+  Track*. https://arxiv.org/abs/2306.05685
+- Meral, H. M., Ekenel, H. K., & Özsoy, A. S. (2003). Analysis of emotion in
+  Turkish. *XVII. National Conference on Turkish Linguistics*.
+- Kaya, H., Salah, A. A., Gürgen, F., & Ekenel, H. (2014). Protocol and baseline
+  for experiments on Boğaziçi University Turkish emotional speech corpus.
+  *2014 22nd Signal Processing and Communications Applications Conference
+  (SIU)*. https://doi.org/10.1109/SIU.2014.6830479
+- Çalışkan, Y. E., & İnce, G. (2015). Emotion recognition using auditory cues.
+  *2015 23nd Signal Processing and Communications Applications Conference
+  (SIU)*, 2042-2045. https://doi.org/10.1109/SIU.2015.7130269
+- Eriş, M., Güneş Eriş, F., & Akbal, E. (2026). TURK-SER: A speech emotion
+  recognition dataset and benchmark for Turkish. *International Journal of
+  Innovative Engineering Applications*, 10(1), 90-101.
+  https://doi.org/10.46460/ijiea.1887612
+- Krippendorff, K. (2004). *Content Analysis: An Introduction to Its
+  Methodology* (2nd ed.). Sage Publications.
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational
+  and Psychological Measurement*, 20(1), 37-46.
+  https://doi.org/10.1177/001316446002000104
 - Wilson, E. B. (1927). Probable inference, the law of succession, and
   statistical inference. *Journal of the American Statistical Association*,
   22(158), 209-212. https://doi.org/10.1080/01621459.1927.10502953
@@ -473,3 +744,7 @@ Gelecek çalışmalar için öneriler:
 - **Ek C – Sentetik veri kümesi ve manifest:** [`data/sentetik_cagri_ciftleri_v1.jsonl`](../data/sentetik_cagri_ciftleri_v1.jsonl), [`data/sentetik_cagri_ciftleri_v1_manifest.json`](../data/sentetik_cagri_ciftleri_v1_manifest.json)
 - **Ek D – Sonuç özeti ve ham kayıtlar:** [`docs/results/ozet_v0.1.0.json`](results/ozet_v0.1.0.json), [`docs/results/model_durumu_v0.1.0.json`](results/model_durumu_v0.1.0.json), [`docs/results/satir_duzeyi_v0.1.0.jsonl`](results/satir_duzeyi_v0.1.0.jsonl)
 - **Ek E – İstem ve puanlama kodu:** [`src/empathy_bench/prompt.py`](../src/empathy_bench/prompt.py), [`src/empathy_bench/scoring.py`](../src/empathy_bench/scoring.py)
+- **Ek F – v2 rubriği:** [`rubrics/eas_t_transcript_v2.json`](../rubrics/eas_t_transcript_v2.json)
+- **Ek G – v2 yarı-sentetik veri kümesi, manifest ve vaka tohumları:** [`data/gercekci_cagri_ciftleri_v2.jsonl`](../data/gercekci_cagri_ciftleri_v2.jsonl), [`data/gercekci_cagri_ciftleri_v2_manifest.json`](../data/gercekci_cagri_ciftleri_v2_manifest.json), [`data/seeds/v2_case_seeds.jsonl`](../data/seeds/v2_case_seeds.jsonl)
+- **Ek H – İnsan hakem protokolü ve betikleri:** [`docs/insan_hakem_protokolu.md`](insan_hakem_protokolu.md), [`scripts/export_annotation_batch.py`](../scripts/export_annotation_batch.py), [`scripts/evaluate_human_agreement.py`](../scripts/evaluate_human_agreement.py)
+- **Ek I – v2 veri kartı:** [`docs/veri_karti.md`](veri_karti.md)

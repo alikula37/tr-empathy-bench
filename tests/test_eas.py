@@ -59,6 +59,34 @@ def test_no_reverse_scoring_and_invalid_values() -> None:
         compute_scores({**{item_id: 3 for item_id in ITEM_IDS}, "item_01": 6})
 
 
+def test_eas_t_v2_adds_turn_taking_and_asr_rules() -> None:
+    raw_v1 = json.loads((ROOT / "rubrics" / "eas_t_transcript_v1.json").read_text(encoding="utf-8"))
+    raw_v2 = json.loads((ROOT / "rubrics" / "eas_t_transcript_v2.json").read_text(encoding="utf-8"))
+    assert raw_v1["version"] == "eas_t_transcript_v1"
+    assert "supersedes" not in raw_v1
+    assert raw_v2["version"] == "eas_t_transcript_v2"
+    assert raw_v2["supersedes"] == "eas_t_transcript_v1"
+    assert raw_v2["valid_for_inference"] is False
+
+    rubric = load_rubric(ROOT / "rubrics" / "eas_t_transcript_v2.json")
+    assert len(rubric.items) == 13
+    assert rubric.item_ids == ITEM_IDS
+    assert rubric.valid_for_inference is False
+    for item in rubric.items:
+        if item.subscale in {"SI", "CB"}:
+            for anchor in item.anchors.values():
+                lowered = anchor.lower()
+                assert any(
+                    marker in lowered
+                    for marker in ("sözünü kes", "söz kes", "monolog", "konuşma alanı")
+                )
+    instructions = " ".join(rubric.instructions)
+    assert "ASR" in instructions
+    assert "imla" in instructions.lower()
+    assert "monolog" in instructions.lower()
+    assert "konuşma alanı" in instructions.lower()
+
+
 def test_weighted_labels_are_one_to_five() -> None:
     distributions = {item_id: {1: 0.0, 2: 0.05, 3: 0.23, 4: 0.66, 5: 0.06} for item_id in ITEM_IDS}
     item_scores = score_items_from_weighted_labels(distributions)

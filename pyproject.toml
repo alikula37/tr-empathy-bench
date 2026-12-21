@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tr-empathy-bench"
-version = "0.1.0"
-description = "Türkçe çağrı transkriptlerinde EAS-T tabanlı empati ölçümü için sentetik karşılaştırma"
+version = "0.2.0"
+description = "Türkçe çağrı transkriptlerinde EAS-T tabanlı empati ölçümü için sentetik/yarı-sentetik karşılaştırma ve insan hakem altyapısı"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
