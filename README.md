@@ -321,7 +321,7 @@ tr-empathy-bench/
 │  ├─ gercekci_cagri_ciftleri_v2.jsonl # v2 yarı-sentetik veri kümesi
 │  └─ seeds/v2_case_seeds.jsonl        # 12 özgün, PII maskeli vaka tohumu
 ├─ docs/
-│  ├─ index.html                       # Statik Türkçe pano (v1 sonuçları)
+│  ├─ index.html                       # Statik Türkçe pano (v0.1.0 ve v0.2.0 sonuçları)
 │  ├─ makale.md                        # Türkçe makale (v0.2.0)
 │  ├─ veri_karti.md                    # v2 veri kartı
 │  ├─ insan_hakem_protokolu.md         # Kör hakem protokolü
@@ -394,7 +394,7 @@ python scripts/run_experiment.py --models fallbacks --opencode-command opencode
 # 7. v1 özet, çift analizi ve Markdown tabloları üret
 python scripts/analyze_results.py
 
-# 8. Statik panoyu üret (v1 sonuçları)
+# 8. Statik panoyu üret (v0.1.0 ve v0.2.0 sonuçları birlikte)
 python scripts/build_dashboard.py
 ```
 

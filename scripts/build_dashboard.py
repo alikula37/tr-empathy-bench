@@ -1,5 +1,9 @@
 # ruff: noqa: E501
-"""Özet JSON'dan Türkçe, çevrimdışı çalışan statik HTML panosu üretir."""
+"""Özet JSON'lardan Türkçe, çevrimdışı çalışan statik HTML panosu üretir.
+
+Pano v0.1.0 (sentetik v1) sonuçlarını tek başına veya v0.2.0 (yarı-sentetik v2)
+sonuçlarıyla birlikte iki sürüm olarak gösterebilir.
+"""
 
 from __future__ import annotations
 
@@ -11,6 +15,14 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/alikula37/tr-empathy-bench"
+
+DEFAULT_DEFECT_NAMES = {
+    "missing_empathy": "Empati ifadelerinin kaldırılması",
+    "dismissive_tone": "Küçümseyen / duyarsız ton",
+    "empty_reassurance": "İçi boş teselli / abartılı vaat",
+    "premature_close": "Erken kapatma",
+    "overtalk": "Aşırı konuşma / müşteriyi dinlememe",
+}
 
 
 def esc(value: Any) -> str:
@@ -32,7 +44,12 @@ def ci_text(ci: list[float] | None, formatter=pct) -> str:
 
 
 def render_status_tables(
-    summary: dict[str, Any], status: dict[str, Any], config: dict[str, Any]
+    summary: dict[str, Any],
+    status: dict[str, Any],
+    config: dict[str, Any],
+    *,
+    prefix: str = "",
+    version_label: str = "",
 ) -> str:
     labels = {model["key"]: model for model in config["models"]}
     model_status = status.get("models", {})
@@ -40,12 +57,14 @@ def render_status_tables(
     for key in config["requested"]:
         meta = labels[key]
         entry = model_status.get(key, {})
+        status_value = entry.get("status", "çalıştırılmadı")
+        badge = "badge-ok" if status_value == "completed" else "badge-unavailable"
         requested_rows.append(
             "<tr>"
             f"<td><code>{esc(key)}</code></td>"
             f"<td>{esc(meta['label'])}</td>"
             f"<td>{esc(meta['role'])}</td>"
-            f"<td><span class='badge badge-unavailable'>{esc(entry.get('status', 'çalıştırılmadı'))}</span></td>"
+            f"<td><span class='badge {badge}'>{esc(status_value)}</span></td>"
             f"<td class='num'>{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)}</td>"
             f"<td>{esc(entry.get('note_tr') or '-')}</td>"
             "</tr>"
@@ -53,35 +72,47 @@ def render_status_tables(
     fallback_rows = []
     for key in config.get("fallbacks", []):
         meta = labels[key]
-        entry = model_status.get(key, {})
-        status_value = entry.get("status", "çalıştırılmadı")
+        entry = model_status.get(key)
+        status_value = entry.get("status", "çalıştırılmadı") if entry else "çalıştırılmadı"
         badge = "badge-ok" if status_value == "completed" else "badge-unavailable"
+        completed = (
+            f"{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)}" if entry else "—"
+        )
         fallback_rows.append(
             "<tr>"
             f"<td><code>{esc(key)}</code></td>"
             f"<td>{esc(meta['label'])}</td>"
-            f"<td>{esc(entry.get('role', meta['role']))}</td>"
+            f"<td>{esc(entry.get('role', meta['role']) if entry else meta['role'])}</td>"
             f"<td><span class='badge {badge}'>{esc(status_value)}</span></td>"
-            f"<td class='num'>{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)}</td>"
+            f"<td class='num'>{completed}</td>"
             f"<td>{esc(meta.get('fallback_for') or '-')}</td>"
             "</tr>"
         )
+    if summary.get("unavailable_requested_models"):
+        intro = (
+            "İstenen dört model birer deneme çağrısıyla sınandı. Kota/erişim engeli "
+            "nedeniyle çalıştırılamayanlar aşağıda açıkça işaretlendi; sonuçlar yalnızca "
+            "çalıştırılabilen yedek modeller için raporlanır."
+        )
+    else:
+        intro = (
+            "İstenen modellerin tamamı bu sürümde çalıştırılmış ve tamamlanmıştır; yedek "
+            "modeller çağrılmamıştır. Tamamlanan görev sayıları çalıştırma durum kaydından gelir."
+        )
     return f"""
-    <section id="erisim">
-      <h2>Model erişim durumu</h2>
-      <p class="muted">İstenen dört model birer deneme çağrısıyla sınandı. Kota/erişim engeli
-      nedeniyle çalıştırılamayanlar aşağıda açıkça işaretlendi; sonuçlar yalnızca
-      çalıştırılabilen yedek modeller için raporlanır.</p>
+    <section id="{esc(prefix)}erisim">
+      <h2>{esc(version_label)}Model erişim durumu</h2>
+      <p class="muted">{intro}</p>
       <div class="table-wrap">
       <table>
-        <caption>İstenen modeller</caption>
+        <caption>{esc(version_label)}İstenen modeller</caption>
         <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Not</th></tr></thead>
         <tbody>{"".join(requested_rows)}</tbody>
       </table>
       </div>
       <div class="table-wrap">
       <table>
-        <caption>Erişilebilir yedek modeller</caption>
+        <caption>{esc(version_label)}Yedek modeller</caption>
         <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Yerine</th></tr></thead>
         <tbody>{"".join(fallback_rows)}</tbody>
       </table>
@@ -90,7 +121,13 @@ def render_status_tables(
     """
 
 
-def render_model_table(summary: dict[str, Any]) -> str:
+def render_model_table(
+    summary: dict[str, Any],
+    *,
+    prefix: str = "",
+    heading: str = "Model karşılaştırması",
+    extra_note: str = "",
+) -> str:
     rows = []
     for model in summary["by_model"].values():
         rows.append(
@@ -106,13 +143,17 @@ def render_model_table(summary: dict[str, Any]) -> str:
             f"<td class='num'>{num(model['mean_delta_normalized_100'])}<br><span class='muted'>{ci_text(model.get('delta_total_bootstrap_95'), num)}</span></td>"
             "</tr>"
         )
+    note = (
+        " Parantez içi değerler Wilson %95 güven aralığı (algılama) ve 2000 tekrarlı "
+        "bootstrap %95 güven aralığıdır (fark)."
+    )
+    if extra_note:
+        note = f"{note} {extra_note}"
     return f"""
-    <section id="karsilastirma">
-      <h2>Model karşılaştırması</h2>
+    <section id="{esc(prefix)}karsilastirma">
+      <h2>{esc(heading)}</h2>
       <p class="muted">Algılama kuralı: aynı çiftte temiz çağrının EAS-T toplam puanı, kusurlu
-      çağrının toplamından büyükse kusur algılanmış sayılır (fark &gt; 0). Parantez içi
-      değerler Wilson %95 güven aralığı (algılama) ve 2000 tekrarlı bootstrap %95 güven
-      aralığıdır (fark).</p>
+      çağrının toplamından büyükse kusur algılanmış sayılır (fark &gt; 0).{esc(note)}</p>
       <div class="table-wrap">
       <table>
         <thead><tr>
@@ -127,18 +168,26 @@ def render_model_table(summary: dict[str, Any]) -> str:
     """
 
 
-def render_defect_chart(summary: dict[str, Any]) -> str:
-    defect_names = {
-        "missing_empathy": "Empati ifadelerinin kaldırılması",
-        "dismissive_tone": "Küçümseyen / duyarsız ton",
-        "empty_reassurance": "İçi boş teselli / abartılı vaat",
-        "premature_close": "Erken kapatma",
-        "overtalk": "Aşırı konuşma / müşteriyi dinlememe",
-    }
+def _defect_names(summary: dict[str, Any], use_dataset_labels: bool) -> dict[str, str]:
+    if use_dataset_labels:
+        labels = summary.get("dataset", {}).get("defect_labels_tr")
+        if labels:
+            return labels
+    return DEFAULT_DEFECT_NAMES
+
+
+def render_defect_chart(
+    summary: dict[str, Any],
+    *,
+    defect_names: dict[str, str] | None = None,
+    prefix: str = "",
+    heading: str = "Kusur türüne göre algılama",
+) -> str:
+    names = defect_names or DEFAULT_DEFECT_NAMES
     blocks = []
     for model in summary["by_model"].values():
         bars = []
-        for defect, name_tr in defect_names.items():
+        for defect, name_tr in names.items():
             item = model["by_defect"].get(defect)
             if not item:
                 continue
@@ -154,14 +203,57 @@ def render_defect_chart(summary: dict[str, Any]) -> str:
             f"<div class='chart-card'><h3>{esc(model['label'])}</h3>{''.join(bars)}</div>"
         )
     return f"""
-    <section id="kusurlar">
-      <h2>Kusur türüne göre algılama</h2>
+    <section id="{esc(prefix)}kusurlar">
+      <h2>{esc(heading)}</h2>
       <div class="chart-grid">{"".join(blocks)}</div>
     </section>
     """
 
 
-def render_subscales(summary: dict[str, Any]) -> str:
+def render_defect_table(
+    summary: dict[str, Any],
+    defect_names: dict[str, str],
+    *,
+    prefix: str = "",
+    heading: str = "Kusur türüne göre puan kırılımı",
+) -> str:
+    rows = []
+    for model in summary["by_model"].values():
+        for defect, name_tr in defect_names.items():
+            item = model["by_defect"].get(defect)
+            if not item:
+                continue
+            rows.append(
+                "<tr>"
+                f"<td>{esc(model['label'])}</td>"
+                f"<td>{esc(name_tr)}</td>"
+                f"<td class='num'>{item['detected']}/{item['n_pairs']}</td>"
+                f"<td class='num'><strong>{pct(item['detection_rate'])}</strong></td>"
+                f"<td class='num'>{num(item['mean_clean_total'])}</td>"
+                f"<td class='num'>{num(item['mean_defect_total'])}</td>"
+                f"<td class='num'>{num(item['mean_delta_total'])}</td>"
+                "</tr>"
+            )
+    return f"""
+    <section id="{esc(prefix)}kusur-tablosu">
+      <h2>{esc(heading)}</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Kusur türü</th><th>Algılanan / çift</th><th>Algılama oranı</th>
+        <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th></tr></thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+      </div>
+    </section>
+    """
+
+
+def render_subscales(
+    summary: dict[str, Any],
+    *,
+    prefix: str = "",
+    heading: str = "Alt ölçek ve madde düzeyi",
+) -> str:
     rows = []
     for model in summary["by_model"].values():
         for subscale, item in model["by_subscale"].items():
@@ -194,8 +286,8 @@ def render_subscales(summary: dict[str, Any]) -> str:
             f"<tbody>{''.join(item_rows)}</tbody></table></div></details>"
         )
     return f"""
-    <section id="alt-olcekler">
-      <h2>Alt ölçek ve madde düzeyi</h2>
+    <section id="{esc(prefix)}alt-olcekler">
+      <h2>{esc(heading)}</h2>
       <div class="table-wrap">
       <table>
         <thead><tr><th>Model</th><th>Alt ölçek</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead>
@@ -207,28 +299,40 @@ def render_subscales(summary: dict[str, Any]) -> str:
     """
 
 
-def render_dashboard(
-    summary: dict[str, Any],
-    status: dict[str, Any],
-    config: dict[str, Any],
-) -> str:
+def render_kpis(summary: dict[str, Any]) -> str:
     meta = summary.get("dataset", {})
     kpis = [
         ("Çift", str(summary["n_pairs"])),
         ("Çağrı / model", str(meta.get("n_calls", "-"))),
+        ("Değerlendirme satırı", str(summary["n_rows"])),
         ("Çalıştırılan model", str(summary["n_models"])),
-        ("İstenen model", str(len(summary["requested_models"]))),
+        ("İstenen model", str(len(summary.get("requested_models", [])))),
+        ("İnsan doğrulama", "Yok"),
     ]
-    kpi_html = "".join(
-        f"<div class='kpi'><div class='kpi-value'>{esc(value)}</div><div class='kpi-label'>{esc(label)}</div></div>"
-        for label, value in kpis
+    return (
+        "<div class='kpis'>"
+        + "".join(
+            f"<div class='kpi'><div class='kpi-value'>{esc(value)}</div><div class='kpi-label'>{esc(label)}</div></div>"
+            for label, value in kpis
+        )
+        + "</div>"
     )
+
+
+def render_version_intro(
+    summary: dict[str, Any],
+    *,
+    version: str,
+    heading: str,
+    description: str,
+    extra_html: str = "",
+) -> str:
     executed_html = "".join(
         f"<li>{esc(model['label'])} (<code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code>)</li>"
         for model in summary["by_model"].values()
     )
     unavailable_html = ""
-    if summary["unavailable_requested_models"]:
+    if summary.get("unavailable_requested_models"):
         unavailable_html = (
             "<p class='muted'>Çalıştırılamayan istenen modeller: "
             + ", ".join(
@@ -237,6 +341,214 @@ def render_dashboard(
             )
             + ".</p>"
         )
+    caveat = summary.get("caveat_tr", "")
+    caveat_html = f"<p class='muted'>{esc(caveat)}</p>" if caveat else ""
+    return f"""
+    <section id="{esc(version)}" class="version-intro">
+      <h2>{esc(heading)}</h2>
+      <p>{esc(description)}</p>
+      {extra_html}
+      {render_kpis(summary)}
+      <p>Çalıştırılan modeller:</p>
+      <ul>{executed_html}</ul>
+      {unavailable_html}
+      {caveat_html}
+      <p class="muted">Özet üretim zamanı (UTC): {esc(summary.get("generated_at", "-"))}</p>
+    </section>
+    """
+
+
+def render_version_overview(summary: dict[str, Any], v2_summary: dict[str, Any]) -> str:
+    v1_unavailable = len(summary.get("unavailable_requested_models", []))
+    v2_status = (
+        f"{v2_summary['n_models']} istenen model"
+        if not v2_summary.get("unavailable_requested_models")
+        else f"{v2_summary['n_models']} model; {len(v2_summary['unavailable_requested_models'])} istenen çalıştırılamadı"
+    )
+    rows = [
+        (
+            "v0.1.0",
+            "Sentetik v1 (12 senaryo × 5 kusur)",
+            summary.get("rubric", {}).get("version", "EAS-T v1"),
+            str(summary["n_pairs"]),
+            str(summary["n_rows"]),
+            f"{summary['n_models']} yedek model ({v1_unavailable} istenen model erişilemedi)",
+            "Yok",
+        ),
+        (
+            "v0.2.0",
+            "Yarı-sentetik/gerçekçi v2 (12 özgün vaka tohumu × 5 gri alan kusuru)",
+            v2_summary.get("rubric", {}).get("version", "EAS-T v2"),
+            str(v2_summary["n_pairs"]),
+            str(v2_summary["n_rows"]),
+            v2_status,
+            "Yok",
+        ),
+    ]
+    body = "".join(
+        "<tr>"
+        f"<td><strong>{esc(version)}</strong></td>"
+        f"<td>{esc(dataset)}</td>"
+        f"<td><code>{esc(rubric)}</code></td>"
+        f"<td class='num'>{esc(pairs)}</td>"
+        f"<td class='num'>{esc(rows_n)}</td>"
+        f"<td>{esc(models)}</td>"
+        f"<td>{esc(human)}</td>"
+        "</tr>"
+        for version, dataset, rubric, pairs, rows_n, models, human in rows
+    )
+    return f"""
+    <section id="surumler">
+      <h2>Sürüm karşılaştırması</h2>
+      <p class="muted">v0.1.0 verisi tamamen şablon tabanlı sentetiktir. v0.2.0 verisi ise
+      gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları
+      ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlemdir.
+      Her iki sürümün tüm çıktıları <code>valid_for_inference: false</code> ve
+      <code>human_validation: false</code> taşır; v1 sonuçları v2'ye taşınamaz.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sürüm</th><th>Veri kümesi</th><th>Rubrik</th><th>Çift</th><th>Satır</th>
+        <th>Çalıştırılan model</th><th>İnsan doğrulama</th></tr></thead>
+        <tbody>{body}</tbody>
+      </table>
+      </div>
+    </section>
+    """
+
+
+def render_dashboard(
+    summary: dict[str, Any],
+    status: dict[str, Any],
+    config: dict[str, Any],
+    v2: dict[str, Any] | None = None,
+) -> str:
+    v1_sections = "".join(
+        [
+            render_version_intro(
+                summary,
+                version="v0.1.0",
+                heading="v0.1.0 · Sentetik v1 sonuçları",
+                description=(
+                    "Bu deney yalnızca empati ölçümüne odaklanır. Uyum, kimlik doğrulama, "
+                    "yanlış politika veya süreç doğruluğu gibi boyutlar kapsam dışıdır. "
+                    "Değerlendirme, 12 senaryo × 5 empati kusuru = 60 dengeli çift "
+                    "(120 çağrı) üzerinde yapılır."
+                ),
+            ),
+            render_status_tables(summary, status, config, version_label="v0.1.0 · "),
+            render_model_table(summary, heading="Model karşılaştırması (v0.1.0)"),
+            render_defect_chart(summary, heading="Kusur türüne göre algılama (v0.1.0)"),
+            render_subscales(summary, heading="Alt ölçek ve madde düzeyi (v0.1.0)"),
+        ]
+    )
+
+    v2_sections = ""
+    overview = ""
+    links_v2 = ""
+    if v2 is not None:
+        v2_summary = v2["summary"]
+        v2_status = v2["status"]
+        v2_config = v2["config"]
+        defect_names = _defect_names(v2_summary, use_dataset_labels=True)
+        overview = render_version_overview(summary, v2_summary)
+        v2_sections = "".join(
+            [
+                render_version_intro(
+                    v2_summary,
+                    version="v0.2.0",
+                    heading="v0.2.0 · Yarı-sentetik/gerçekçi v2 sonuçları",
+                    description=(
+                        "v2 veri kümesi, gerçek müşteri şikayeti senaryolarından soyutlanarak "
+                        "oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü "
+                        "ile üretilmiş yarı-sentetik/gerçekçi derlemdir. 12 vaka tohumu × 5 gri "
+                        "alan empati kusuru = 60 dengeli çift (120 çağrı) EAS-T v2 ile puanlanır."
+                    ),
+                    extra_html=(
+                        "<p class='muted'>Karar modelleri beklenen değer, sohbet modelleri tam "
+                        "sayı puan üretir; puan dağılımları doğrudan aynı ölçekte değildir. "
+                        "Sonuçlar tanımlayıcıdır ve insan hakem doğrulaması yoktur.</p>"
+                    ),
+                ),
+                render_status_tables(
+                    v2_summary,
+                    v2_status,
+                    v2_config,
+                    prefix="v2-",
+                    version_label="v0.2.0 · ",
+                ),
+                render_model_table(
+                    v2_summary,
+                    prefix="v2-",
+                    heading="Model karşılaştırması (v0.2.0 · yarı-sentetik v2)",
+                    extra_note=(
+                        "v2'de istenen dört modelin tamamı 120/120 görev tamamlamıştır; "
+                        "yedek modeller çağrılmamıştır."
+                    ),
+                ),
+                render_defect_chart(
+                    v2_summary,
+                    defect_names=defect_names,
+                    prefix="v2-",
+                    heading="Kusur türüne göre algılama (v0.2.0)",
+                ),
+                render_defect_table(
+                    v2_summary,
+                    defect_names,
+                    prefix="v2-",
+                    heading="Kusur türüne göre puan kırılımı (v0.2.0)",
+                ),
+                render_subscales(
+                    v2_summary,
+                    prefix="v2-",
+                    heading="Alt ölçek ve madde düzeyi (v0.2.0)",
+                ),
+            ]
+        )
+        links_v2 = f"""
+      <li><a href="{REPO_URL}/blob/main/docs/veri_karti.md">Veri kartı (v2)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/insan_hakem_protokolu.md">Kör insan hakem protokolü (v2)</a></li>
+      <li><a href="{REPO_URL}/blob/main/rubrics/eas_t_transcript_v2.json">EAS-T v2 rubriği (JSON)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/ozet_v0.2.0.json">v0.2.0 özet JSON (<code>valid_for_inference: false</code>)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/satir_duzeyi_v0.2.0.jsonl">v0.2.0 satır düzeyi sonuçlar (JSONL)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/cift_analizi_v0.2.0.jsonl">v0.2.0 çift analizi (JSONL)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/model_durumu_v0.2.0.json">v0.2.0 model durumu (JSON)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/sonuclar/otomatik_ozet_v0.2.0.md">v0.2.0 otomatik özet (Markdown)</a></li>"""
+
+    subtitle = (
+        "EAS-T v0.1.0 (sentetik) ve EAS-T v2 (yarı-sentetik/gerçekçi) · kontrollü çift "
+        "karşılaştırmaları · <code>valid_for_inference: false</code>"
+        if v2 is not None
+        else "EAS-T v0.1.0 · sentetik kontrollü çift karşılaştırması · <code>valid_for_inference: false</code>"
+    )
+    if v2 is not None:
+        banner_body = (
+            "v0.1.0 etiketleri sentetiktir; v0.2.0 verisi gerçek müşteri şikayeti "
+            "senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı "
+            "ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlemdir; "
+            "gerçek çağrı, müşteri veya şirket verisi içermez. EAS-T, özgün EDÖ'nün "
+            "(Malakcıoğlu, 2022) 13 maddelik öz-bildirim yapısından türetilmiş, psikometrik "
+            "olarak doğrulanmamış bir transkript uyarlamasıdır. İnsan hakem doğrulaması yoktur; "
+            "bu pano gerçek çağrı performansı, insan hakem değerlendirmesi veya genellenebilir "
+            "model sıralaması iddiası taşımaz; tüm çıktılar <code>valid_for_inference: false</code> taşır."
+        )
+        nav_html = (
+            "<nav class='nav' aria-label='Bölümler'>"
+            "<a href='#surumler'>Sürüm karşılaştırması</a>"
+            "<a href='#v0.1.0'>v0.1.0 · sentetik v1</a>"
+            "<a href='#v0.2.0'>v0.2.0 · yarı-sentetik v2</a>"
+            "</nav>"
+        )
+        footer = "tr-empathy-bench · v0.1.0 + v0.2.0 · sentetik ve yarı-sentetik değerlendirme çalışmaları"
+    else:
+        banner_body = (
+            "Tüm etiketler sentetiktir; EAS-T, özgün EDÖ'nün (Malakcıoğlu, 2022) 13 maddelik "
+            "öz-bildirim yapısından türetilmiş, psikometrik olarak doğrulanmamış bir transkript "
+            "uyarlamasıdır. Bu pano gerçek çağrı performansı, insan hakem değerlendirmesi veya "
+            "genellenebilir model sıralaması iddiası taşımaz."
+        )
+        nav_html = ""
+        footer = "tr-empathy-bench · v0.1.0 · sentetik değerlendirme çalışması"
+
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -257,9 +569,12 @@ h1 {{ margin: 0 0 6px; font-size: 1.9rem; }}
 h2 {{ margin: 0 0 10px; font-size: 1.35rem; }}
 h3 {{ margin: 0 0 12px; font-size: 1.05rem; }}
 .subtitle {{ color: var(--muted); margin: 0; }}
+.nav {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }}
+.nav a {{ color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.86rem; text-decoration: none; }}
 main {{ padding: 22px 24px 60px; }}
 .banner {{ background: var(--warn-bg); color: var(--warn); border: 1px solid #f4cfb8; border-radius: 10px; padding: 12px 16px; margin: 18px 0; font-size: 0.95rem; }}
 section {{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 18px 0; }}
+.version-intro {{ border-left: 4px solid var(--accent); }}
 .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }}
 .kpi {{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }}
 .kpi-value {{ font-size: 1.8rem; font-weight: 700; color: var(--accent); }}
@@ -293,34 +608,18 @@ footer {{ color: var(--muted); font-size: 0.85rem; text-align: center; margin-to
 <header>
   <div class="inner">
     <h1>Türkçe Çağrı Transkriptlerinde Empati Ölçümü</h1>
-    <p class="subtitle">EAS-T v0.1.0 · sentetik kontrollü çift karşılaştırması · <code>valid_for_inference: false</code></p>
+    <p class="subtitle">{subtitle}</p>
+    {nav_html}
   </div>
 </header>
 <main>
   <div class="banner">
-    <strong>Yöntemsel uyarı:</strong> Tüm etiketler sentetiktir; EAS-T, özgün EDÖ'nün
-    (Malakcıoğlu, 2022) 13 maddelik öz-bildirim yapısından türetilmiş, psikometrik olarak
-    doğrulanmamış bir transkript uyarlamasıdır. Bu pano gerçek çağrı performansı, insan
-    hakem değerlendirmesi veya genellenebilir model sıralaması iddiası taşımaz.
+    <strong>Yöntemsel uyarı:</strong> {banner_body}
   </div>
 
-  <div class="kpis">{kpi_html}</div>
-
-  <section id="ozet">
-    <h2>Kapsam ve çalıştırma özeti</h2>
-    <p>Bu deney yalnızca <strong>empati</strong> ölçümüne odaklanır. Uyum, kimlik doğrulama,
-    yanlış politika veya süreç doğruluğu gibi boyutlar kapsam dışıdır. Değerlendirme,
-    12 senaryo × 5 empati kusuru = 60 dengeli çift (120 çağrı) üzerinde yapılır.</p>
-    <p>Çalıştırılan modeller:</p>
-    <ul>{executed_html}</ul>
-    {unavailable_html}
-    <p class="muted">Üretim zamanı (UTC): {esc(summary["generated_at"])}</p>
-  </section>
-
-  {render_status_tables(summary, status, config)}
-  {render_model_table(summary)}
-  {render_defect_chart(summary)}
-  {render_subscales(summary)}
+  {overview}
+  {v1_sections}
+  {v2_sections}
 
   <section id="yontem" class="links">
     <h2>Yöntem, sınırlılıklar ve belgeler</h2>
@@ -328,9 +627,9 @@ footer {{ color: var(--muted); font-size: 0.85rem; text-align: center; margin-to
       <li><a href="{REPO_URL}/blob/main/docs/makale.md">Makale (Türkçe)</a></li>
       <li><a href="{REPO_URL}/blob/main/docs/veri_karti.md">Veri kartı</a></li>
       <li><a href="{REPO_URL}/blob/main/rubrics/eas_2022.json">Özgün EDÖ 2022 maddeleri (JSON)</a></li>
-      <li><a href="{REPO_URL}/blob/main/rubrics/eas_t_transcript_v1.json">EAS-T transkript rubriği (JSON)</a></li>
-      <li><a href="{REPO_URL}/blob/main/docs/results/ozet_v0.1.0.json">Özet JSON (<code>valid_for_inference: false</code>)</a></li>
-      <li><a href="{REPO_URL}/blob/main/docs/results/satir_duzeyi_v0.1.0.jsonl">Satır düzeyi sonuçlar (JSONL)</a></li>
+      <li><a href="{REPO_URL}/blob/main/rubrics/eas_t_transcript_v1.json">EAS-T transkript rubriği v1 (JSON)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/ozet_v0.1.0.json">v0.1.0 özet JSON (<code>valid_for_inference: false</code>)</a></li>
+      <li><a href="{REPO_URL}/blob/main/docs/results/satir_duzeyi_v0.1.0.jsonl">v0.1.0 satır düzeyi sonuçlar (JSONL)</a></li>{links_v2}
       <li><a href="{REPO_URL}">Depo ana sayfası</a></li>
     </ul>
     <p class="muted">EAS-T puanı: 13 maddenin toplamı (13–65), ters madde yok; raporlama için
@@ -338,7 +637,7 @@ footer {{ color: var(--muted); font-size: 0.85rem; text-align: center; margin-to
     CB (2, 5, 6, 8, 11), EI (3, 7, 9, 13).</p>
   </section>
 </main>
-<footer>tr-empathy-bench · v0.1.0 · sentetik değerlendirme çalışması</footer>
+<footer>{footer}</footer>
 </body>
 </html>
 """
@@ -362,6 +661,21 @@ def main() -> int:
         default=ROOT / "configs" / "models.json",
     )
     parser.add_argument(
+        "--v2-summary",
+        type=Path,
+        default=ROOT / "docs" / "results" / "ozet_v0.2.0.json",
+    )
+    parser.add_argument(
+        "--v2-status",
+        type=Path,
+        default=ROOT / "docs" / "results" / "model_durumu_v0.2.0.json",
+    )
+    parser.add_argument(
+        "--v2-config",
+        type=Path,
+        default=ROOT / "configs" / "models_v2.json",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=ROOT / "docs" / "index.html",
@@ -371,7 +685,15 @@ def main() -> int:
     summary = json.loads(args.summary.read_text(encoding="utf-8"))
     status = json.loads(args.status.read_text(encoding="utf-8"))
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    html_text = render_dashboard(summary, status, config)
+    v2 = None
+    v2_paths = (args.v2_summary, args.v2_status, args.v2_config)
+    if all(path.is_file() for path in v2_paths):
+        v2 = {
+            "summary": json.loads(args.v2_summary.read_text(encoding="utf-8")),
+            "status": json.loads(args.v2_status.read_text(encoding="utf-8")),
+            "config": json.loads(args.v2_config.read_text(encoding="utf-8")),
+        }
+    html_text = render_dashboard(summary, status, config, v2=v2)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html_text, encoding="utf-8", newline="\n")
     print(f"Pano yazıldı: {args.out}")
