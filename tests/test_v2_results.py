@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,11 +68,65 @@ def test_v2_summary_and_pairwise_are_flagged_and_cover_pairs() -> None:
     assert summary["rubric"]["valid_for_inference"] is False
     assert summary["dataset"]["semi_synthetic"] is True
     assert summary["dataset"]["valid_for_inference"] is False
+    assert "planlanan" not in summary["caveat_tr"]
+    assert "480 satırlık tanımlayıcı çalıştırmaya dayanır" in summary["caveat_tr"]
+    assert "yedek model çalıştırılmamıştır" in summary["caveat_tr"]
 
     pairwise = _jsonl(RESULTS / "cift_analizi_v0.2.0.jsonl")
     assert len(pairwise) == 240
     assert {item["model_key"] for item in pairwise} == REQUESTED
     assert all(item["valid_for_inference"] is False for item in pairwise)
+
+
+def test_v2_summary_regeneration_matches_committed(tmp_path: Path) -> None:
+    out_json = tmp_path / "ozet.json"
+    out_pairwise = tmp_path / "cift.jsonl"
+    out_markdown = tmp_path / "ozet.md"
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "analyze_results.py"),
+            "--rows",
+            str(RESULTS / "satir_duzeyi_v0.2.0.jsonl"),
+            "--status",
+            str(RESULTS / "model_durumu_v0.2.0.json"),
+            "--config",
+            str(ROOT / "configs" / "models_v2.json"),
+            "--dataset-manifest",
+            str(ROOT / "data" / "gercekci_cagri_ciftleri_v2_manifest.json"),
+            "--out",
+            str(out_json),
+            "--pairwise-out",
+            str(out_pairwise),
+            "--markdown-out",
+            str(out_markdown),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    generated = json.loads(out_json.read_text(encoding="utf-8"))
+    committed = json.loads((RESULTS / "ozet_v0.2.0.json").read_text(encoding="utf-8"))
+    generated.pop("generated_at")
+    committed.pop("generated_at")
+    assert generated == committed
+    assert out_pairwise.read_text(encoding="utf-8") == (
+        RESULTS / "cift_analizi_v0.2.0.jsonl"
+    ).read_text(encoding="utf-8")
+    committed_md = (ROOT / "docs" / "sonuclar" / "otomatik_ozet_v0.2.0.md").read_text(
+        encoding="utf-8"
+    )
+    generated_lines = [
+        line
+        for line in out_markdown.read_text(encoding="utf-8").splitlines()
+        if not line.startswith("- Üretim zamanı (UTC):")
+    ]
+    committed_lines = [
+        line for line in committed_md.splitlines() if not line.startswith("- Üretim zamanı (UTC):")
+    ]
+    assert generated_lines == committed_lines
 
 
 def test_v2_raw_responses_exist_and_are_flagged() -> None:

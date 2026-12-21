@@ -640,7 +640,7 @@ def main() -> int:
         "fallbacks": config["fallbacks"],
         "note_tr": (
             "Durum kaydı yalnızca çağrı erişimini ve çalıştırma sonucunu belgeler; "
-            "kota engelleri nedeniyle istenen modellerin bir kısmı çalıştırılamamış olabilir."
+            "güncel durum her modelin kendi status ve tamamlanan görev alanlarında gösterilir."
         ),
         "models": existing_status,
     }

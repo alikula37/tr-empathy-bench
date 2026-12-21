@@ -78,7 +78,7 @@ footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top
       <table>
         <thead><tr><th>Sürüm</th><th>Veri kümesi</th><th>Rubrik</th><th>Çift</th><th>Satır</th>
         <th>Çalıştırılan model</th><th>İnsan doğrulama</th></tr></thead>
-        <tbody><tr><td><strong>v0.1.0</strong></td><td>Sentetik v1 (12 senaryo × 5 kusur)</td><td><code>eas_t_transcript_v1</code></td><td class='num'>60</td><td class='num'>240</td><td>2 yedek model (4 istenen model erişilemedi)</td><td>Yok</td></tr><tr><td><strong>v0.2.0</strong></td><td>Yarı-sentetik/gerçekçi v2 (12 özgün vaka tohumu × 5 gri alan kusuru)</td><td><code>eas_t_transcript_v2</code></td><td class='num'>60</td><td class='num'>480</td><td>4 istenen model</td><td>Yok</td></tr></tbody>
+        <tbody><tr><td><strong>v0.1.0</strong></td><td>Sentetik v1 (12 senaryo × 5 kusur)</td><td><code>eas_t_transcript_v1</code></td><td class='num'>60</td><td class='num'>240</td><td>2 yedek model (4 istenen model erişilemedi)</td><td>Yok</td></tr><tr><td><strong>v0.2.0</strong></td><td>Yarı-sentetik/gerçekçi v2 (12 özgün vaka tohumu × 5 gri alan kusuru)</td><td><code>eas_t_transcript_v2</code></td><td class='num'>60</td><td class='num'>480</td><td>4 istenen model (tamamı tamamlandı; yedek çalıştırılmadı)</td><td>Yok</td></tr></tbody>
       </table>
       </div>
     </section>
@@ -92,7 +92,7 @@ footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top
       <p>Çalıştırılan modeller:</p>
       <ul><li>Jev 1.13 Free (<code>opencode/jev-1.13-free</code>)</li><li>SubQ Savant 1.4 Free (<code>opencode-go/subq-savant-1.4-free</code>)</li></ul>
       <p class='muted'>Çalıştırılamayan istenen modeller: Gemini Decision 1 (unavailable), Jev 1.14 (unavailable), GLM 5.3 Flash (unavailable), Qwen3.8 Flash (unavailable).</p>
-      <p class='muted'>Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir.</p>
+      <p class='muted'>Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. İstenen modellerin tamamı (Gemini Decision 1, Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash) kota/erişim engeli nedeniyle çalıştırılamamıştır; sonuçlar yalnızca erişilebilen yedek modeller (Jev 1.13 Free, SubQ Savant 1.4 Free) içindir.</p>
       <p class="muted">Özet üretim zamanı (UTC): 2026-12-18T21:13:04+00:00</p>
     </section>
     
@@ -156,8 +156,8 @@ footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top
       <p>Çalıştırılan modeller:</p>
       <ul><li>Gemini Decision 1 (<code>opencode-go/gemini-decision-1</code>)</li><li>Hy4 flash (<code>opencode-go/hy4-flash</code>)</li><li>Jev 1.14 (<code>opencode-go/jev-1.14</code>)</li><li>MiMo-V2.6-Flash (<code>opencode-go/mimo-v2.6-flash</code>)</li></ul>
       
-      <p class='muted'>Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı çiftlerine ve EAS-T v2&#x27;ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. Sonuçlar dört planlanan modelin tamamı için geçerlidir.</p>
-      <p class="muted">Özet üretim zamanı (UTC): 2026-12-21T08:31:07+00:00</p>
+      <p class='muted'>Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı çiftlerine ve EAS-T v2&#x27;ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. Sonuçlar, istenen 4 modelin (Gemini Decision 1, Jev 1.14, Hy4 flash, MiMo-V2.6-Flash) tamamladığı 480 satırlık tanımlayıcı çalıştırmaya dayanır; yedek model çalıştırılmamıştır.</p>
+      <p class="muted">Özet üretim zamanı (UTC): 2026-12-21T15:39:28+00:00</p>
     </section>
     
     <section id="v2-erisim">

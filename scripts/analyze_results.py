@@ -48,8 +48,18 @@ def build_markdown(
     model_by_key = {model["key"]: model for model in config["models"]}
     semi_synthetic = bool(summary.get("dataset", {}).get("semi_synthetic"))
     defect_labels = summary.get("dataset", {}).get("defect_labels_tr") or DEFECT_LABELS_TR
+    version_label = "v0.2.0" if semi_synthetic else "v0.1.0"
+    version_note = (
+        "güncel yarı-sentetik karşılaştırma"
+        if semi_synthetic
+        else "tarihsel sentetik karşılaştırma"
+    )
+    dataset_version = summary.get("dataset", {}).get("version", "-")
+    rubric_version = summary.get("rubric", {}).get("version", "-")
+    schema = summary.get("schema", "-")
+    summary_status = summary.get("status", "-")
     lines: list[str] = []
-    lines.append("# Otomatik Sonuç Özeti")
+    lines.append(f"# Otomatik Sonuç Özeti ({version_label})")
     lines.append("")
     if semi_synthetic:
         lines.append(
@@ -64,6 +74,9 @@ def build_markdown(
             "performansı veya insan hakem doğrulaması değildir."
         )
     lines.append("")
+    lines.append(f"- Sürüm: `{version_label}` ({version_note})")
+    lines.append(f"- Veri kümesi: `{dataset_version}` · Rubrik: `{rubric_version}`")
+    lines.append(f"- Özet şeması: `{schema}` · Durum: `{summary_status}`")
     lines.append(f"- Üretim zamanı (UTC): {summary['generated_at']}")
     lines.append(
         f"- Çift sayısı: {summary['n_pairs']} / çağrı sayısı: {summary['dataset']['n_calls']}"
@@ -244,20 +257,46 @@ def main() -> int:
     )
     summary_status = "yarisentetik_karsilastirma" if semi_synthetic else "sentetik_karsilastirma"
     schema = "tr_empathy_bench_ozet_v2" if semi_synthetic else "tr_empathy_bench_ozet_v1"
+    requested_done = [key for key in config["requested"] if key in result["by_model"]]
+    requested_missing = [key for key in config["requested"] if key not in result["by_model"]]
+    fallback_done = [key for key in config.get("fallbacks", []) if key in result["by_model"]]
     if semi_synthetic:
+        if not requested_missing and not fallback_done:
+            executed_note = (
+                f"Sonuçlar, istenen {len(requested_done)} modelin "
+                f"({', '.join(model_meta[key]['label'] for key in requested_done)}) "
+                f"tamamladığı {result['n_rows']} satırlık tanımlayıcı çalıştırmaya dayanır; "
+                "yedek model çalıştırılmamıştır."
+            )
+        else:
+            executed_note = "Sonuçlar yalnızca çalıştırılan modeller için geçerlidir."
         caveat_tr = (
             "Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı "
             "çiftlerine ve EAS-T v2'ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı "
             "merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. "
-            "Sonuçlar dört planlanan modelin tamamı için geçerlidir."
+            + executed_note
         )
     else:
+        if requested_missing and not requested_done and fallback_done:
+            executed_note = (
+                "İstenen modellerin tamamı "
+                f"({', '.join(model_meta[key]['label'] for key in requested_missing)}) "
+                "kota/erişim engeli nedeniyle çalıştırılamamıştır; sonuçlar yalnızca "
+                "erişilebilen yedek modeller "
+                f"({', '.join(model_meta[key]['label'] for key in fallback_done)}) içindir."
+            )
+        elif requested_missing:
+            executed_note = (
+                "İstenen modellerden bir kısmı kota/erişim engeli nedeniyle "
+                "çalıştırılamamıştır; sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
+            )
+        else:
+            executed_note = "Sonuçlar istenen modellerin tamamı için geçerlidir."
         caveat_tr = (
             "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve "
             "EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; "
             "gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik "
-            "iddiası taşımaz. İstenen dört modelden bir kısmı kota/erişim engeli nedeniyle "
-            "çalıştırılamamışsa sonuçlar yalnızca çalıştırılabilen modeller için geçerlidir."
+            "iddiası taşımaz. " + executed_note
         )
     summary: dict[str, Any] = {
         "schema": schema,

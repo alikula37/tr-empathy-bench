@@ -1,8 +1,11 @@
-# Otomatik Sonuç Özeti
+# Otomatik Sonuç Özeti (v0.2.0)
 
 > **Uyarı:** `valid_for_inference: false`. Bu tablolar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu çağrı çiftleriyle ve EAS-T v2 ile üretilmiştir; gerçek çağrı performansı veya insan hakem doğrulaması değildir.
 
-- Üretim zamanı (UTC): 2026-12-21T08:31:07+00:00
+- Sürüm: `v0.2.0` (güncel yarı-sentetik karşılaştırma)
+- Veri kümesi: `gercekci_cagri_ciftleri_v2` · Rubrik: `eas_t_transcript_v2`
+- Özet şeması: `tr_empathy_bench_ozet_v2` · Durum: `yarisentetik_karsilastirma`
+- Üretim zamanı (UTC): 2026-12-21T15:39:28+00:00
 - Çift sayısı: 60 / çağrı sayısı: 120
 - Çalıştırılan model sayısı: 4
 

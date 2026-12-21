@@ -7,6 +7,15 @@ kümesi için insan hakem doğrulama altyapısını tanımlar. v0.2.0 itibarıyl
 **henüz insan hakem toplaması yapılmamıştır**; bu protokol pilot uygulama
 içindir ve tek başına `valid_for_inference` bayrağını kaldırmaz.
 
+**Sürüm bağlamı:** v2 güncel yarı-sentetik veri kümesidir; istenen dört model
+(Gemini Decision 1, Jev 1.14, Hy4 flash, MiMo-V2.6-Flash) 21 Aralık 2026'da
+tamamlanmıştır (her biri 120/120; 480 satır). v1 tarihsel sentetik veri
+kümesidir; v0.1.0 çalıştırmasında istenen dört model (Gemini Decision 1,
+Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash) HTTP 429 nedeniyle kullanılamamış,
+yedekler Jev 1.13 Free ve SubQ Savant 1.4 Free 120/120 tamamlamıştır (240
+satır). v1 sonuçları v2'ye taşınamaz. Her iki sürümde de insan hakem verisi
+yoktur ve tüm çıktılar `valid_for_inference: false` taşır.
+
 ## 1. Amaç
 
 İki soruyu ayrı ayrı yanıtlamak amaçlanır:

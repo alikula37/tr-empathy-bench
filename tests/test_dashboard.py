@@ -80,3 +80,13 @@ def test_committed_dashboard_shows_both_versions() -> None:
         assert label in html_text
     assert "Kusur türüne göre puan kırılımı (v0.2.0)" in html_text
     assert "valid_for_inference: false" in html_text
+
+
+def test_dashboard_caveats_reflect_actual_runs() -> None:
+    html_text = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "planlanan model" not in html_text
+    assert "İstenen dört modelden bir kısmı" not in html_text
+    assert "İstenen modellerin tamamı" in html_text
+    assert "kota/erişim engeli nedeniyle çalıştırılamamıştır" in html_text
+    assert "480 satırlık tanımlayıcı çalıştırmaya dayanır" in html_text
+    assert "yedek model çalıştırılmamıştır" in html_text

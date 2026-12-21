@@ -1,7 +1,7 @@
 # Türkçe Çağrı Transkriptlerinde Empatinin Otomatik Ölçümü: EDÖ 2022'ye Dayalı EAS-T Uyarlaması, Yarı-Sentetik Çiftler ve İnsan Hakem Altyapısı
 
 **Yazar:** alikula37 · Bağımsız araştırma notu
-**Sürüm:** v0.2.0 (altyapı eki) · İlk sürüm: v0.1.0 (18 Aralık 2026) · **Tarih:** 20 Aralık 2026
+**Sürüm:** v0.2.0 (altyapı ve tanımlayıcı çalıştırma) · İlk sürüm: v0.1.0 (18 Aralık 2026) · **Tarih:** 21 Aralık 2026
 **Depo:** <https://github.com/alikula37/tr-empathy-bench> · **Pano:** <https://alikula37.github.io/tr-empathy-bench/>
 **Veri ve kod:** Açık; tüm sonuçlar `valid_for_inference: false` taşır.
 
@@ -38,10 +38,10 @@ ton, içi boş teselli, erken kapatma, aşırı konuşma) çaprazlanarak 60 deng
 temiz/kusurlu çift (120 çağrı, tohum 2026) üretildi. EAS-T, EDÖ'nün 13
 maddesini, 1-5 puanlamasını, ters madde olmaması özelliğini, alt ölçek
 üyeliklerini ve toplama formülünü korur; ancak her madde transkriptte
-gözlenebilir ajan davranışı olarak yeniden ifade edilmiştir. İstenen dört model
-(iki karar modeli, iki ucuz sohbet modeli) kota sınırı nedeniyle çalıştırılamadı;
-onların yerine erişilebilen iki yedek model (bir karar, bir sohbet modeli) 120
-çağrının tamamında çalıştırıldı. **Bulgular.** İki yedek model de 60/60 çiftte
+gözlenebilir ajan davranışı olarak yeniden ifade edilmiştir. v0.1.0 (v1) çalıştırmasında
+istenen dört model (iki karar modeli, iki ucuz sohbet modeli) kota sınırı nedeniyle
+çalıştırılamadı; onların yerine erişilebilen iki yedek model (bir karar, bir sohbet
+modeli) 120 çağrının tamamında çalıştırıldı. **Bulgular.** İki yedek model de 60/60 çiftte
 kusuru algıladı (%100,0; Wilson %95 GA %94,0–100,0). Ortalama EAS-T toplam
 farkı Jev 1.13 Free'de 13,81 puan (temiz 50,18; kusurlu 36,37; bootstrap %95 GA
 11,67–15,97), SubQ Savant 1.4 Free'de 15,80 puan (temiz 52,00; kusurlu 36,20;
@@ -94,7 +94,7 @@ yayımlanmış, maddeleri ve alt ölçekleri açık olan bir ölçeğe dayandır
    dengeli çift (120 çağrı) üreten, tohumu sabit ve deterministik veri kümesi.
    Kusurlar yalnızca empati boyutuna dokunur; doğrulama, uyum veya politika
    boyutları için etiket üretilmez.
-3. **Şeffaf model erişimi ve çalıştırma:** İstenen dört modelin erişim durumu
+3. **Şeffaf model erişimi ve çalıştırma:** v0.1.0'da istenen dört modelin erişim durumu
    (kota sınırı nedeniyle HTTP 429) açıkça kaydedilmiş; erişilebilen iki yedek
    model aynı rubrik, aynı istem ve aynı analiz hattıyla çalıştırılmıştır.
 4. **Açık analiz ve pano:** Çift düzeyinde algılama oranları, Wilson güven
@@ -321,16 +321,18 @@ kartına bakınız ([`docs/veri_karti.md`](veri_karti.md)).
 
 ### 4.3 Modeller ve çalıştırma
 
-Deney için iki karar API'si modeli ve iki ucuz sohbet modeli istendi. Tüm
-çağrılar OpenCode CLI üzerinden yapıldı; model yapılandırması
+v0.1.0 (v1) çalıştırması için iki karar API'si modeli ve iki ucuz sohbet modeli
+istendi. Tüm çağrılar OpenCode CLI üzerinden yapıldı; model yapılandırması
 [`configs/models.json`](../configs/models.json) dosyasındadır. İstenen modeller
 bir deneme çağrısıyla sınandı; dördü de sağlayıcının kullanım/kota sınırı
 nedeniyle HTTP 429 döndürdü. Bu nedenle aynı yuvalar için erişilebilir iki
 yedek model çalıştırıldı: karar yuvası için Jev 1.13 Free, sohbet yuvası için
 SubQ Savant 1.4 Free. Çalıştırılan modeller asıl istenen modellerle birebir
-aynı değildir; bu durum sonuçların yorumlanmasında temel bir sınırlılıktır.
+aynı değildir; bu durum v1 sonuçlarının yorumlanmasında temel bir sınırlılıktır.
+Aşağıdaki Tablo 3 yalnızca v0.1.0 (tarihsel) çalıştırmasını gösterir; v0.2.0'ın
+güncel model listesi ve tamamlanan v2 çalıştırması §4.5 Tablo 3b'dedir.
 
-**Tablo 3. Model yuvaları, erişim durumu ve çalıştırma**
+**Tablo 3. v0.1.0 (tarihsel) model yuvaları, erişim durumu ve çalıştırma**
 
 | Yuva | Model | API | Durum | Tamamlanan çağrı |
 |---|---|---|---|---:|
@@ -340,6 +342,10 @@ aynı değildir; bu durum sonuçların yorumlanmasında temel bir sınırlılık
 | Ucuz sohbet 2 (istenen) | Qwen3.8 Flash | text | HTTP 429 kota sınırı | 0/120 |
 | Karar yedeği | Jev 1.13 Free | decisions | tamamlandı | 120/120 |
 | Sohbet yedeği | SubQ Savant 1.4 Free | text | tamamlandı | 120/120 |
+
+Bu tablo v0.1.0 dönemine aittir. v2'de istenen dört modelin tamamı çalıştırılmış
+(Tablo 3b); v1'de HTTP 429 dönen GLM 5.3 Flash ve Qwen3.8 Flash v2 listesinde
+yer almaz.
 
 **Karar modeli istemi.** Her madde için modelden, düzeyleri `1`-`5` etiketli
 bir `score` sorusu yanıtlaması istenir. Dönen olasılık dağılımında madde puanı
@@ -438,15 +444,30 @@ gürültüsü ve gri alan kusurları gerçek çağrı çeşitliliğini tam olara
 etmez; bu nedenle v0.2.0'ın katkısı bir performans iddiası değil, denetlenebilir
 bir ölçüm ve doğrulama altyapısıdır.
 
-v2 model listesi `configs/models_v2.json` dosyasında v1'den ayrı tutulur. Ucuz
-sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine **Hy4 flash**
-(`opencode-go/hy4-flash`) ve **MiMo-V2.6-Flash** (`opencode-go/mimo-v2.6-flash`)
-seçilmiştir; karar yuvaları (Gemini Decision 1, Jev 1.14) ve yedekler (Jev 1.13
-Free, SubQ Savant 1.4 Free) korunmuştur. Bu değişiklik, v2 çalıştırmasının v1
-sonuçlarıyla karışmaması için ayrı bir model listesi sürümü olarak
-tanımlanmıştır. İstenen dört model 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2
-rubriğiyle çalıştırılmıştır; her model 120/120 görevi tamamlamıştır (toplam 480
-satır). Sonuçlar `docs/results/satir_duzeyi_v0.2.0.jsonl`,
+v2 model listesi `configs/models_v2.json` dosyasında v1'den ayrı tutulur. Karar
+yuvaları (Gemini Decision 1, Jev 1.14) değişmemiştir; ucuz sohbet yuvalarında
+v1'de istenen ancak HTTP 429 nedeniyle çalıştırılamayan GLM 5.3 Flash ve Qwen3.8
+Flash yerine **Hy4 flash** (`opencode-go/hy4-flash`) ve **MiMo-V2.6-Flash**
+(`opencode-go/mimo-v2.6-flash`) seçilmiştir. v1'in yedek modelleri (Jev 1.13
+Free, SubQ Savant 1.4 Free) v2 yapılandırmasında yalnızca yedek olarak listelenmiş,
+v2'de çalıştırılmamıştır (0/120). Bu değişiklik, v2 çalıştırmasının v1 sonuçlarıyla
+karışmaması için ayrı bir model listesi sürümü olarak tanımlanmıştır. İstenen
+dört modelin tamamı 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2 rubriğiyle
+çalıştırılmıştır; her model 120/120 görevi tamamlamıştır (toplam 480 satır; tümü
+`valid_for_inference: false`).
+
+**Tablo 3b. v0.2.0 (v2) model listesi, API/rol ve tamamlanan çağrılar**
+
+| Yuva | Model | Sağlayıcı/model kimliği | API | Rol | Durum | Tamamlanan çağrı |
+|---|---|---|---|---|---:|---:|
+| Karar 1 | Gemini Decision 1 | `opencode-go/gemini-decision-1` | decisions | decision | tamamlandı | 120/120 |
+| Karar 2 | Jev 1.14 | `opencode-go/jev-1.14` | decisions | decision | tamamlandı | 120/120 |
+| Ucuz sohbet 1 | Hy4 flash | `opencode-go/hy4-flash` | text | chat | tamamlandı | 120/120 |
+| Ucuz sohbet 2 | MiMo-V2.6-Flash | `opencode-go/mimo-v2.6-flash` | text | chat | tamamlandı | 120/120 |
+| Karar yedeği | Jev 1.13 Free | `opencode/jev-1.13-free` | decisions | decision | çalıştırılmadı (v2'de gerekmedi) | 0/120 |
+| Sohbet yedeği | SubQ Savant 1.4 Free | `opencode-go/subq-savant-1.4-free` | text | chat | çalıştırılmadı (v2'de gerekmedi) | 0/120 |
+
+Sonuçlar `docs/results/satir_duzeyi_v0.2.0.jsonl`,
 `docs/results/ozet_v0.2.0.json` ve `docs/results/raw_v0.2.0/` altında
 `valid_for_inference: false` ile tutulur. Yedek modeller v2'de çalıştırılmamıştır;
 insan hakem verisi yoktur ve model–hakem korelasyonu hesaplanamamıştır.
@@ -455,9 +476,10 @@ insan hakem verisi yoktur ve model–hakem korelasyonu hesaplanamamıştır.
 
 ### 5.1 Erişim durumu ve çalıştırma bütünlüğü
 
+Aşağıdaki erişim ve çalıştırma özeti v0.1.0 (v1) çalıştırmasına aittir; v2'de
+istenen dört modelin tamamı 120/120 tamamlanmıştır (bkz. §4.5 Tablo 3b ve §5.6).
 v1 çalıştırmasında istenen dört modelin (Gemini Decision 1, Jev 1.14, GLM 5.3
-Flash, Qwen3.8 Flash)
-her biri için yapılan deneme çağrısı HTTP 429 kota/kullanım sınırı hatasıyla
+Flash, Qwen3.8 Flash) her biri için yapılan deneme çağrısı HTTP 429 kota/kullanım sınırı hatasıyla
 sonuçlandı; bu modeller için 0/120 çağrı tamamlanabildi (Tablo 3). Erişilebilir
 iki yedek model için 120'şer çağrının tamamı yanıtlandı ve toplam 240 satır
 (`valid_for_inference: false`) üretildi. Karar yedeği Jev 1.13 Free'de ortalama
@@ -543,7 +565,8 @@ yanıtlar `docs/results/` altında açıktır.
 
 ### 5.6 v2 tanımlayıcı çalıştırması
 
-v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model 21 Aralık 2026'da
+v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model (Gemini Decision 1, Jev
+1.14, Hy4 flash, MiMo-V2.6-Flash; kimlikler §4.5 Tablo 3b'de) 21 Aralık 2026'da
 çalıştırılmıştır; her model 120/120 görevi tamamlamıştır. Tüm satırlar
 `valid_for_inference: false` taşır. Özet sonuçlar (13-65 toplam puanı):
 
@@ -557,7 +580,8 @@ v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model 21 Aralık 2026'da
 | MiMo-V2.6-Flash | chat | 48,65 | 33,53 | 15,12 | 29,07 | 60/60 |
 
 Dört model de 60/60 çiftte ve her kusur türünde 12/12 algılama gösterdi
-(Wilson %95 GA %94,0–100,0). Ortalama fark en yüksek Hy4 flash'ta (20,77;
+(60/60 için Wilson %95 GA %94,0–100,0; her kusur türündeki 12/12 için
+%75,8–100,0). Ortalama fark en yüksek Hy4 flash'ta (20,77;
 bootstrap %95 GA 18,10–23,27) ve en düşük Gemini Decision 1'de (11,05; GA
 9,87–12,28) gözlenmiştir. Bu tavan etkisi, kural tabanlı gri alan kusurlarının
 seçilen çıpalarla belirgin biçimde ayrıldığını gösterir; sonuçlar model
@@ -607,11 +631,11 @@ karşılaştırması yapılmasını gerektirir.
 v1 çalıştırmasında kota sınırı nedeniyle istenen dört modelin hiçbiri
 çalıştırılamamıştır. Bu durum, v1 bulgularının yalnızca iki yedek modele ait
 olduğu ve v1 için asıl model karşılaştırmasının yapılamadığı anlamına gelir.
-Kota sıfırlandığında aynı veri kümesi, rubrik ve betiklerle dört istenen model
-çalıştırıldığında sonuçlar yeniden üretilebilir; depodaki durum dosyası bu
-erişim engelini açıkça belgelemektedir. v2 çalıştırmasında ise dört istenen
-model erişilebilir olmuş ve 480 satırlık tanımlayıcı sonuç elde edilmiştir
-(§5.6).
+Kota sıfırlandığında v1 veri kümesi üzerinde aynı veri kümesi, rubrik ve
+betiklerle dört istenen model çalıştırıldığında sonuçlar yeniden üretilebilir;
+depodaki durum dosyası bu erişim engelini açıkça belgelemektedir. v2 çalıştırmasında
+ise dört istenen model erişilebilir olmuş ve 480 satırlık tanımlayıcı sonuç elde
+edilmiştir (§5.6); bu durum v1 için asıl model karşılaştırmasını geçersiz kılmaz.
 
 ### 6.3 Neden yalnızca empati?
 
@@ -634,8 +658,12 @@ boyut için ayrı, doğrulanmış rubrikler geliştirebilir.
 3. **Yüzeysel ipuçları.** Erken kapatma çağrı uzunluğunu, aşırı konuşma uzun
    monologları, empati ifadelerinin kaldırılması ise işaretçi sözcüklerin
    yokluğunu değiştirir. Modeller bu ipuçlarına dayanarak ayrım yapabilir.
-4. **Model erişimi.** İstenen dört model HTTP 429 nedeniyle çalıştırılamamıştır;
-   yedek modeller asıl modellerin birebir karşılığı değildir.
+4. **Model erişimi (v1).** v0.1.0'da istenen dört model HTTP 429 nedeniyle
+   çalıştırılamamıştır; yedek modeller asıl modellerin birebir karşılığı değildir.
+   v0.2.0'da istenen dört model (Gemini Decision 1, Jev 1.14, Hy4 flash,
+   MiMo-V2.6-Flash) v2 üzerinde çalıştırılmıştır; ancak bu çalıştırma v1 veri
+   kümesindeki erişim engelini ortadan kaldırmaz ve v1 için asıl model
+   karşılaştırması yapılamamıştır.
 5. **Tek tekrar.** Her çağrı bir kez yapılmıştır; örnekleme varyansı, sıcaklık
    etkisi ve istem duyarlılığı incelenmemiştir.
 6. **Toplu sohbet istemi.** Sohbet modeli 8 görüşmeyi tek istemde puanlar; bu
@@ -673,9 +701,10 @@ dosyasındadır.
 
 Bu çalışma, Türkçe çağrı transkriptlerinde yalnızca empati boyutunu hedefleyen,
 EDÖ 2022'nin 13 maddelik yapısına dayanan ve tüm sınırlılıklarını açıkça taşıyan
-bir ölçüm ve karşılaştırma düzeneği sunmuştur. Sentetik kontrollü çiftlerde
-erişilebilir iki yedek modelin puanları incelenmiş; istenen dört modelin kota
-engeli nedeniyle çalıştırılamadığı şeffaf biçimde kaydedilmiştir. Bulgular
+bir ölçüm ve karşılaştırma düzeneği sunmuştur. v0.1.0'ın sentetik kontrollü
+çiftlerinde erişilebilir iki yedek modelin puanları incelenmiş; istenen dört
+modelin v1'de kota engeli nedeniyle çalıştırılamadığı şeffaf biçimde
+kaydedilmiştir. Bulgular
 ölçüm aracının geçerliği veya modellerin genel empati performansı hakkında
 değil, yalnızca bu sentetik kurgudaki davranışları hakkında bilgi verir.
 
@@ -693,9 +722,9 @@ Gelecek çalışmalar için öneriler:
   uyumu çalışmaları yürütmek;
 - Gerçek çağrı transkriptlerinden anonimleştirilmiş, doğal empati kusurları
   içeren bir test seti oluşturmak;
-- v1'de kota engeli nedeniyle çalıştırılamayan istenen dört modeli aynı
-  betiklerle çalıştırmak; v2 çalıştırmasında tekrar sayısını artırarak
-  örnekleme varyansını raporlamak;
+- v1 veri kümesinde kota engeli nedeniyle çalıştırılamayan istenen dört modeli
+  v1 üzerinde aynı betiklerle çalıştırmak; v2 çalıştırmasında tekrar sayısını
+  artırarak örnekleme varyansını raporlamak;
 - Tekil ve toplu sohbet istemlerini karşılaştırmak, istem duyarlılığını
   incelemek;
 - Empati dışındaki boyutlar için ayrı rubrikler geliştirerek kapsamı

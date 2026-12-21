@@ -1,7 +1,10 @@
-# Otomatik Sonuç Özeti
+# Otomatik Sonuç Özeti (v0.1.0)
 
 > **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı performansı veya insan hakem doğrulaması değildir.
 
+- Sürüm: `v0.1.0` (tarihsel sentetik karşılaştırma)
+- Veri kümesi: `sentetik_cagri_ciftleri_v1` · Rubrik: `eas_t_transcript_v1`
+- Özet şeması: `tr_empathy_bench_ozet_v1` · Durum: `sentetik_karsilastirma`
 - Üretim zamanı (UTC): 2026-12-18T21:13:04+00:00
 - Çift sayısı: 60 / çağrı sayısı: 120
 - Çalıştırılan model sayısı: 2

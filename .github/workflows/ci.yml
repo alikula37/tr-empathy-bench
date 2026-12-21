@@ -34,7 +34,7 @@ jobs:
         run: |
           python scripts/generate_realistic_dataset.py > /dev/null
           git diff --exit-code data/
-      - name: Özet ve pano üretimini doğrula
+      - name: Statik pano üretimini doğrula
         run: |
-          python scripts/analyze_results.py
           python scripts/build_dashboard.py
+          git diff --exit-code docs/index.html

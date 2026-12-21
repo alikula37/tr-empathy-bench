@@ -45,11 +45,23 @@ uyarlamasıdır.
 | v1 | `data/sentetik_cagri_ciftleri_v1.jsonl` | Arşiv; değiştirilmedi | Tamamen şablon tabanlı, temiz ve kaba kontrollü kusurlu çiftler |
 | v2 | `data/gercekci_cagri_ciftleri_v2.jsonl` | Güncel veri kümesi | Yerel vaka tohumları, ASR gürültüsü, zaman damgaları, gri alan kusurları |
 
-v1 ile v2 aynı deneysel sonuçlarla karıştırılmamalıdır. v2 üzerinde istenen
-dört model 21 Aralık 2026'da çalıştırılmıştır (her model 120/120; 480 satır);
-sonuçlar `docs/results/satir_duzeyi_v0.2.0.jsonl` ve
-`docs/results/ozet_v0.2.0.json` altında `valid_for_inference: false` ile tutulur.
-İnsan hakem doğrulaması yoktur.
+v1 ile v2 aynı deneysel sonuçlarla karıştırılmamalıdır.
+
+**v2 (güncel, v0.2.0):** İstenen dört model (Gemini Decision 1, Jev 1.14,
+Hy4 flash, MiMo-V2.6-Flash) 21 Aralık 2026'da çalıştırılmıştır; her model
+120/120 görevi tamamlamıştır (480 satır). Sonuçlar
+`docs/results/satir_duzeyi_v0.2.0.jsonl` ve `docs/results/ozet_v0.2.0.json`
+altında `valid_for_inference: false` ile tutulur; otomatik özet
+`docs/sonuclar/otomatik_ozet_v0.2.0.md` dosyasındadır. İnsan hakem
+doğrulaması yoktur.
+
+**v1 (tarihsel, v0.1.0):** İstenen dört model (Gemini Decision 1, Jev 1.14,
+GLM 5.3 Flash, Qwen3.8 Flash) 18 Aralık 2026'daki çalıştırmada HTTP 429
+nedeniyle kullanılamamıştır. Erişilebilir yedekler Jev 1.13 Free ve SubQ
+Savant 1.4 Free her biri 120/120 tamamlamıştır (240 satır); v1 sonuçları
+`docs/results/satir_duzeyi_v0.1.0.jsonl` ve `docs/results/ozet_v0.1.0.json`
+altında, özeti `docs/sonuclar/otomatik_ozet.md` dosyasında saklanır. Bu
+sonuçlar yalnızca v1 veri kümesine aittir ve v2'ye taşınamaz.
 
 ## 4. Bileşim (v2)
 

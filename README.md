@@ -8,7 +8,9 @@ rubrikleri, deney sonuçları ve kör insan hakem altyapısı.**
 - Makale (Türkçe): [`docs/makale.md`](docs/makale.md)
 - Veri kartı: [`docs/veri_karti.md`](docs/veri_karti.md)
 - İnsan hakem protokolü: [`docs/insan_hakem_protokolu.md`](docs/insan_hakem_protokolu.md)
-- Otomatik özet: [`docs/sonuclar/otomatik_ozet.md`](docs/sonuclar/otomatik_ozet.md)
+- Otomatik özet (v0.1.0): [`docs/sonuclar/otomatik_ozet.md`](docs/sonuclar/otomatik_ozet.md)
+- Otomatik özet (v0.2.0): [`docs/sonuclar/otomatik_ozet_v0.2.0.md`](docs/sonuclar/otomatik_ozet_v0.2.0.md)
+- Tez önerisi: [`docs/tez_onerisi.md`](docs/tez_onerisi.md)
 
 > **Sürüm notu (v0.2.0).** v0.2.0, v0.1.0'daki veri kümesini, EAS-T v1 rubriğini
 > ve görgül sonuçları değiştirmeden korur. Ek olarak gerçekçi/yarı-sentetik v2
@@ -178,45 +180,64 @@ dosyasındadır.
 
 ### 4.1 Modeller
 
-`configs/models.json` istenen dört modeli ve erişilebilir yedekleri tanımlar.
 İstemler ve çağrı yanıtları izlenebilirlik için OpenCode CLI
 (`opencode api post ...`) üzerinden alınır; depoda kimlik bilgisi veya API
 anahtarı tutulmaz.
 
-| Yuva | İstenen model | API | Rol | Çalıştırma durumu |
+#### 4.1.1 Güncel model durumu — v0.2.0 (21 Aralık 2026)
+
+v2 yarı-sentetik veri kümesi için model listesi
+[`configs/models_v2.json`](configs/models_v2.json) dosyasında tutulur. İstenen
+dört modelin tamamı 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2 rubriğiyle
+çalıştırılmış, 4/4 model 120/120 görevi tamamlamıştır (toplam 480 satır). Tüm
+v2 çıktıları `valid_for_inference: false` taşır ve insan hakem doğrulaması
+yoktur. Durum kaydı:
+[`docs/results/model_durumu_v0.2.0.json`](docs/results/model_durumu_v0.2.0.json).
+
+| Yuva | İstenen model | API | Rol | Çalıştırma durumu (v0.2.0) |
 |---|---|---|---|---|
-| Karar 1 | Gemini Decision 1 (`opencode-go/gemini-decision-1`) | decisions | decision | `unavailable` — HTTP 429 kota/kullanım sınırı |
-| Karar 2 | Jev 1.14 (`opencode-go/jev-1.14`) | decisions | decision | `unavailable` — HTTP 429 kota/kullanım sınırı |
-| Ucuz sohbet 1 | GLM 5.3 Flash (`opencode-go/glm-5.3-flash`) | text | chat | `unavailable` — HTTP 429 kota/kullanım sınırı |
-| Ucuz sohbet 2 | Qwen3.8 Flash (`opencode-go/qwen3.8-flash`) | text | chat | `unavailable` — HTTP 429 kota/kullanım sınırı |
-| Yedek karar | Jev 1.13 Free (`opencode/jev-1.13-free`) | decisions | decision | Jev 1.14 yerine çalıştırıldı |
-| Yedek sohbet | SubQ Savant 1.4 Free (`opencode-go/subq-savant-1.4-free`) | text | chat | İkinci ucuz sohbet modeli yerine çalıştırıldı |
+| Karar 1 | Gemini Decision 1 (`opencode-go/gemini-decision-1`) | decisions | decision | `completed` — 120/120 |
+| Karar 2 | Jev 1.14 (`opencode-go/jev-1.14`) | decisions | decision | `completed` — 120/120 |
+| Ucuz sohbet 1 | Hy4 flash (`opencode-go/hy4-flash`) | text | chat | `completed` — 120/120 (GLM 5.3 Flash yerine) |
+| Ucuz sohbet 2 | MiMo-V2.6-Flash (`opencode-go/mimo-v2.6-flash`) | text | chat | `completed` — 120/120 (Qwen3.8 Flash yerine) |
+| Yedek karar | Jev 1.13 Free (`opencode/jev-1.13-free`) | decisions | decision | v2'de çalıştırılmadı |
+| Yedek sohbet | SubQ Savant 1.4 Free (`opencode-go/subq-savant-1.4-free`) | text | chat | v2'de çalıştırılmadı |
 
-İstenen dört model 18 Aralık 2026 tarihinde birer deneme çağrısıyla sınandı ve
-sağlayıcı kota sınırı nedeniyle HTTP 429 döndürdü; bu durum
-[`docs/results/model_durumu_v0.1.0.json`](docs/results/model_durumu_v0.1.0.json)
-dosyasında kayıtlıdır. Bu nedenle **istenen dört modelli tam deney
-tamamlanamamıştır**; raporlanan görgül sonuçlar yalnızca iki erişilebilir yedek
-model içindir. Kota sıfırlandığında istenen modeller aynı betikle
-çalıştırılabilir.
-
-**v2 model listesi ve çalıştırması.** v2 yarı-sentetik veri kümesi için model
-listesi [`configs/models_v2.json`](configs/models_v2.json) dosyasında ayrı
-tutulur. Ucuz sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine
-**Hy4 flash** (`opencode-go/hy4-flash`) ve **MiMo-V2.6-Flash**
-(`opencode-go/mimo-v2.6-flash`) kullanılmıştır. Karar yuvaları
-(Gemini Decision 1, Jev 1.14) ve yedekler (Jev 1.13 Free, SubQ Savant 1.4 Free)
-v1 ile aynı bırakılmıştır. Bu seçim, v2 çalıştırmasının v1 sonuçlarıyla
-karıştırılmaması için ayrı bir model listesi olarak tanımlanmıştır.
-
-İstenen dört model 21 Aralık 2026'da v2 veri kümesi ve EAS-T v2 rubriğiyle
-çalıştırılmıştır; her model 120/120 görevi tamamlamıştır (toplam 480 satır).
-Sonuçlar ayrı dosyalarda ve `valid_for_inference: false` ile tutulur:
+Ucuz sohbet yuvalarında GLM 5.3 Flash ve Qwen3.8 Flash yerine **Hy4 flash** ve
+**MiMo-V2.6-Flash** kullanılmıştır; karar yuvaları v1 ile aynıdır. Bu seçim, v2
+çalıştırmasının v1 sonuçlarıyla karıştırılmaması için ayrı bir model listesi
+olarak tanımlanmıştır. Sonuçlar ayrı dosyalarda tutulur:
 [`docs/results/satir_duzeyi_v0.2.0.jsonl`](docs/results/satir_duzeyi_v0.2.0.jsonl),
 [`docs/results/model_durumu_v0.2.0.json`](docs/results/model_durumu_v0.2.0.json),
 [`docs/results/ozet_v0.2.0.json`](docs/results/ozet_v0.2.0.json),
 [`docs/results/cift_analizi_v0.2.0.jsonl`](docs/results/cift_analizi_v0.2.0.jsonl)
-ve `docs/results/raw_v0.2.0/`. Yedek modeller v2'de çalıştırılmamıştır.
+ve `docs/results/raw_v0.2.0/`.
+
+#### 4.1.2 v0.1.0 tarihsel model durumu
+
+> **Tarihsel kayıt (v0.1.0).** Aşağıdaki tablo ve HTTP 429 anlatısı yalnızca
+> v0.1.0 çalıştırmasına aittir; v2'nin güncel durumunu yansıtmaz. v1 model
+> listesi [`configs/models.json`](configs/models.json) dosyasındadır ve v1
+> sonuçları değiştirilmeden korunur.
+
+`configs/models.json` v1 için istenen dört modeli ve erişilebilir yedekleri
+tanımlar.
+
+| Yuva | İstenen model | API | Rol | Çalıştırma durumu (v0.1.0) |
+|---|---|---|---|---|
+| Karar 1 | Gemini Decision 1 (`opencode-go/gemini-decision-1`) | decisions | decision | `unavailable` — HTTP 429 kota/kullanım sınırı, 0/120 |
+| Karar 2 | Jev 1.14 (`opencode-go/jev-1.14`) | decisions | decision | `unavailable` — HTTP 429 kota/kullanım sınırı, 0/120 |
+| Ucuz sohbet 1 | GLM 5.3 Flash (`opencode-go/glm-5.3-flash`) | text | chat | `unavailable` — HTTP 429 kota/kullanım sınırı, 0/120 |
+| Ucuz sohbet 2 | Qwen3.8 Flash (`opencode-go/qwen3.8-flash`) | text | chat | `unavailable` — HTTP 429 kota/kullanım sınırı, 0/120 |
+| Yedek karar | Jev 1.13 Free (`opencode/jev-1.13-free`) | decisions | decision | `completed` — 120/120 (Jev 1.14 yerine çalıştırıldı) |
+| Yedek sohbet | SubQ Savant 1.4 Free (`opencode-go/subq-savant-1.4-free`) | text | chat | `completed` — 120/120 (ikinci ucuz sohbet modeli yerine çalıştırıldı) |
+
+İstenen dört model 18 Aralık 2026 tarihinde birer deneme çağrısıyla sınandı ve
+sağlayıcı kota sınırı nedeniyle HTTP 429 döndürdü; bu durum
+[`docs/results/model_durumu_v0.1.0.json`](docs/results/model_durumu_v0.1.0.json)
+dosyasında kayıtlıdır. Bu nedenle **v0.1.0'da istenen dört modelli tam deney
+tamamlanamamıştır**; v1 görgül sonuçları yalnızca iki erişilebilir yedek model
+içindir. Kota sıfırlandığında istenen modeller aynı betikle çalıştırılabilir.
 
 ### 4.2 Puanlama
 
@@ -251,42 +272,17 @@ ve `docs/results/raw_v0.2.0/`. Yedek modeller v2'de çalıştırılmamıştır.
 
 ## 5. Sonuçlar
 
-Sayısal tablolar üretilen özetten gelir:
+Bu bölüm iki dönemi ayrı tutar: **güncel v0.2.0 tanımlayıcı sonuçları**
+(Bölüm 5.1) ve proje sözleşmesi gereği değiştirilmeden korunan **v0.1.0
+tarihsel sonuçları** (Bölüm 5.2). v1 ve v2 sonuçları farklı veri kümeleri,
+rubrik sürümleri ve model listeleriyle üretilmiştir; birbirinin yerine
+okunmamalıdır.
 
-- [`docs/sonuclar/otomatik_ozet.md`](docs/sonuclar/otomatik_ozet.md)
-- [`docs/results/ozet_v0.1.0.json`](docs/results/ozet_v0.1.0.json) (`valid_for_inference: false`)
-- [`docs/results/satir_duzeyi_v0.1.0.jsonl`](docs/results/satir_duzeyi_v0.1.0.jsonl)
-- [`docs/results/cift_analizi_v0.1.0.jsonl`](docs/results/cift_analizi_v0.1.0.jsonl)
-- [`docs/results/raw/`](docs/results/raw/) — model yanıtlarının ham kayıtları
-
-Özet bulgular (ayrıntı ve yorum için [`docs/makale.md`](docs/makale.md)):
-
-<!-- SONUC_OZETI_BASLANGIC -->
-- **Algılama tavanı:** Erişilebilir iki yedek model de 60/60 çiftte kusuru
-  algıladı (%100,0; Wilson %95 GA %94,0–100,0). Bu, sentetik kusurların
-  belirginleştirilmiş olmasıyla uyumludur; gerçek çağrılara genellenemez.
-- **Ortalama fark:** Jev 1.13 Free'de temiz 50,18 / kusurlu 36,37, ortalama fark
-  13,81 puan (bootstrap %95 GA 11,67–15,97; normalize 26,56); SubQ Savant 1.4
-  Free'de temiz 52,00 / kusurlu 36,20, ortalama fark 15,80 puan (GA 13,63–17,90;
-  normalize 30,38).
-- **Eşik duyarlılığı:** Jev 1.13 Free'de fark 57/60 çiftte ≥0,5 ve 53/60 çiftte
-  ≥1,0 iken SubQ Savant 1.4 Free'de 60/60 çiftte her iki eşik de aşıldı.
-- **Kusur türü:** En büyük fark küçümseyen/duyarsız tonda (Jev 22,06; SubQ
-  22,50), en küçük fark aşırı konuşmada (Jev 0,99; SubQ 4,50). Jev'de aşırı
-  konuşma çiftlerinde ≥1,0 eşiğini geçen yalnızca 5/12 çift vardır.
-- **Alt ölçek ve madde:** En büyük alt ölçek farkı CB'de (Jev 5,17; SubQ 5,67);
-  madde düzeyinde en büyük fark `item_08`'de (Jev 1,98; SubQ 2,18), en küçük
-  farklar `item_04`, `item_11` ve `item_05` maddelerindedir.
-- **Modeller arası ayrışma:** Aynı görevde iki modelin toplam puanları arasındaki
-  ortalama mutlak fark 2,86, en büyük fark 9,16 puandır.
-- **Erişim:** İstenen dört model HTTP 429 nedeniyle çalıştırılamamıştır; bu
-  sonuçlar yalnızca iki yedek model içindir.
-<!-- SONUC_OZETI_BITIS -->
-
-### 5.1 v2 tanımlayıcı çalıştırması (21 Aralık 2026)
+### 5.1 v0.2.0 güncel tanımlayıcı sonuçlar (21 Aralık 2026)
 
 v2 veri kümesi ve EAS-T v2 rubriğiyle istenen dört model çalıştırılmıştır
-(her model 120/120 görev; `valid_for_inference: false`):
+(her model 120/120 görev; toplam 480 satır; tüm çıktılar
+`valid_for_inference: false`, insan hakem doğrulaması yoktur):
 
 - [`docs/sonuclar/otomatik_ozet_v0.2.0.md`](docs/sonuclar/otomatik_ozet_v0.2.0.md)
 - [`docs/results/ozet_v0.2.0.json`](docs/results/ozet_v0.2.0.json)
@@ -307,7 +303,46 @@ ortalama farklar 11,05–20,77 puan aralığındadır. Bu tavan etkisi, kural
 tabanlı kusurların seçilen çıpalarla belirgin biçimde ayrılmasıyla uyumludur.
 Karar modelleri olasılık dağılımından beklenen değer, sohbet modelleri tam
 sayı puan üretir; sonuçlar tanımlayıcıdır, insan hakem doğrulaması yoktur ve
-genellenebilirlik iddiası taşımaz.
+genellenebilirlik iddiası taşımaz. Ayrıntı ve yorum için
+[`docs/makale.md`](docs/makale.md).
+
+### 5.2 v0.1.0 tarihsel sonuçlar
+
+> **Tarihsel kayıt (v0.1.0).** Aşağıdaki bağlantılar, sayılar ve HTTP 429
+> açıklaması yalnızca v0.1.0 çalıştırmasına aittir. v1 sonuçları proje
+> sözleşmesi gereği korunur; güncel v2 sonuçları için Bölüm 5.1'e bakın.
+
+Sayısal tablolar üretilen özetten gelir:
+
+- [`docs/sonuclar/otomatik_ozet.md`](docs/sonuclar/otomatik_ozet.md) (v0.1.0)
+- [`docs/results/ozet_v0.1.0.json`](docs/results/ozet_v0.1.0.json) (`valid_for_inference: false`)
+- [`docs/results/satir_duzeyi_v0.1.0.jsonl`](docs/results/satir_duzeyi_v0.1.0.jsonl)
+- [`docs/results/cift_analizi_v0.1.0.jsonl`](docs/results/cift_analizi_v0.1.0.jsonl)
+- [`docs/results/raw/`](docs/results/raw/) — model yanıtlarının ham kayıtları
+
+v0.1.0 özet bulguları (ayrıntı ve yorum için [`docs/makale.md`](docs/makale.md)):
+
+<!-- SONUC_OZETI_BASLANGIC -->
+- **Algılama tavanı:** Erişilebilir iki yedek model de 60/60 çiftte kusuru
+  algıladı (%100,0; Wilson %95 GA %94,0–100,0). Bu, sentetik kusurların
+  belirginleştirilmiş olmasıyla uyumludur; gerçek çağrılara genellenemez.
+- **Ortalama fark:** Jev 1.13 Free'de temiz 50,18 / kusurlu 36,37, ortalama fark
+  13,81 puan (bootstrap %95 GA 11,67–15,97; normalize 26,56); SubQ Savant 1.4
+  Free'de temiz 52,00 / kusurlu 36,20, ortalama fark 15,80 puan (GA 13,63–17,90;
+  normalize 30,38).
+- **Eşik duyarlılığı:** Jev 1.13 Free'de fark 57/60 çiftte ≥0,5 ve 53/60 çiftte
+  ≥1,0 iken SubQ Savant 1.4 Free'de 60/60 çiftte her iki eşik de aşıldı.
+- **Kusur türü:** En büyük fark küçümseyen/duyarsız tonda (Jev 22,06; SubQ
+  22,50), en küçük fark aşırı konuşmada (Jev 0,99; SubQ 4,50). Jev'de aşırı
+  konuşma çiftlerinde ≥1,0 eşiğini geçen yalnızca 5/12 çift vardır.
+- **Alt ölçek ve madde:** En büyük alt ölçek farkı CB'de (Jev 5,17; SubQ 5,67);
+  madde düzeyinde en büyük fark `item_08`'de (Jev 1,98; SubQ 2,18), en küçük
+  farklar `item_04`, `item_11` ve `item_05` maddelerindedir.
+- **Modeller arası ayrışma:** Aynı görevde iki modelin toplam puanları arasındaki
+  ortalama mutlak fark 2,86, en büyük fark 9,16 puandır.
+- **Erişim (v0.1.0):** İstenen dört model HTTP 429 nedeniyle çalıştırılamamıştır; bu
+  sonuçlar yalnızca iki yedek model içindir.
+<!-- SONUC_OZETI_BITIS -->
 
 ## 6. Depo yapısı
 
@@ -324,9 +359,10 @@ tr-empathy-bench/
 │  ├─ index.html                       # Statik Türkçe pano (v0.1.0 ve v0.2.0 sonuçları)
 │  ├─ makale.md                        # Türkçe makale (v0.2.0)
 │  ├─ veri_karti.md                    # v2 veri kartı
+│  ├─ tez_onerisi.md                   # Tez önerisi
 │  ├─ insan_hakem_protokolu.md         # Kör hakem protokolü
-│  ├─ sonuclar/otomatik_ozet.md        # Otomatik Markdown özet (v1)
-│  ├─ sonuclar/otomatik_ozet_v0.2.0.md # Otomatik Markdown özet (v2)
+│  ├─ sonuclar/otomatik_ozet.md        # Otomatik Markdown özet (v0.1.0)
+│  ├─ sonuclar/otomatik_ozet_v0.2.0.md # Otomatik Markdown özet (v0.2.0)
 │  └─ results/                         # Özet, satır/çift düzeyi, ham yanıtlar (v1 ve v2)
 ├─ rubrics/
 │  ├─ eas_2022.json                    # Özgün EDÖ 2022 maddeleri/künyesi

@@ -319,6 +319,26 @@ def render_kpis(summary: dict[str, Any]) -> str:
     )
 
 
+def _v1_caveat(summary: dict[str, Any]) -> str:
+    base = (
+        "Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve EAS-T "
+        "transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı "
+        "merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz."
+    )
+    unavailable = summary.get("unavailable_requested_models", [])
+    executed_labels = [model["label"] for model in summary.get("by_model", {}).values()]
+    if unavailable and not executed_labels:
+        return base
+    if unavailable and len(unavailable) == len(summary.get("requested_models", [])):
+        return (
+            f"{base} İstenen modellerin tamamı "
+            f"({', '.join(item['label'] for item in unavailable)}) kota/erişim engeli "
+            f"nedeniyle çalıştırılamamıştır; sonuçlar yalnızca erişilebilen yedek modeller "
+            f"({', '.join(executed_labels)}) içindir."
+        )
+    return summary.get("caveat_tr", base)
+
+
 def render_version_intro(
     summary: dict[str, Any],
     *,
@@ -341,7 +361,12 @@ def render_version_intro(
             )
             + ".</p>"
         )
-    caveat = summary.get("caveat_tr", "")
+    if version == "v0.1.0":
+        # v0.1.0 özet JSON'u tarihsel kayıt olarak dondurulmuştur; panoda
+        # güncel/gerçek erişim durumunu açıkça yansıtan caveat gösterilir.
+        caveat = _v1_caveat(summary)
+    else:
+        caveat = summary.get("caveat_tr", "")
     caveat_html = f"<p class='muted'>{esc(caveat)}</p>" if caveat else ""
     return f"""
     <section id="{esc(version)}" class="version-intro">
@@ -361,7 +386,7 @@ def render_version_intro(
 def render_version_overview(summary: dict[str, Any], v2_summary: dict[str, Any]) -> str:
     v1_unavailable = len(summary.get("unavailable_requested_models", []))
     v2_status = (
-        f"{v2_summary['n_models']} istenen model"
+        f"{v2_summary['n_models']} istenen model (tamamı tamamlandı; yedek çalıştırılmadı)"
         if not v2_summary.get("unavailable_requested_models")
         else f"{v2_summary['n_models']} model; {len(v2_summary['unavailable_requested_models'])} istenen çalıştırılamadı"
     )

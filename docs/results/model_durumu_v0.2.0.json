@@ -14,7 +14,7 @@
     "jev_1_13_free",
     "subq_savant_1_4_free"
   ],
-  "note_tr": "Durum kaydı yalnızca çağrı erişimini ve çalıştırma sonucunu belgeler; kota engelleri nedeniyle istenen modellerin bir kısmı çalıştırılamamış olabilir.",
+  "note_tr": "Durum kaydı yalnızca çağrı erişimini ve çalıştırma sonucunu belgeler; güncel durum her modelin kendi status ve tamamlanan görev alanlarında gösterilir.",
   "models": {
     "gemini_decision_1": {
       "key": "gemini_decision_1",
