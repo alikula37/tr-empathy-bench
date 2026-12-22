@@ -60,7 +60,18 @@ table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
 caption { text-align: left; font-weight: 600; margin: 4px 0 8px; color: var(--muted); }
 th, td { border-bottom: 1px solid var(--line-soft); padding: 9px 11px; text-align: left; vertical-align: top; }
 tr:last-child td { border-bottom: none; }
-th { background: #f2f6fb; font-weight: 650; color: #2b3a50; white-space: nowrap; }
+th { background: #f2f6fb; font-weight: 650; color: #2b3a50; white-space: normal; vertical-align: bottom; line-height: 1.35; }
+.compact-table { table-layout: fixed; width: 100%; font-size: 0.86rem; }
+.compact-table th, .compact-table td { padding: 8px 6px; overflow-wrap: normal; word-break: normal; }
+.compact-table th:nth-child(1) { width: 17%; }
+.compact-table th:nth-child(2) { width: 8%; }
+.compact-table th:nth-child(3) { width: 10%; }
+.compact-table th:nth-child(4) { width: 11%; }
+.compact-table th:nth-child(5) { width: 10%; }
+.compact-table th:nth-child(6) { width: 23%; }
+.compact-table th:nth-child(7) { width: 21%; }
+.model-ids { font-size: 0.86rem; }
+.model-ids li { margin: 3px 0; overflow-wrap: anywhere; }
 tbody tr:hover td { background: #f8fafd; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84em; background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
@@ -83,6 +94,16 @@ summary { cursor: pointer; font-weight: 650; }
 .links li { margin: 3px 0; }
 footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top: 26px; padding: 0 16px 32px; }
 @media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: 2px; } .bar-value { text-align: left; } header { padding: 18px 16px 14px; } main { padding: 18px 16px 44px; } section { padding: 17px; } .hero { padding: 24px 20px 20px; } }
+@media (max-width: 700px) {
+  .compact-table, .compact-table tbody, .compact-table tr, .compact-table td { display: block; width: 100%; }
+  .compact-table thead { display: none; }
+  .compact-table tr { border-bottom: 1px solid var(--line); padding: 9px 0; }
+  .compact-table tr:last-child { border-bottom: none; }
+  .compact-table td { border: none; padding: 3px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .compact-table td::before { content: attr(data-label); flex: 1; text-align: left; color: var(--muted); font-weight: 600; }
+  .compact-table td:first-child { font-size: 1.02rem; padding-bottom: 5px; text-align: left; }
+  .compact-table td:first-child::before { content: ""; display: none; }
+}
 @media print { header { background: #ffffff; } section { box-shadow: none; break-inside: avoid; } .hero { background: #173a76; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
@@ -173,17 +194,20 @@ footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top
       <h2>Model karşılaştırması</h2>
       <p class="muted">Puan ayrımı kuralı: aynı çiftte temiz görüşmenin EAS-T toplam puanı,
       empati kusuru eklenmiş görüşmenin toplamından büyükse model temiz sürüme daha
-      yüksek puan vermiş sayılır (fark &gt; 0). Parantez içi değerler tahmini hata payını gösterir: ayrım oranında Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı. Güncel çalışmada istenen dört modelin tamamı 120/120 görev tamamlamıştır; yedek modeller çağrılmamıştır.</p>
+      yüksek puan vermiş sayılır (fark &gt; 0). Her model için 120 değerlendirme vardır. Parantez içi değerler tahmini hata payını gösterir: oranlarda Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı. Güncel çalışmada istenen dört modelin tamamı 120/120 görev tamamlamıştır; yedek modeller çağrılmamıştır.</p>
       <div class="table-wrap">
-      <table>
+      <table class="compact-table">
         <thead><tr>
-          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Temiz sürüme yüksek puan</th><th>Ayrım oranı</th>
-          <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
-          <th>Normalize fark (0-100) / GA</th>
+          <th>Model</th><th>Rol</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th>
+          <th>Temiz sürüme daha yüksek puan</th><th>Normalize fark (0-100) / GA</th>
         </tr></thead>
-        <tbody><tr><td><strong>Gemini Decision 1</strong><br><code>opencode-go/gemini-decision-1</code></td><td>decision</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>48.53</td><td class='num'>37.48</td><td class='num'><strong>11.05</strong></td><td class='num'>21.24<br><span class='muted'>9.87–12.28</span></td></tr><tr><td><strong>Hy4 flash</strong><br><code>opencode-go/hy4-flash</code></td><td>chat</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>57.18</td><td class='num'>36.42</td><td class='num'><strong>20.77</strong></td><td class='num'>39.94<br><span class='muted'>18.10–23.27</span></td></tr><tr><td><strong>Jev 1.14</strong><br><code>opencode-go/jev-1.14</code></td><td>decision</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>53.51</td><td class='num'>39.97</td><td class='num'><strong>13.54</strong></td><td class='num'>26.03<br><span class='muted'>11.97–14.99</span></td></tr><tr><td><strong>MiMo-V2.6-Flash</strong><br><code>opencode-go/mimo-v2.6-flash</code></td><td>chat</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>48.65</td><td class='num'>33.53</td><td class='num'><strong>15.12</strong></td><td class='num'>29.07<br><span class='muted'>13.37–17.02</span></td></tr></tbody>
+        <tbody><tr><td data-label='Model'><strong>Gemini Decision 1</strong></td><td data-label='Rol'>karar</td><td data-label='Temiz ort.' class='num'>48.53</td><td data-label='Kusurlu ort.' class='num'>37.48</td><td data-label='Ort. fark' class='num'><strong>11.05</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>21.24<br><span class='muted'>9.87–12.28</span></td></tr><tr><td data-label='Model'><strong>Hy4 flash</strong></td><td data-label='Rol'>sohbet</td><td data-label='Temiz ort.' class='num'>57.18</td><td data-label='Kusurlu ort.' class='num'>36.42</td><td data-label='Ort. fark' class='num'><strong>20.77</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>39.94<br><span class='muted'>18.10–23.27</span></td></tr><tr><td data-label='Model'><strong>Jev 1.14</strong></td><td data-label='Rol'>karar</td><td data-label='Temiz ort.' class='num'>53.51</td><td data-label='Kusurlu ort.' class='num'>39.97</td><td data-label='Ort. fark' class='num'><strong>13.54</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>26.03<br><span class='muted'>11.97–14.99</span></td></tr><tr><td data-label='Model'><strong>MiMo-V2.6-Flash</strong></td><td data-label='Rol'>sohbet</td><td data-label='Temiz ort.' class='num'>48.65</td><td data-label='Kusurlu ort.' class='num'>33.53</td><td data-label='Ort. fark' class='num'><strong>15.12</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>29.07<br><span class='muted'>13.37–17.02</span></td></tr></tbody>
       </table>
       </div>
+      <details class="model-ids">
+        <summary>Model kimlikleri ve sağlayıcı bilgileri</summary>
+        <ul><li><strong>Gemini Decision 1</strong>: <code>opencode-go/gemini-decision-1</code></li><li><strong>Hy4 flash</strong>: <code>opencode-go/hy4-flash</code></li><li><strong>Jev 1.14</strong>: <code>opencode-go/jev-1.14</code></li><li><strong>MiMo-V2.6-Flash</strong>: <code>opencode-go/mimo-v2.6-flash</code></li></ul>
+      </details>
     </section>
     
     <section id="v2-kusurlar">
@@ -312,17 +336,20 @@ footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top
       <h2>Model karşılaştırması (v0.1.0)</h2>
       <p class="muted">Puan ayrımı kuralı: aynı çiftte temiz görüşmenin EAS-T toplam puanı,
       empati kusuru eklenmiş görüşmenin toplamından büyükse model temiz sürüme daha
-      yüksek puan vermiş sayılır (fark &gt; 0). Parantez içi değerler tahmini hata payını gösterir: ayrım oranında Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı.</p>
+      yüksek puan vermiş sayılır (fark &gt; 0). Her model için 120 değerlendirme vardır. Parantez içi değerler tahmini hata payını gösterir: oranlarda Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı.</p>
       <div class="table-wrap">
-      <table>
+      <table class="compact-table">
         <thead><tr>
-          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Temiz sürüme yüksek puan</th><th>Ayrım oranı</th>
-          <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
-          <th>Normalize fark (0-100) / GA</th>
+          <th>Model</th><th>Rol</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th>
+          <th>Temiz sürüme daha yüksek puan</th><th>Normalize fark (0-100) / GA</th>
         </tr></thead>
-        <tbody><tr><td><strong>Jev 1.13 Free</strong><br><code>opencode/jev-1.13-free</code></td><td>decision</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>50.18</td><td class='num'>36.37</td><td class='num'><strong>13.81</strong></td><td class='num'>26.56<br><span class='muted'>11.67–15.97</span></td></tr><tr><td><strong>SubQ Savant 1.4 Free</strong><br><code>opencode-go/subq-savant-1.4-free</code></td><td>chat</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>52.00</td><td class='num'>36.20</td><td class='num'><strong>15.80</strong></td><td class='num'>30.38<br><span class='muted'>13.63–17.90</span></td></tr></tbody>
+        <tbody><tr><td data-label='Model'><strong>Jev 1.13 Free</strong></td><td data-label='Rol'>karar</td><td data-label='Temiz ort.' class='num'>50.18</td><td data-label='Kusurlu ort.' class='num'>36.37</td><td data-label='Ort. fark' class='num'><strong>13.81</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>26.56<br><span class='muted'>11.67–15.97</span></td></tr><tr><td data-label='Model'><strong>SubQ Savant 1.4 Free</strong></td><td data-label='Rol'>sohbet</td><td data-label='Temiz ort.' class='num'>52.00</td><td data-label='Kusurlu ort.' class='num'>36.20</td><td data-label='Ort. fark' class='num'><strong>15.80</strong></td><td data-label='Temiz sürüme daha yüksek puan' class='num'>60/60 · <strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td data-label='Normalize fark (0-100) / GA' class='num'>30.38<br><span class='muted'>13.63–17.90</span></td></tr></tbody>
       </table>
       </div>
+      <details class="model-ids">
+        <summary>Model kimlikleri ve sağlayıcı bilgileri</summary>
+        <ul><li><strong>Jev 1.13 Free</strong>: <code>opencode/jev-1.13-free</code></li><li><strong>SubQ Savant 1.4 Free</strong>: <code>opencode-go/subq-savant-1.4-free</code></li></ul>
+      </details>
     </section>
     
     <section id="arsiv-kusurlar">

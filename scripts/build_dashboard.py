@@ -131,24 +131,31 @@ def render_model_table(
     heading: str = "Model karşılaştırması",
     extra_note: str = "",
 ) -> str:
+    role_labels = {"decision": "karar", "chat": "sohbet"}
     rows = []
+    identity_rows = []
     for model in summary["by_model"].values():
         rows.append(
             "<tr>"
-            f"<td><strong>{esc(model['label'])}</strong><br><code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code></td>"
-            f"<td>{esc(model.get('role', '-'))}</td>"
-            f"<td class='num'>{model['n_calls']}</td>"
-            f"<td class='num'>{model['detected']}/{model['n_pairs']}</td>"
-            f"<td class='num'><strong>{pct(model['detection_rate'])}</strong><br><span class='muted'>{ci_text(model.get('wilson_95'))}</span></td>"
-            f"<td class='num'>{num(model['mean_clean_total'])}</td>"
-            f"<td class='num'>{num(model['mean_defect_total'])}</td>"
-            f"<td class='num'><strong>{num(model['mean_delta_total'])}</strong></td>"
-            f"<td class='num'>{num(model['mean_delta_normalized_100'])}<br><span class='muted'>{ci_text(model.get('delta_total_bootstrap_95'), num)}</span></td>"
+            f"<td data-label='Model'><strong>{esc(model['label'])}</strong></td>"
+            f"<td data-label='Rol'>{esc(role_labels.get(model.get('role', ''), model.get('role', '-')))}</td>"
+            f"<td data-label='Temiz ort.' class='num'>{num(model['mean_clean_total'])}</td>"
+            f"<td data-label='Kusurlu ort.' class='num'>{num(model['mean_defect_total'])}</td>"
+            f"<td data-label='Ort. fark' class='num'><strong>{num(model['mean_delta_total'])}</strong></td>"
+            f"<td data-label='Temiz sürüme daha yüksek puan' class='num'>{model['detected']}/{model['n_pairs']} · <strong>{pct(model['detection_rate'])}</strong>"
+            f"<br><span class='muted'>{ci_text(model.get('wilson_95'))}</span></td>"
+            f"<td data-label='Normalize fark (0-100) / GA' class='num'>{num(model['mean_delta_normalized_100'])}"
+            f"<br><span class='muted'>{ci_text(model.get('delta_total_bootstrap_95'), num)}</span></td>"
             "</tr>"
         )
+        identity_rows.append(
+            f"<li><strong>{esc(model['label'])}</strong>: "
+            f"<code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code></li>"
+        )
     note = (
-        " Parantez içi değerler tahmini hata payını gösterir: ayrım oranında Wilson "
-        "%95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı."
+        " Her model için 120 değerlendirme vardır. Parantez içi değerler tahmini hata payını "
+        "gösterir: oranlarda Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap "
+        "%95 güven aralığı."
     )
     if extra_note:
         note = f"{note} {extra_note}"
@@ -159,15 +166,18 @@ def render_model_table(
       empati kusuru eklenmiş görüşmenin toplamından büyükse model temiz sürüme daha
       yüksek puan vermiş sayılır (fark &gt; 0).{esc(note)}</p>
       <div class="table-wrap">
-      <table>
+      <table class="compact-table">
         <thead><tr>
-          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Temiz sürüme yüksek puan</th><th>Ayrım oranı</th>
-          <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
-          <th>Normalize fark (0-100) / GA</th>
+          <th>Model</th><th>Rol</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th>
+          <th>Temiz sürüme daha yüksek puan</th><th>Normalize fark (0-100) / GA</th>
         </tr></thead>
         <tbody>{"".join(rows)}</tbody>
       </table>
       </div>
+      <details class="model-ids">
+        <summary>Model kimlikleri ve sağlayıcı bilgileri</summary>
+        <ul>{"".join(identity_rows)}</ul>
+      </details>
     </section>
     """
 
@@ -726,7 +736,18 @@ table {{ width: 100%; border-collapse: collapse; font-size: 0.89rem; }}
 caption {{ text-align: left; font-weight: 600; margin: 4px 0 8px; color: var(--muted); }}
 th, td {{ border-bottom: 1px solid var(--line-soft); padding: 9px 11px; text-align: left; vertical-align: top; }}
 tr:last-child td {{ border-bottom: none; }}
-th {{ background: #f2f6fb; font-weight: 650; color: #2b3a50; white-space: nowrap; }}
+th {{ background: #f2f6fb; font-weight: 650; color: #2b3a50; white-space: normal; vertical-align: bottom; line-height: 1.35; }}
+.compact-table {{ table-layout: fixed; width: 100%; font-size: 0.86rem; }}
+.compact-table th, .compact-table td {{ padding: 8px 6px; overflow-wrap: normal; word-break: normal; }}
+.compact-table th:nth-child(1) {{ width: 17%; }}
+.compact-table th:nth-child(2) {{ width: 8%; }}
+.compact-table th:nth-child(3) {{ width: 10%; }}
+.compact-table th:nth-child(4) {{ width: 11%; }}
+.compact-table th:nth-child(5) {{ width: 10%; }}
+.compact-table th:nth-child(6) {{ width: 23%; }}
+.compact-table th:nth-child(7) {{ width: 21%; }}
+.model-ids {{ font-size: 0.86rem; }}
+.model-ids li {{ margin: 3px 0; overflow-wrap: anywhere; }}
 tbody tr:hover td {{ background: #f8fafd; }}
 td.num, th.num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 code {{ font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84em; background: #eef2f8; padding: 1px 5px; border-radius: 4px; }}
@@ -749,6 +770,16 @@ summary {{ cursor: pointer; font-weight: 650; }}
 .links li {{ margin: 3px 0; }}
 footer {{ color: var(--muted); font-size: 0.84rem; text-align: center; margin-top: 26px; padding: 0 16px 32px; }}
 @media (max-width: 640px) {{ .bar-row {{ grid-template-columns: 1fr; gap: 2px; }} .bar-value {{ text-align: left; }} header {{ padding: 18px 16px 14px; }} main {{ padding: 18px 16px 44px; }} section {{ padding: 17px; }} .hero {{ padding: 24px 20px 20px; }} }}
+@media (max-width: 700px) {{
+  .compact-table, .compact-table tbody, .compact-table tr, .compact-table td {{ display: block; width: 100%; }}
+  .compact-table thead {{ display: none; }}
+  .compact-table tr {{ border-bottom: 1px solid var(--line); padding: 9px 0; }}
+  .compact-table tr:last-child {{ border-bottom: none; }}
+  .compact-table td {{ border: none; padding: 3px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }}
+  .compact-table td::before {{ content: attr(data-label); flex: 1; text-align: left; color: var(--muted); font-weight: 600; }}
+  .compact-table td:first-child {{ font-size: 1.02rem; padding-bottom: 5px; text-align: left; }}
+  .compact-table td:first-child::before {{ content: ""; display: none; }}
+}}
 @media print {{ header {{ background: #ffffff; }} section {{ box-shadow: none; break-inside: avoid; }} .hero {{ background: #173a76; -webkit-print-color-adjust: exact; print-color-adjust: exact; }} }}
 </style>
 </head>
