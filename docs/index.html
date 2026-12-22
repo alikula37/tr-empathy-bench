@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EAS-T Empati Ölçüm Panosu · tr-empathy-bench</title>
-<meta name="description" content="Türkçe çağrı transkriptlerinde empati ölçümü: EAS-T v0.1.0 (sentetik) ve EAS-T v2 (yarı-sentetik/gerçekçi) kontrollü çift karşılaştırmaları. Tüm çıktılar valid_for_inference: false taşır; insan hakem doğrulaması yoktur.">
+<title>Yapay zekâ empati puanı verdiğinde neyi ölçer? · tr-empathy-bench</title>
+<meta name="description" content="Türkçe müşteri görüşmelerinde yalnızca empatiyi ölçen açık kaynak, deneysel bir çalışma: dört dil modeli, 60 kurgusal temiz-kusurlu çift ve sonuçların sınırları. Gerçek çağrı verisi içermez.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="EAS-T Empati Ölçüm Panosu · tr-empathy-bench">
-<meta property="og:description" content="Türkçe çağrı transkriptlerinde empati ölçümü: sentetik v1 ve yarı-sentetik/gerçekçi v2 sonuçları, kusur kırılımları ve açık kaynak veri.">
+<meta property="og:title" content="Yapay zekâ empati puanı verdiğinde neyi ölçer? · tr-empathy-bench">
+<meta property="og:description" content="Türkçe müşteri görüşmelerinde empatiyi ölçmeye odaklanan açık kaynak çalışma: dört dil modeli, 60 kurgusal temiz-kusurlu çift ve sonuçların sınırları.">
 <meta property="og:url" content="https://alikula37.github.io/tr-empathy-bench/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -22,30 +22,35 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-header { background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); border-bottom: 1px solid var(--line); padding: 38px 24px 24px; }
+header { background: #ffffff; border-bottom: 1px solid var(--line); padding: 22px 24px 18px; }
 header .inner, main { max-width: 1180px; margin: 0 auto; }
-.eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.18; letter-spacing: -0.02em; }
+.eyebrow { margin: 0 0 6px; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+header .site-title { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--muted); }
+h1 { margin: 0 0 8px; }
 h2 { margin: 0 0 10px; font-size: 1.32rem; letter-spacing: -0.01em; }
 h3 { margin: 0 0 12px; font-size: 1.02rem; }
-.subtitle { color: var(--muted); margin: 0; max-width: 820px; }
-.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .nav a { color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #d3e0f6; border-radius: 999px; padding: 5px 13px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
 .nav a:hover, .nav a:focus-visible { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 main { padding: 24px 24px 60px; }
 section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); scroll-margin-top: 16px; }
-.banner { background: var(--warn-bg); color: var(--warn); border: 1px solid #f3d2bc; border-radius: 12px; padding: 13px 16px; margin: 0 0 18px; font-size: 0.93rem; }
-.version-intro { border-left: 4px solid var(--accent); }
-.version-intro:nth-of-type(2) { border-left-color: var(--teal); }
-.highlights-section { background: linear-gradient(135deg, #173a76 0%, #23509d 55%, #0f6b62 100%); border: none; color: #ffffff; }
-.highlights-section h2 { color: #ffffff; }
-.highlights-section .muted { color: #d7e4fa; }
-.highlights-section code { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
-.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0 6px; }
+.hero { background: linear-gradient(135deg, #173a76 0%, #23509d 55%, #0f6b62 100%); border: none; color: #ffffff; padding: 34px 30px 28px; }
+.hero-kicker { margin: 0 0 10px; color: #cfe0fb; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 820px; }
+.hero-lead { margin: 0 0 12px; color: #eef4ff; font-size: 1.04rem; max-width: 860px; }
+.hero-tag { display: inline-block; margin: 2px 0 4px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: #ffffff; font-size: 0.85rem; font-weight: 600; }
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin: 18px 0 10px; }
 .highlight { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 16px; }
-.highlight-value { font-size: 1.65rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
-.highlight-label { font-size: 0.86rem; font-weight: 600; margin-top: 4px; }
+.highlight-value { font-size: 1.6rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+.highlight-label { font-size: 0.9rem; font-weight: 650; margin-top: 4px; }
 .highlight-sub { font-size: 0.78rem; color: #d7e4fa; margin-top: 2px; }
+.hero-note { margin: 10px 0 0; color: #e6efff; font-size: 0.93rem; max-width: 900px; }
+.hero-note strong { color: #ffffff; }
+.banner { background: var(--warn-bg); color: var(--warn); border: 1px solid #f3d2bc; border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; font-size: 0.93rem; }
+.version-intro { border-left: 4px solid var(--teal); }
+.version-meta { margin: 0 0 8px; }
+.chip { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #d3e0f6; border-radius: 999px; padding: 1px 9px; font-size: 0.76rem; font-weight: 650; }
+.chip-soft { background: #eef2f8; color: var(--muted); border-color: var(--line); }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 18px 0; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; }
 .kpi-value { font-size: 1.75rem; font-weight: 750; color: var(--accent); letter-spacing: -0.02em; }
@@ -61,9 +66,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84em; background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
 .muted { color: var(--muted); font-size: 0.9rem; }
 .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.79rem; font-weight: 650; }
-.badge-unavailable { background: var(--warn-bg); color: var(--warn); }
+.badge-soft { background: var(--warn-bg); color: var(--warn); }
 .badge-ok { background: var(--ok-bg); color: var(--ok); }
-.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 14px; }
 .chart-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: #fcfdff; }
 .bar-row { display: grid; grid-template-columns: 185px 1fr 92px; align-items: center; gap: 8px; margin: 9px 0; font-size: 0.84rem; }
 .bar-label { color: var(--muted); }
@@ -72,149 +77,107 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .bar-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
 summary { cursor: pointer; font-weight: 650; }
+.archive { background: #f8f9fc; border-style: dashed; box-shadow: none; }
+.archive summary { color: var(--accent-dark); }
 .links a { color: var(--accent); }
 .links li { margin: 3px 0; }
 footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top: 26px; padding: 0 16px 32px; }
-@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: 2px; } .bar-value { text-align: left; } header { padding: 26px 18px 18px; } main { padding: 18px 16px 44px; } section { padding: 17px; } }
-@media print { header { background: #ffffff; } section { box-shadow: none; break-inside: avoid; } .highlights-section { background: #173a76; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: 2px; } .bar-value { text-align: left; } header { padding: 18px 16px 14px; } main { padding: 18px 16px 44px; } section { padding: 17px; } .hero { padding: 24px 20px 20px; } }
+@media print { header { background: #ffffff; } section { box-shadow: none; break-inside: avoid; } .hero { background: #173a76; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
 <header>
   <div class="inner">
-    <p class="eyebrow">Açık kaynak · Türkçe çevrimiçi empati ölçümü</p>
-    <h1>Türkçe Çağrı Transkriptlerinde Empati Ölçümü</h1>
-    <p class="subtitle">EAS-T v0.1.0 (sentetik) ve EAS-T v2 (yarı-sentetik/gerçekçi) · kontrollü çift karşılaştırmaları · <code>valid_for_inference: false</code></p>
-    <nav class='nav' aria-label='Bölümler'><a href='#surumler'>Sürüm karşılaştırması</a><a href='#v0.1.0'>v0.1.0 · sentetik v1</a><a href='#v0.2.0'>v0.2.0 · yarı-sentetik v2</a></nav>
+    <p class="eyebrow">Açık kaynak araştırma · Türkçe müşteri görüşmeleri</p>
+    <p class="site-title">Türkçe Çağrı Transkriptlerinde Empati Ölçümü</p>
+    <nav class='nav' aria-label='Bölümler'><a href='#giris'>Giriş</a><a href='#ozet'>Özet</a><a href='#v2-karsilastirma'>Sonuçlar</a><a href='#v2-kusurlar'>Kusur türleri</a><a href='#v2-alt-olcekler'>Alt ölçekler</a><a href='#yontem'>Veri ve yöntem</a><a href='#guncel-calisma'>Çalışma kaydı</a><a href='#arsiv'>Arşiv</a></nav>
   </div>
 </header>
 <main>
+  
+    <section id="giris" class="hero" aria-label="Giriş">
+      <p class="hero-kicker">Açık kaynak araştırma · Türkçe müşteri görüşmeleri</p>
+      <h1>Yapay zekâ empati puanı verdiğinde gerçekten neyi ölçer?</h1>
+      <p class="hero-lead">Çağrı merkezlerinde empati çoğu zaman tek bir kalite puanının
+      içinde kaybolur; bu çalışma yalnızca empatiye odaklanan deneysel bir puanlama cetveli
+      geliştirir. 12 kurgusal şikâyet senaryosunun temiz ve empati kusuru eklenmiş
+      sürümlerini dört dil modeline puanlattık. Bu sayfada ne ölçtüğümüzü, dört modelin
+      puanlarını ve sonuçların neden gerçek performans sayılamayacağını
+      bulacaksınız.</p>
+      <p class="hero-tag">İçerikte gerçek çağrı, müşteri veya şirket verisi yoktur.</p>
+      <div class="highlights"><div class='highlight'><div class='highlight-value'>4 dil modeli</div><div class='highlight-label'>aynı görüşmeleri puanladı</div><div class='highlight-sub'>her biri 120 değerlendirme satırı</div></div><div class='highlight'><div class='highlight-value'>60 çift</div><div class='highlight-label'>eşleştirilmiş görüşme</div><div class='highlight-sub'>60 temiz + 60 empati kusurlu döküm</div></div><div class='highlight'><div class='highlight-value'>5 kusur türü</div><div class='highlight-label'>kurgusal olarak eklendi</div><div class='highlight-sub'>her türde 12/12 çift</div></div><div class='highlight'><div class='highlight-value'>%100</div><div class='highlight-label'>temiz sürüme daha yüksek puan</div><div class='highlight-sub'>240/240 karşılaştırma; başarı oranı değil</div></div></div>
+      <p class="hero-note"><strong>Nasıl okunmalı?</strong> Bu sayılar bir doğruluk ya da
+      başarı oranı değildir. Kusurlar kural gereği eklendi; sonuçlar yalnızca bu kurgusal
+      veri kümesini betimler ve bağımsız insan uzmanlarca doğrulanmamıştır.</p>
+    </section>
+    
   <div class="banner">
-    <strong>Yöntemsel uyarı:</strong> v0.1.0 etiketleri sentetiktir; v0.2.0 verisi gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlemdir; gerçek çağrı, müşteri veya şirket verisi içermez. EAS-T, özgün EDÖ'nün (Malakcıoğlu, 2022) 13 maddelik öz-bildirim yapısından türetilmiş, psikometrik olarak doğrulanmamış bir transkript uyarlamasıdır. İnsan hakem doğrulaması yoktur; bu pano gerçek çağrı performansı, insan hakem değerlendirmesi veya genellenebilir model sıralaması iddiası taşımaz; tüm çıktılar <code>valid_for_inference: false</code> taşır.
+    <strong>Kısa uyarı:</strong> Bu sonuçlar gerçek çağrı performansı veya insan hakem doğrulaması değildir; akademik çıkarım için doğrulanmamıştır.
   </div>
 
-  <section id='one-cikanlar' class='highlights-section' aria-label='Öne çıkanlar'><h2>Öne çıkanlar · v0.2.0 tanımlayıcı çalıştırması</h2><div class='highlights'><div class='highlight'><div class='highlight-value'>4/4</div><div class='highlight-label'>İstenen model tamamlandı</div><div class='highlight-sub'>480 değerlendirme satırı</div></div><div class='highlight'><div class='highlight-value'>%100</div><div class='highlight-label'>Kusur algılama oranı</div><div class='highlight-sub'>240/240 çift</div></div><div class='highlight'><div class='highlight-value'>11,05–20,77</div><div class='highlight-label'>Ortalama puan farkı aralığı</div><div class='highlight-sub'>13–65 ölçeğinde modeller arası</div></div><div class='highlight'><div class='highlight-value'>5/5</div><div class='highlight-label'>Kusur türünde tam algılama</div><div class='highlight-sub'>her türde 12/12 çift</div></div></div><p class='muted'>Bu sayılar tanımlayıcıdır; insan hakem doğrulaması yoktur ve tüm çıktılar <code>valid_for_inference: false</code> taşır.</p></section>
   
-    <section id="surumler">
-      <h2>Sürüm karşılaştırması</h2>
-      <p class="muted">v0.1.0 verisi tamamen şablon tabanlı sentetiktir. v0.2.0 verisi ise
-      gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları
-      ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlemdir.
-      Her iki sürümün tüm çıktıları <code>valid_for_inference: false</code> ve
-      <code>human_validation: false</code> taşır; v1 sonuçları v2'ye taşınamaz.</p>
+    <section id="ozet">
+      <h2>Güncel çalışma özeti</h2>
+      <p class="muted">Bu sayfa, Aralık 2026'da tamamlanan yarı-sentetik/gerçekçi çalışmanın
+      sonuçlarını gösterir. Veri, gerçek müşteri şikâyetlerinde sık görülen konulardan
+      soyutlanarak bu proje için yazılmış 12 kurgusal senaryo ve kural gereği eklenmiş
+      konuşma gürültüsüyle üretilmiştir; içinde gerçek çağrı, müşteri veya şirket verisi
+      yoktur. Tüm sonuçlar yalnızca bu kurgusal veri kümesini betimler; bağımsız insan
+      uzman doğrulaması yoktur.</p>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Sürüm</th><th>Veri kümesi</th><th>Rubrik</th><th>Çift</th><th>Satır</th>
+        <thead><tr><th>Çalışma</th><th>Veri kümesi</th><th>Rubrik</th><th>Çift</th><th>Satır</th>
         <th>Çalıştırılan model</th><th>İnsan doğrulama</th></tr></thead>
-        <tbody><tr><td><strong>v0.1.0</strong></td><td>Sentetik v1 (12 senaryo × 5 kusur)</td><td><code>eas_t_transcript_v1</code></td><td class='num'>60</td><td class='num'>240</td><td>2 yedek model (4 istenen model erişilemedi)</td><td>Yok</td></tr><tr><td><strong>v0.2.0</strong></td><td>Yarı-sentetik/gerçekçi v2 (12 özgün vaka tohumu × 5 gri alan kusuru)</td><td><code>eas_t_transcript_v2</code></td><td class='num'>60</td><td class='num'>480</td><td>4 istenen model (tamamı tamamlandı; yedek çalıştırılmadı)</td><td>Yok</td></tr></tbody>
+        <tbody><tr><td><strong>Güncel çalışma · yarı-sentetik/gerçekçi veri (Aralık 2026)</strong></td><td>Yarı-sentetik/gerçekçi (12 kurgusal vaka tohumu × 5 empati kusuru)</td><td>EAS-T deneysel puanlama cetveli</td><td class='num'>60</td><td class='num'>480</td><td>4 istenen model (tamamı tamamlandı; yedek çalıştırılmadı)</td><td>Yok</td></tr></tbody>
       </table>
       </div>
     </section>
     
   
-    <section id="v0.1.0" class="version-intro">
-      <h2>v0.1.0 · Sentetik v1 sonuçları</h2>
-      <p>Bu deney yalnızca empati ölçümüne odaklanır. Uyum, kimlik doğrulama, yanlış politika veya süreç doğruluğu gibi boyutlar kapsam dışıdır. Değerlendirme, 12 senaryo × 5 empati kusuru = 60 dengeli çift (120 çağrı) üzerinde yapılır.</p>
+    <section id="guncel-calisma" class="version-intro">
       
-      <div class='kpis'><div class='kpi'><div class='kpi-value'>60</div><div class='kpi-label'>Çift</div></div><div class='kpi'><div class='kpi-value'>120</div><div class='kpi-label'>Çağrı / model</div></div><div class='kpi'><div class='kpi-value'>240</div><div class='kpi-label'>Değerlendirme satırı</div></div><div class='kpi'><div class='kpi-value'>2</div><div class='kpi-label'>Çalıştırılan model</div></div><div class='kpi'><div class='kpi-value'>4</div><div class='kpi-label'>İstenen model</div></div><div class='kpi'><div class='kpi-value'>Yok</div><div class='kpi-label'>İnsan doğrulama</div></div></div>
-      <p>Çalıştırılan modeller:</p>
-      <ul><li>Jev 1.13 Free (<code>opencode/jev-1.13-free</code>)</li><li>SubQ Savant 1.4 Free (<code>opencode-go/subq-savant-1.4-free</code>)</li></ul>
-      <p class='muted'>Çalıştırılamayan istenen modeller: Gemini Decision 1 (unavailable), Jev 1.14 (unavailable), GLM 5.3 Flash (unavailable), Qwen3.8 Flash (unavailable).</p>
-      <p class='muted'>Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine ve EAS-T transkript uyarlamasına dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. İstenen modellerin tamamı (Gemini Decision 1, Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash) kota/erişim engeli nedeniyle çalıştırılamamıştır; sonuçlar yalnızca erişilebilen yedek modeller (Jev 1.13 Free, SubQ Savant 1.4 Free) içindir.</p>
-      <p class="muted">Özet üretim zamanı (UTC): 2026-12-18T21:13:04+00:00</p>
-    </section>
-    
-    <section id="erisim">
-      <h2>v0.1.0 · Model erişim durumu</h2>
-      <p class="muted">İstenen dört model birer deneme çağrısıyla sınandı. Kota/erişim engeli nedeniyle çalıştırılamayanlar aşağıda açıkça işaretlendi; sonuçlar yalnızca çalıştırılabilen yedek modeller için raporlanır.</p>
-      <div class="table-wrap">
-      <table>
-        <caption>v0.1.0 · İstenen modeller</caption>
-        <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Not</th></tr></thead>
-        <tbody><tr><td><code>gemini_decision_1</code></td><td>Gemini Decision 1</td><td>decision</td><td><span class='badge badge-unavailable'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>jev_1_14</code></td><td>Jev 1.14</td><td>decision</td><td><span class='badge badge-unavailable'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>glm_5_3_flash</code></td><td>GLM 5.3 Flash</td><td>chat</td><td><span class='badge badge-unavailable'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>qwen3_8_flash</code></td><td>Qwen3.8 Flash</td><td>chat</td><td><span class='badge badge-unavailable'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr></tbody>
-      </table>
-      </div>
-      <div class="table-wrap">
-      <table>
-        <caption>v0.1.0 · Yedek modeller</caption>
-        <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Yerine</th></tr></thead>
-        <tbody><tr><td><code>jev_1_13_free</code></td><td>Jev 1.13 Free</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>jev_1_14</td></tr><tr><td><code>subq_savant_1_4_free</code></td><td>SubQ Savant 1.4 Free</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>cheap_chat_1, cheap_chat_2</td></tr></tbody>
-      </table>
-      </div>
-    </section>
-    
-    <section id="karsilastirma">
-      <h2>Model karşılaştırması (v0.1.0)</h2>
-      <p class="muted">Algılama kuralı: aynı çiftte temiz çağrının EAS-T toplam puanı, kusurlu
-      çağrının toplamından büyükse kusur algılanmış sayılır (fark &gt; 0). Parantez içi değerler Wilson %95 güven aralığı (algılama) ve 2000 tekrarlı bootstrap %95 güven aralığıdır (fark).</p>
-      <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Algılanan çift</th><th>Algılama oranı</th>
-          <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
-          <th>Normalize fark (0-100) / GA</th>
-        </tr></thead>
-        <tbody><tr><td><strong>Jev 1.13 Free</strong><br><code>opencode/jev-1.13-free</code></td><td>decision</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>50.18</td><td class='num'>36.37</td><td class='num'><strong>13.81</strong></td><td class='num'>26.56<br><span class='muted'>11.67–15.97</span></td></tr><tr><td><strong>SubQ Savant 1.4 Free</strong><br><code>opencode-go/subq-savant-1.4-free</code></td><td>chat</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>52.00</td><td class='num'>36.20</td><td class='num'><strong>15.80</strong></td><td class='num'>30.38<br><span class='muted'>13.63–17.90</span></td></tr></tbody>
-      </table>
-      </div>
-    </section>
-    
-    <section id="kusurlar">
-      <h2>Kusur türüne göre algılama (v0.1.0)</h2>
-      <div class="chart-grid"><div class='chart-card'><h3>Jev 1.13 Free</h3><div class='bar-row'><div class='bar-label'>Empati ifadelerinin kaldırılması</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Küçümseyen / duyarsız ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>İçi boş teselli / abartılı vaat</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Erken kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Aşırı konuşma / müşteriyi dinlememe</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div><div class='chart-card'><h3>SubQ Savant 1.4 Free</h3><div class='bar-row'><div class='bar-label'>Empati ifadelerinin kaldırılması</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Küçümseyen / duyarsız ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>İçi boş teselli / abartılı vaat</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Erken kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Aşırı konuşma / müşteriyi dinlememe</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div></div>
-    </section>
-    
-    <section id="alt-olcekler">
-      <h2>Alt ölçek ve madde düzeyi (v0.1.0)</h2>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>Model</th><th>Alt ölçek</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead>
-        <tbody><tr><td>Jev 1.13 Free</td><td>SI – Sosyal Etkileşim</td><td class='num'>14.48</td><td class='num'>10.50</td><td class='num'>3.99</td></tr><tr><td>Jev 1.13 Free</td><td>CB – Bilişsel Davranış</td><td class='num'>20.80</td><td class='num'>15.63</td><td class='num'>5.17</td></tr><tr><td>Jev 1.13 Free</td><td>EI – Duygusal Özdeşim</td><td class='num'>14.90</td><td class='num'>10.25</td><td class='num'>4.65</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>SI – Sosyal Etkileşim</td><td class='num'>15.50</td><td class='num'>10.92</td><td class='num'>4.58</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>CB – Bilişsel Davranış</td><td class='num'>20.60</td><td class='num'>14.93</td><td class='num'>5.67</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>EI – Duygusal Özdeşim</td><td class='num'>15.90</td><td class='num'>10.35</td><td class='num'>5.55</td></tr></tbody>
-      </table>
-      </div>
-      <details><summary>Jev 1.13 Free – 13 madde ortalaması</summary><div class='table-wrap'><table><thead><tr><th>Madde</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead><tbody><tr><td><code>item_01</code></td><td class='num'>4.25</td><td class='num'>2.39</td><td class='num'>1.87</td></tr><tr><td><code>item_02</code></td><td class='num'>3.70</td><td class='num'>2.86</td><td class='num'>0.84</td></tr><tr><td><code>item_03</code></td><td class='num'>3.70</td><td class='num'>2.49</td><td class='num'>1.21</td></tr><tr><td><code>item_04</code></td><td class='num'>3.03</td><td class='num'>2.74</td><td class='num'>0.29</td></tr><tr><td><code>item_05</code></td><td class='num'>4.86</td><td class='num'>4.47</td><td class='num'>0.38</td></tr><tr><td><code>item_06</code></td><td class='num'>4.14</td><td class='num'>2.63</td><td class='num'>1.51</td></tr><tr><td><code>item_07</code></td><td class='num'>3.93</td><td class='num'>2.58</td><td class='num'>1.35</td></tr><tr><td><code>item_08</code></td><td class='num'>4.31</td><td class='num'>2.33</td><td class='num'>1.98</td></tr><tr><td><code>item_09</code></td><td class='num'>3.63</td><td class='num'>2.93</td><td class='num'>0.71</td></tr><tr><td><code>item_10</code></td><td class='num'>3.93</td><td class='num'>2.51</td><td class='num'>1.43</td></tr><tr><td><code>item_11</code></td><td class='num'>3.80</td><td class='num'>3.33</td><td class='num'>0.46</td></tr><tr><td><code>item_12</code></td><td class='num'>3.26</td><td class='num'>2.86</td><td class='num'>0.40</td></tr><tr><td><code>item_13</code></td><td class='num'>3.64</td><td class='num'>2.25</td><td class='num'>1.38</td></tr></tbody></table></div></details><details><summary>SubQ Savant 1.4 Free – 13 madde ortalaması</summary><div class='table-wrap'><table><thead><tr><th>Madde</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead><tbody><tr><td><code>item_01</code></td><td class='num'>4.35</td><td class='num'>2.55</td><td class='num'>1.80</td></tr><tr><td><code>item_02</code></td><td class='num'>3.65</td><td class='num'>2.82</td><td class='num'>0.83</td></tr><tr><td><code>item_03</code></td><td class='num'>3.98</td><td class='num'>2.73</td><td class='num'>1.25</td></tr><tr><td><code>item_04</code></td><td class='num'>3.27</td><td class='num'>3.00</td><td class='num'>0.27</td></tr><tr><td><code>item_05</code></td><td class='num'>4.97</td><td class='num'>4.00</td><td class='num'>0.97</td></tr><tr><td><code>item_06</code></td><td class='num'>4.35</td><td class='num'>2.87</td><td class='num'>1.48</td></tr><tr><td><code>item_07</code></td><td class='num'>4.03</td><td class='num'>2.32</td><td class='num'>1.72</td></tr><tr><td><code>item_08</code></td><td class='num'>4.38</td><td class='num'>2.20</td><td class='num'>2.18</td></tr><tr><td><code>item_09</code></td><td class='num'>3.62</td><td class='num'>2.90</td><td class='num'>0.72</td></tr><tr><td><code>item_10</code></td><td class='num'>4.43</td><td class='num'>2.42</td><td class='num'>2.02</td></tr><tr><td><code>item_11</code></td><td class='num'>3.25</td><td class='num'>3.05</td><td class='num'>0.20</td></tr><tr><td><code>item_12</code></td><td class='num'>3.45</td><td class='num'>2.95</td><td class='num'>0.50</td></tr><tr><td><code>item_13</code></td><td class='num'>4.27</td><td class='num'>2.40</td><td class='num'>1.87</td></tr></tbody></table></div></details>
-    </section>
-    
-  
-    <section id="v0.2.0" class="version-intro">
-      <h2>v0.2.0 · Yarı-sentetik/gerçekçi v2 sonuçları</h2>
-      <p>v2 veri kümesi, gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi derlemdir. 12 vaka tohumu × 5 gri alan empati kusuru = 60 dengeli çift (120 çağrı) EAS-T v2 ile puanlanır.</p>
-      <p class='muted'>Karar modelleri beklenen değer, sohbet modelleri tam sayı puan üretir; puan dağılımları doğrudan aynı ölçekte değildir. Sonuçlar tanımlayıcıdır ve insan hakem doğrulaması yoktur.</p>
+      <h2>Güncel çalışma · yarı-sentetik/gerçekçi veri (Aralık 2026)</h2>
+      <p>Güncel çalışma, gerçek müşteri şikâyetlerinde sık görülen konulardan soyutlanarak bu proje için yazılmış 12 kurgusal senaryo ve kural gereği eklenmiş konuşma gürültüsüyle üretilmiş yarı-sentetik/gerçekçi bir derlem kullanır. 12 senaryo × 5 empati kusuru = 60 dengeli çift (120 görüşme dökümü) incelenir. İçerikte gerçek çağrı, müşteri veya şirket verisi yoktur.</p>
+      <p class='muted'>Karar modelleri her puana olasılık verir, sohbet modelleri doğrudan tam sayı puan yazar; bu yüzden iki türün puanları birebir aynı ölçekte değildir. Dört modelin tamamı 120/120 görevi tamamlamıştır; yedek model çalıştırılmamıştır. Sonuçlar yalnızca bu kurgusal veri kümesini betimler; bağımsız insan uzman doğrulaması yoktur.</p>
       <div class='kpis'><div class='kpi'><div class='kpi-value'>60</div><div class='kpi-label'>Çift</div></div><div class='kpi'><div class='kpi-value'>120</div><div class='kpi-label'>Çağrı / model</div></div><div class='kpi'><div class='kpi-value'>480</div><div class='kpi-label'>Değerlendirme satırı</div></div><div class='kpi'><div class='kpi-value'>4</div><div class='kpi-label'>Çalıştırılan model</div></div><div class='kpi'><div class='kpi-value'>4</div><div class='kpi-label'>İstenen model</div></div><div class='kpi'><div class='kpi-value'>Yok</div><div class='kpi-label'>İnsan doğrulama</div></div></div>
       <p>Çalıştırılan modeller:</p>
       <ul><li>Gemini Decision 1 (<code>opencode-go/gemini-decision-1</code>)</li><li>Hy4 flash (<code>opencode-go/hy4-flash</code>)</li><li>Jev 1.14 (<code>opencode-go/jev-1.14</code>)</li><li>MiMo-V2.6-Flash (<code>opencode-go/mimo-v2.6-flash</code>)</li></ul>
       
-      <p class='muted'>Tüm sonuçlar yarı-sentetik, kurallı gri alan kusur enjeksiyonlu Türkçe çağrı çiftlerine ve EAS-T v2&#x27;ye dayanır. İnsan hakem doğrulaması yoktur; gerçek çağrı merkezi performansı, psikometrik geçerlik veya genellenebilirlik iddiası taşımaz. Sonuçlar, istenen 4 modelin (Gemini Decision 1, Jev 1.14, Hy4 flash, MiMo-V2.6-Flash) tamamladığı 480 satırlık tanımlayıcı çalıştırmaya dayanır; yedek model çalıştırılmamıştır.</p>
-      <p class="muted">Özet üretim zamanı (UTC): 2026-12-21T15:39:28+00:00</p>
+      
+      <p class="muted">Özet üretim zamanı (UTC): 2026-12-22T18:16:46+00:00</p>
     </section>
     
     <section id="v2-erisim">
-      <h2>v0.2.0 · Model erişim durumu</h2>
-      <p class="muted">İstenen modellerin tamamı bu sürümde çalıştırılmış ve tamamlanmıştır; yedek modeller çağrılmamıştır. Tamamlanan görev sayıları çalıştırma durum kaydından gelir.</p>
-      <div class="table-wrap">
-      <table>
-        <caption>v0.2.0 · İstenen modeller</caption>
-        <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Not</th></tr></thead>
-        <tbody><tr><td><code>gemini_decision_1</code></td><td>Gemini Decision 1</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>jev_1_14</code></td><td>Jev 1.14</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>hy4_flash</code></td><td>Hy4 flash</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>mimo_v2_6_flash</code></td><td>MiMo-V2.6-Flash</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr></tbody>
-      </table>
-      </div>
-      <div class="table-wrap">
-      <table>
-        <caption>v0.2.0 · Yedek modeller</caption>
-        <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Yerine</th></tr></thead>
-        <tbody><tr><td><code>jev_1_13_free</code></td><td>Jev 1.13 Free</td><td>decision</td><td><span class='badge badge-unavailable'>çalıştırılmadı</span></td><td class='num'>—</td><td>jev_1_14</td></tr><tr><td><code>subq_savant_1_4_free</code></td><td>SubQ Savant 1.4 Free</td><td>chat</td><td><span class='badge badge-unavailable'>çalıştırılmadı</span></td><td class='num'>—</td><td>hy4_flash, mimo_v2_6_flash</td></tr></tbody>
-      </table>
-      </div>
+      <details>
+        <summary>Model erişim ve çalıştırma kaydı (teknik)</summary>
+        <p class="muted">Bu çalışmada istenen modellerin tamamı çalıştırıldı ve tamamlandı; yedek modeller çağrılmadı. Tamamlanan görev sayıları çalıştırma durum kaydından gelir.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>İstenen modeller</caption>
+          <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Not</th></tr></thead>
+          <tbody><tr><td><code>gemini_decision_1</code></td><td>Gemini Decision 1</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>jev_1_14</code></td><td>Jev 1.14</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>hy4_flash</code></td><td>Hy4 flash</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr><tr><td><code>mimo_v2_6_flash</code></td><td>MiMo-V2.6-Flash</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>-</td></tr></tbody>
+        </table>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <caption>Yedek modeller</caption>
+          <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Yerine</th></tr></thead>
+          <tbody><tr><td><code>jev_1_13_free</code></td><td>Jev 1.13 Free</td><td>decision</td><td><span class='badge badge-soft'>çalıştırılmadı</span></td><td class='num'>—</td><td>jev_1_14</td></tr><tr><td><code>subq_savant_1_4_free</code></td><td>SubQ Savant 1.4 Free</td><td>chat</td><td><span class='badge badge-soft'>çalıştırılmadı</span></td><td class='num'>—</td><td>hy4_flash, mimo_v2_6_flash</td></tr></tbody>
+        </table>
+        </div>
+      </details>
     </section>
     
     <section id="v2-karsilastirma">
-      <h2>Model karşılaştırması (v0.2.0 · yarı-sentetik v2)</h2>
-      <p class="muted">Algılama kuralı: aynı çiftte temiz çağrının EAS-T toplam puanı, kusurlu
-      çağrının toplamından büyükse kusur algılanmış sayılır (fark &gt; 0). Parantez içi değerler Wilson %95 güven aralığı (algılama) ve 2000 tekrarlı bootstrap %95 güven aralığıdır (fark). v2&#x27;de istenen dört modelin tamamı 120/120 görev tamamlamıştır; yedek modeller çağrılmamıştır.</p>
+      <h2>Model karşılaştırması</h2>
+      <p class="muted">Puan ayrımı kuralı: aynı çiftte temiz görüşmenin EAS-T toplam puanı,
+      empati kusuru eklenmiş görüşmenin toplamından büyükse model temiz sürüme daha
+      yüksek puan vermiş sayılır (fark &gt; 0). Parantez içi değerler tahmini hata payını gösterir: ayrım oranında Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı. Güncel çalışmada istenen dört modelin tamamı 120/120 görev tamamlamıştır; yedek modeller çağrılmamıştır.</p>
       <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Algılanan çift</th><th>Algılama oranı</th>
+          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Temiz sürüme yüksek puan</th><th>Ayrım oranı</th>
           <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
           <th>Normalize fark (0-100) / GA</th>
         </tr></thead>
@@ -224,15 +187,17 @@ footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top
     </section>
     
     <section id="v2-kusurlar">
-      <h2>Kusur türüne göre algılama (v0.2.0)</h2>
+      <h2>Kusur türüne göre ayrım</h2>
+      <p class="muted">Her çubuk, o empati kusuru türünde temiz sürüme kusurlu sürümden
+      daha yüksek puan verilen çift oranını gösterir.</p>
       <div class="chart-grid"><div class='chart-card'><h3>Gemini Decision 1</h3><div class='bar-row'><div class='bar-label'>Duygusal zirvede yalnızca prosedür okuma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Kibar görünen küçümseyici ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Somut adım yerine genel teselli</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Son endişe çözülmeden kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Söz kesme ve uzun monolog</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div><div class='chart-card'><h3>Hy4 flash</h3><div class='bar-row'><div class='bar-label'>Duygusal zirvede yalnızca prosedür okuma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Kibar görünen küçümseyici ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Somut adım yerine genel teselli</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Son endişe çözülmeden kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Söz kesme ve uzun monolog</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div><div class='chart-card'><h3>Jev 1.14</h3><div class='bar-row'><div class='bar-label'>Duygusal zirvede yalnızca prosedür okuma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Kibar görünen küçümseyici ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Somut adım yerine genel teselli</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Son endişe çözülmeden kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Söz kesme ve uzun monolog</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div><div class='chart-card'><h3>MiMo-V2.6-Flash</h3><div class='bar-row'><div class='bar-label'>Duygusal zirvede yalnızca prosedür okuma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Kibar görünen küçümseyici ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Somut adım yerine genel teselli</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Son endişe çözülmeden kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Söz kesme ve uzun monolog</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div></div>
     </section>
     
     <section id="v2-kusur-tablosu">
-      <h2>Kusur türüne göre puan kırılımı (v0.2.0)</h2>
+      <h2>Kusur türüne göre puan kırılımı</h2>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Model</th><th>Kusur türü</th><th>Algılanan / çift</th><th>Algılama oranı</th>
+        <thead><tr><th>Model</th><th>Kusur türü</th><th>Temiz sürüme yüksek / çift</th><th>Ayrım oranı</th>
         <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th></tr></thead>
         <tbody><tr><td>Gemini Decision 1</td><td>Duygusal zirvede yalnızca prosedür okuma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.53</td><td class='num'>37.74</td><td class='num'>10.79</td></tr><tr><td>Gemini Decision 1</td><td>Kibar görünen küçümseyici ton</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.53</td><td class='num'>32.37</td><td class='num'>16.16</td></tr><tr><td>Gemini Decision 1</td><td>Somut adım yerine genel teselli</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.53</td><td class='num'>36.50</td><td class='num'>12.03</td></tr><tr><td>Gemini Decision 1</td><td>Son endişe çözülmeden kapatma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.53</td><td class='num'>45.36</td><td class='num'>3.17</td></tr><tr><td>Gemini Decision 1</td><td>Söz kesme ve uzun monolog</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.53</td><td class='num'>35.45</td><td class='num'>13.08</td></tr><tr><td>Hy4 flash</td><td>Duygusal zirvede yalnızca prosedür okuma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>57.17</td><td class='num'>29.83</td><td class='num'>27.33</td></tr><tr><td>Hy4 flash</td><td>Kibar görünen küçümseyici ton</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>57.08</td><td class='num'>29.17</td><td class='num'>27.92</td></tr><tr><td>Hy4 flash</td><td>Somut adım yerine genel teselli</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>57.42</td><td class='num'>37.08</td><td class='num'>20.33</td></tr><tr><td>Hy4 flash</td><td>Son endişe çözülmeden kapatma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>58.08</td><td class='num'>52.67</td><td class='num'>5.42</td></tr><tr><td>Hy4 flash</td><td>Söz kesme ve uzun monolog</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>56.17</td><td class='num'>33.33</td><td class='num'>22.83</td></tr><tr><td>Jev 1.14</td><td>Duygusal zirvede yalnızca prosedür okuma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>53.52</td><td class='num'>35.51</td><td class='num'>18.01</td></tr><tr><td>Jev 1.14</td><td>Kibar görünen küçümseyici ton</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>53.50</td><td class='num'>35.66</td><td class='num'>17.85</td></tr><tr><td>Jev 1.14</td><td>Somut adım yerine genel teselli</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>53.47</td><td class='num'>36.86</td><td class='num'>16.61</td></tr><tr><td>Jev 1.14</td><td>Son endişe çözülmeden kapatma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>53.52</td><td class='num'>50.59</td><td class='num'>2.93</td></tr><tr><td>Jev 1.14</td><td>Söz kesme ve uzun monolog</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>53.52</td><td class='num'>41.24</td><td class='num'>12.29</td></tr><tr><td>MiMo-V2.6-Flash</td><td>Duygusal zirvede yalnızca prosedür okuma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.58</td><td class='num'>29.92</td><td class='num'>18.67</td></tr><tr><td>MiMo-V2.6-Flash</td><td>Kibar görünen küçümseyici ton</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>49.08</td><td class='num'>27.75</td><td class='num'>21.33</td></tr><tr><td>MiMo-V2.6-Flash</td><td>Somut adım yerine genel teselli</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.92</td><td class='num'>31.42</td><td class='num'>17.50</td></tr><tr><td>MiMo-V2.6-Flash</td><td>Son endişe çözülmeden kapatma</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.33</td><td class='num'>44.25</td><td class='num'>4.08</td></tr><tr><td>MiMo-V2.6-Flash</td><td>Söz kesme ve uzun monolog</td><td class='num'>12/12</td><td class='num'><strong>100.0%</strong></td><td class='num'>48.33</td><td class='num'>34.33</td><td class='num'>14.00</td></tr></tbody>
       </table>
@@ -240,7 +205,7 @@ footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top
     </section>
     
     <section id="v2-alt-olcekler">
-      <h2>Alt ölçek ve madde düzeyi (v0.2.0)</h2>
+      <h2>Alt ölçek ve madde düzeyi</h2>
       <div class="table-wrap">
       <table>
         <thead><tr><th>Model</th><th>Alt ölçek</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead>
@@ -252,29 +217,141 @@ footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top
     
 
   <section id="yontem" class="links">
-    <h2>Yöntem, sınırlılıklar ve belgeler</h2>
+    <h2>Yöntem ve belgeler</h2>
     <ul>
       <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/makale.md">Makale (Türkçe)</a></li>
       <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/veri_karti.md">Veri kartı</a></li>
       <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/rubrics/eas_2022.json">Özgün EDÖ 2022 maddeleri (JSON)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/rubrics/eas_t_transcript_v1.json">EAS-T transkript rubriği v1 (JSON)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/ozet_v0.1.0.json">v0.1.0 özet JSON (<code>valid_for_inference: false</code>)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/satir_duzeyi_v0.1.0.jsonl">v0.1.0 satır düzeyi sonuçlar (JSONL)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/veri_karti.md">Veri kartı (v2)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/insan_hakem_protokolu.md">Kör insan hakem protokolü (v2)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/rubrics/eas_t_transcript_v2.json">EAS-T v2 rubriği (JSON)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/ozet_v0.2.0.json">v0.2.0 özet JSON (<code>valid_for_inference: false</code>)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/satir_duzeyi_v0.2.0.jsonl">v0.2.0 satır düzeyi sonuçlar (JSONL)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/cift_analizi_v0.2.0.jsonl">v0.2.0 çift analizi (JSONL)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/model_durumu_v0.2.0.json">v0.2.0 model durumu (JSON)</a></li>
-      <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/sonuclar/otomatik_ozet_v0.2.0.md">v0.2.0 otomatik özet (Markdown)</a></li>
+      
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/veri_karti.md">Veri kartı</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/insan_hakem_protokolu.md">İnsan uzman değerlendirme protokolü</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/rubrics/eas_t_transcript_v2.json">EAS-T deneysel puanlama cetveli (JSON)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/ozet_v0.2.0.json">Özet sonuçlar (JSON)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/satir_duzeyi_v0.2.0.jsonl">Satır düzeyi sonuçlar (JSONL)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/cift_analizi_v0.2.0.jsonl">Çift analizi (JSONL)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/model_durumu_v0.2.0.json">Model durumu (JSON)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/sonuclar/otomatik_ozet_v0.2.0.md">Otomatik sonuç özeti (Markdown)</a></li>
       <li><a href="https://github.com/alikula37/tr-empathy-bench">Depo ana sayfası</a></li>
     </ul>
-    <p class="muted">EAS-T puanı: 13 maddenin toplamı (13–65), ters madde yok; raporlama için
-    0–100 dönüşümü: <code>((toplam - 13) / 52) × 100</code>. Alt ölçekler: SI (1, 4, 10, 12),
+    <details>
+      <summary>Veri, ölçüm ve teknik dosyalar hakkında ayrıntılar</summary>
+    <p class="muted">Bu çalışma yalnızca empati kalitesine odaklanır; uyum, kimlik doğrulama,
+    yanlış politika veya süreç doğruluğu kapsam dışıdır. EAS-T puanı, 13 maddenin toplamıdır
+    (13–65) ve ters madde yoktur; raporlama için 0–100 dönüşümü:
+    <code>((toplam - 13) / 52) × 100</code>. Alt ölçekler: SI (1, 4, 10, 12),
     CB (2, 5, 6, 8, 11), EI (3, 7, 9, 13).</p>
+    </details>
   </section>
+
+  <section id="teknik-ayrintilar">
+    <details>
+      <summary>Teknik ayrıntılar ve ön uyarılar</summary>
+      <p>Bu panodaki güncel çıktılar <code>valid_for_inference: false</code> ve
+      <code>human_validation: false</code> taşır. Sonuçlar tanımlayıcıdır; gerçek çağrı
+      performansı, psikometrik geçerlik, insan hakem uzlaşması veya model sıralaması
+      iddiası taşımaz.</p>
+      <ul>
+        <li>EAS-T, özgün EDÖ'nün (Malakcıoğlu, 2022) 13 maddelik öz-bildirim yapısından
+        türetilmiş, psikometrik olarak doğrulanmamış bir transkript uyarlamasıdır.</li>
+        <li>Özet şema alanları: <code>schema</code>, <code>dataset.version</code>,
+        <code>rubric.version</code>, <code>synthetic</code>, <code>semi_synthetic</code>,
+        <code>human_validation: false</code>, <code>valid_for_inference: false</code>,
+        <code>caveat_tr</code>, <code>by_model</code>, <code>by_defect</code>,
+        <code>wilson_95</code>, <code>delta_total_bootstrap_95</code>.</li>
+        <li>Veri yarı-sentetiktir: gerçek müşteri şikâyeti senaryolarından soyutlanmış özgün
+        vaka tohumları ve kural tabanlı ASR/diyalog gürültüsüyle üretilmiştir; gerçek çağrı,
+        müşteri veya şirket verisi içermez.</li>
+      </ul>
+    </details>
+  </section>
+
+  
+  <section id="arsiv" class="archive">
+    <h2>Arşiv: ilk pilot çalışma</h2>
+    <p class="muted">Bu bölüm, tamamen sentetik ilk pilot çalışmanın (v0.1.0, Aralık 2026)
+    tarihsel kaydıdır. Güncel değerlendirme yalnızca yukarıdaki yarı-sentetik/gerçekçi
+    ikinci çalışmaya dayanır; ilk pilot sonuçları ana anlatıya dahil değildir.</p>
+    <details>
+      <summary>İlk pilot çalışmanın (v0.1.0) sonuçlarını göster</summary>
+      
+    <section id="v0.1.0" class="version-intro">
+      <p class='version-meta'><span class='chip'>v0.1.0</span> <span class='chip chip-soft'>eas_t_transcript_v1</span></p>
+      <h2>İlk pilot çalışma · tamamen sentetik</h2>
+      <p>Bu arşiv kaydı, tamamen sentetik ilk pilot çalışmaya aittir. Yalnızca empati ölçülür; uyum, kimlik doğrulama, yanlış politika veya süreç doğruluğu gibi boyutlar kapsam dışıdır. Değerlendirme, 12 senaryo × 5 empati kusuru = 60 dengeli çift (120 çağrı) üzerinde yapılmıştır.</p>
+      <p class='muted'>İlk çalışmada istenen dört model sağlayıcı kota sınırına takıldı; sonuçlar iki erişilebilir yedek modelden gelir.</p>
+      <div class='kpis'><div class='kpi'><div class='kpi-value'>60</div><div class='kpi-label'>Çift</div></div><div class='kpi'><div class='kpi-value'>120</div><div class='kpi-label'>Çağrı / model</div></div><div class='kpi'><div class='kpi-value'>240</div><div class='kpi-label'>Değerlendirme satırı</div></div><div class='kpi'><div class='kpi-value'>2</div><div class='kpi-label'>Çalıştırılan model</div></div><div class='kpi'><div class='kpi-value'>4</div><div class='kpi-label'>İstenen model</div></div><div class='kpi'><div class='kpi-value'>Yok</div><div class='kpi-label'>İnsan doğrulama</div></div></div>
+      <p>Çalıştırılan modeller:</p>
+      <ul><li>Jev 1.13 Free (<code>opencode/jev-1.13-free</code>)</li><li>SubQ Savant 1.4 Free (<code>opencode-go/subq-savant-1.4-free</code>)</li></ul>
+      <p class='muted'>Kota sınırına takılan istenen modeller: Gemini Decision 1 (unavailable), Jev 1.14 (unavailable), GLM 5.3 Flash (unavailable), Qwen3.8 Flash (unavailable).</p>
+      <p class='muted'>İlk çalışmada istenen dört model sağlayıcı kota sınırına takıldı; sonuçlar iki erişilebilir yedek modelden (Jev 1.13 Free, SubQ Savant 1.4 Free) gelir. Tüm sonuçlar sentetik, kontrollü kusurlu Türkçe çağrı çiftlerine dayanır; insan hakem doğrulaması yoktur ve gerçek çağrı performansı iddiası taşımaz.</p>
+      <p class="muted">Özet üretim zamanı (UTC): 2026-12-18T21:13:04+00:00</p>
+    </section>
+    
+    <section id="arsiv-erisim">
+      <details>
+        <summary>v0.1.0 · Model erişim ve çalıştırma kaydı (teknik)</summary>
+        <p class="muted">İlk çalışmada istenen dört model sağlayıcı kota sınırına takıldı; durumları aşağıdaki tabloda açıkça işaretlendi. Sonuçlar yalnızca erişilebilen iki yedek model için raporlanır.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>v0.1.0 · İstenen modeller</caption>
+          <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Not</th></tr></thead>
+          <tbody><tr><td><code>gemini_decision_1</code></td><td>Gemini Decision 1</td><td>decision</td><td><span class='badge badge-soft'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>jev_1_14</code></td><td>Jev 1.14</td><td>decision</td><td><span class='badge badge-soft'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>glm_5_3_flash</code></td><td>GLM 5.3 Flash</td><td>chat</td><td><span class='badge badge-soft'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr><tr><td><code>qwen3_8_flash</code></td><td>Qwen3.8 Flash</td><td>chat</td><td><span class='badge badge-soft'>unavailable</span></td><td class='num'>0/120</td><td>Kota veya kullanım sınırı nedeniyle çağrı çalıştırılamadı.</td></tr></tbody>
+        </table>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <caption>v0.1.0 · Yedek modeller</caption>
+          <thead><tr><th>Anahtar</th><th>Model</th><th>Rol</th><th>Durum</th><th>Tamamlanan</th><th>Yerine</th></tr></thead>
+          <tbody><tr><td><code>jev_1_13_free</code></td><td>Jev 1.13 Free</td><td>decision</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>jev_1_14</td></tr><tr><td><code>subq_savant_1_4_free</code></td><td>SubQ Savant 1.4 Free</td><td>chat</td><td><span class='badge badge-ok'>completed</span></td><td class='num'>120/120</td><td>cheap_chat_1, cheap_chat_2</td></tr></tbody>
+        </table>
+        </div>
+      </details>
+    </section>
+    
+    <section id="arsiv-karsilastirma">
+      <h2>Model karşılaştırması (v0.1.0)</h2>
+      <p class="muted">Puan ayrımı kuralı: aynı çiftte temiz görüşmenin EAS-T toplam puanı,
+      empati kusuru eklenmiş görüşmenin toplamından büyükse model temiz sürüme daha
+      yüksek puan vermiş sayılır (fark &gt; 0). Parantez içi değerler tahmini hata payını gösterir: ayrım oranında Wilson %95 güven aralığı, ortalama farkta 2000 tekrarlı bootstrap %95 güven aralığı.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Model</th><th>Rol</th><th>Çağrı</th><th>Temiz sürüme yüksek puan</th><th>Ayrım oranı</th>
+          <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th>
+          <th>Normalize fark (0-100) / GA</th>
+        </tr></thead>
+        <tbody><tr><td><strong>Jev 1.13 Free</strong><br><code>opencode/jev-1.13-free</code></td><td>decision</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>50.18</td><td class='num'>36.37</td><td class='num'><strong>13.81</strong></td><td class='num'>26.56<br><span class='muted'>11.67–15.97</span></td></tr><tr><td><strong>SubQ Savant 1.4 Free</strong><br><code>opencode-go/subq-savant-1.4-free</code></td><td>chat</td><td class='num'>120</td><td class='num'>60/60</td><td class='num'><strong>100.0%</strong><br><span class='muted'>94.0%–100.0%</span></td><td class='num'>52.00</td><td class='num'>36.20</td><td class='num'><strong>15.80</strong></td><td class='num'>30.38<br><span class='muted'>13.63–17.90</span></td></tr></tbody>
+      </table>
+      </div>
+    </section>
+    
+    <section id="arsiv-kusurlar">
+      <h2>Kusur türüne göre ayrım (v0.1.0)</h2>
+      <p class="muted">Her çubuk, o empati kusuru türünde temiz sürüme kusurlu sürümden
+      daha yüksek puan verilen çift oranını gösterir.</p>
+      <div class="chart-grid"><div class='chart-card'><h3>Jev 1.13 Free</h3><div class='bar-row'><div class='bar-label'>Empati ifadelerinin kaldırılması</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Küçümseyen / duyarsız ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>İçi boş teselli / abartılı vaat</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Erken kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Aşırı konuşma / müşteriyi dinlememe</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div><div class='chart-card'><h3>SubQ Savant 1.4 Free</h3><div class='bar-row'><div class='bar-label'>Empati ifadelerinin kaldırılması</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Küçümseyen / duyarsız ton</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>İçi boş teselli / abartılı vaat</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Erken kapatma</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div><div class='bar-row'><div class='bar-label'>Aşırı konuşma / müşteriyi dinlememe</div><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><div class='bar-value'>12/12 · 100.0%</div></div></div></div>
+    </section>
+    
+    <section id="arsiv-alt-olcekler">
+      <h2>Alt ölçek ve madde düzeyi (v0.1.0)</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Alt ölçek</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead>
+        <tbody><tr><td>Jev 1.13 Free</td><td>SI – Sosyal Etkileşim</td><td class='num'>14.48</td><td class='num'>10.50</td><td class='num'>3.99</td></tr><tr><td>Jev 1.13 Free</td><td>CB – Bilişsel Davranış</td><td class='num'>20.80</td><td class='num'>15.63</td><td class='num'>5.17</td></tr><tr><td>Jev 1.13 Free</td><td>EI – Duygusal Özdeşim</td><td class='num'>14.90</td><td class='num'>10.25</td><td class='num'>4.65</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>SI – Sosyal Etkileşim</td><td class='num'>15.50</td><td class='num'>10.92</td><td class='num'>4.58</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>CB – Bilişsel Davranış</td><td class='num'>20.60</td><td class='num'>14.93</td><td class='num'>5.67</td></tr><tr><td>SubQ Savant 1.4 Free</td><td>EI – Duygusal Özdeşim</td><td class='num'>15.90</td><td class='num'>10.35</td><td class='num'>5.55</td></tr></tbody>
+      </table>
+      </div>
+      <details><summary>Jev 1.13 Free – 13 madde ortalaması</summary><div class='table-wrap'><table><thead><tr><th>Madde</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead><tbody><tr><td><code>item_01</code></td><td class='num'>4.25</td><td class='num'>2.39</td><td class='num'>1.87</td></tr><tr><td><code>item_02</code></td><td class='num'>3.70</td><td class='num'>2.86</td><td class='num'>0.84</td></tr><tr><td><code>item_03</code></td><td class='num'>3.70</td><td class='num'>2.49</td><td class='num'>1.21</td></tr><tr><td><code>item_04</code></td><td class='num'>3.03</td><td class='num'>2.74</td><td class='num'>0.29</td></tr><tr><td><code>item_05</code></td><td class='num'>4.86</td><td class='num'>4.47</td><td class='num'>0.38</td></tr><tr><td><code>item_06</code></td><td class='num'>4.14</td><td class='num'>2.63</td><td class='num'>1.51</td></tr><tr><td><code>item_07</code></td><td class='num'>3.93</td><td class='num'>2.58</td><td class='num'>1.35</td></tr><tr><td><code>item_08</code></td><td class='num'>4.31</td><td class='num'>2.33</td><td class='num'>1.98</td></tr><tr><td><code>item_09</code></td><td class='num'>3.63</td><td class='num'>2.93</td><td class='num'>0.71</td></tr><tr><td><code>item_10</code></td><td class='num'>3.93</td><td class='num'>2.51</td><td class='num'>1.43</td></tr><tr><td><code>item_11</code></td><td class='num'>3.80</td><td class='num'>3.33</td><td class='num'>0.46</td></tr><tr><td><code>item_12</code></td><td class='num'>3.26</td><td class='num'>2.86</td><td class='num'>0.40</td></tr><tr><td><code>item_13</code></td><td class='num'>3.64</td><td class='num'>2.25</td><td class='num'>1.38</td></tr></tbody></table></div></details><details><summary>SubQ Savant 1.4 Free – 13 madde ortalaması</summary><div class='table-wrap'><table><thead><tr><th>Madde</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead><tbody><tr><td><code>item_01</code></td><td class='num'>4.35</td><td class='num'>2.55</td><td class='num'>1.80</td></tr><tr><td><code>item_02</code></td><td class='num'>3.65</td><td class='num'>2.82</td><td class='num'>0.83</td></tr><tr><td><code>item_03</code></td><td class='num'>3.98</td><td class='num'>2.73</td><td class='num'>1.25</td></tr><tr><td><code>item_04</code></td><td class='num'>3.27</td><td class='num'>3.00</td><td class='num'>0.27</td></tr><tr><td><code>item_05</code></td><td class='num'>4.97</td><td class='num'>4.00</td><td class='num'>0.97</td></tr><tr><td><code>item_06</code></td><td class='num'>4.35</td><td class='num'>2.87</td><td class='num'>1.48</td></tr><tr><td><code>item_07</code></td><td class='num'>4.03</td><td class='num'>2.32</td><td class='num'>1.72</td></tr><tr><td><code>item_08</code></td><td class='num'>4.38</td><td class='num'>2.20</td><td class='num'>2.18</td></tr><tr><td><code>item_09</code></td><td class='num'>3.62</td><td class='num'>2.90</td><td class='num'>0.72</td></tr><tr><td><code>item_10</code></td><td class='num'>4.43</td><td class='num'>2.42</td><td class='num'>2.02</td></tr><tr><td><code>item_11</code></td><td class='num'>3.25</td><td class='num'>3.05</td><td class='num'>0.20</td></tr><tr><td><code>item_12</code></td><td class='num'>3.45</td><td class='num'>2.95</td><td class='num'>0.50</td></tr><tr><td><code>item_13</code></td><td class='num'>4.27</td><td class='num'>2.40</td><td class='num'>1.87</td></tr></tbody></table></div></details>
+    </section>
+    
+      <ul class="links">
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/ozet_v0.1.0.json">v0.1.0 özet JSON</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/docs/results/satir_duzeyi_v0.1.0.jsonl">v0.1.0 satır düzeyi sonuçlar (JSONL)</a></li>
+        <li><a href="https://github.com/alikula37/tr-empathy-bench/blob/main/rubrics/eas_t_transcript_v1.json">EAS-T transkript rubriği v1 (JSON)</a></li>
+      </ul>
+    </details>
+  </section>
+    
 </main>
-<footer>tr-empathy-bench · v0.1.0 + v0.2.0 · sentetik ve yarı-sentetik değerlendirme çalışmaları</footer>
+<footer>tr-empathy-bench · açık kaynak Türkçe empati ölçüm çalışması</footer>
 </body>
 </html>
