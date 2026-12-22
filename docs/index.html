@@ -4,58 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EAS-T Empati Ölçüm Panosu · tr-empathy-bench</title>
+<meta name="description" content="Türkçe çağrı transkriptlerinde empati ölçümü: EAS-T v0.1.0 (sentetik) ve EAS-T v2 (yarı-sentetik/gerçekçi) kontrollü çift karşılaştırmaları. Tüm çıktılar valid_for_inference: false taşır; insan hakem doğrulaması yoktur.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="EAS-T Empati Ölçüm Panosu · tr-empathy-bench">
+<meta property="og:description" content="Türkçe çağrı transkriptlerinde empati ölçümü: sentetik v1 ve yarı-sentetik/gerçekçi v2 sonuçları, kusur kırılımları ve açık kaynak veri.">
+<meta property="og:url" content="https://alikula37.github.io/tr-empathy-bench/">
+<meta name="twitter:card" content="summary">
 <style>
 :root {
-  --bg: #f5f7fb; --panel: #ffffff; --ink: #18202e; --muted: #5c6778;
-  --line: #dce2ec; --accent: #2b5dab; --accent-soft: #e8f0fc;
-  --ok: #1f7a4d; --ok-bg: #e4f5ec; --warn: #8a3b12; --warn-bg: #fdeee4;
+  --bg: #f3f5f9; --panel: #ffffff; --ink: #141c2b; --muted: #5b677a;
+  --line: #dfe5ee; --line-soft: #edf1f6; --accent: #23509d; --accent-dark: #173a76;
+  --accent-soft: #e9f1fd; --teal: #0f6b62; --teal-soft: #e2f3f0;
+  --ok: #176b45; --ok-bg: #e3f4ea; --warn: #8a3b12; --warn-bg: #fdf0e6;
+  --shadow: 0 1px 2px rgba(20, 28, 43, 0.05), 0 8px 24px rgba(20, 28, 43, 0.04);
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
-header { background: var(--panel); border-bottom: 1px solid var(--line); padding: 28px 24px 18px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+header { background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); border-bottom: 1px solid var(--line); padding: 38px 24px 24px; }
 header .inner, main { max-width: 1180px; margin: 0 auto; }
-h1 { margin: 0 0 6px; font-size: 1.9rem; }
-h2 { margin: 0 0 10px; font-size: 1.35rem; }
-h3 { margin: 0 0 12px; font-size: 1.05rem; }
-.subtitle { color: var(--muted); margin: 0; }
-.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.nav a { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.86rem; text-decoration: none; }
-main { padding: 22px 24px 60px; }
-.banner { background: var(--warn-bg); color: var(--warn); border: 1px solid #f4cfb8; border-radius: 10px; padding: 12px 16px; margin: 18px 0; font-size: 0.95rem; }
-section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 18px 0; }
+.eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 0 0 10px; font-size: 1.32rem; letter-spacing: -0.01em; }
+h3 { margin: 0 0 12px; font-size: 1.02rem; }
+.subtitle { color: var(--muted); margin: 0; max-width: 820px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.nav a { color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #d3e0f6; border-radius: 999px; padding: 5px 13px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
+.nav a:hover, .nav a:focus-visible { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+main { padding: 24px 24px 60px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.banner { background: var(--warn-bg); color: var(--warn); border: 1px solid #f3d2bc; border-radius: 12px; padding: 13px 16px; margin: 0 0 18px; font-size: 0.93rem; }
 .version-intro { border-left: 4px solid var(--accent); }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
-.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-.kpi-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-.kpi-label { color: var(--muted); font-size: 0.88rem; }
-.table-wrap { overflow-x: auto; margin: 10px 0 4px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.version-intro:nth-of-type(2) { border-left-color: var(--teal); }
+.highlights-section { background: linear-gradient(135deg, #173a76 0%, #23509d 55%, #0f6b62 100%); border: none; color: #ffffff; }
+.highlights-section h2 { color: #ffffff; }
+.highlights-section .muted { color: #d7e4fa; }
+.highlights-section code { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0 6px; }
+.highlight { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 16px; }
+.highlight-value { font-size: 1.65rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+.highlight-label { font-size: 0.86rem; font-weight: 600; margin-top: 4px; }
+.highlight-sub { font-size: 0.78rem; color: #d7e4fa; margin-top: 2px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 18px 0; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; }
+.kpi-value { font-size: 1.75rem; font-weight: 750; color: var(--accent); letter-spacing: -0.02em; }
+.kpi-label { color: var(--muted); font-size: 0.86rem; }
+.table-wrap { overflow-x: auto; margin: 10px 0 4px; border: 1px solid var(--line-soft); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
 caption { text-align: left; font-weight: 600; margin: 4px 0 8px; color: var(--muted); }
-th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
-th { background: #f0f3f9; font-weight: 600; white-space: nowrap; }
+th, td { border-bottom: 1px solid var(--line-soft); padding: 9px 11px; text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+th { background: #f2f6fb; font-weight: 650; color: #2b3a50; white-space: nowrap; }
+tbody tr:hover td { background: #f8fafd; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84em; background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
 .muted { color: var(--muted); font-size: 0.9rem; }
-.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.79rem; font-weight: 650; }
 .badge-unavailable { background: var(--warn-bg); color: var(--warn); }
 .badge-ok { background: var(--ok-bg); color: var(--ok); }
 .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
-.chart-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-.bar-row { display: grid; grid-template-columns: 185px 1fr 92px; align-items: center; gap: 8px; margin: 8px 0; font-size: 0.84rem; }
+.chart-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: #fcfdff; }
+.bar-row { display: grid; grid-template-columns: 185px 1fr 92px; align-items: center; gap: 8px; margin: 9px 0; font-size: 0.84rem; }
 .bar-label { color: var(--muted); }
-.bar-track { background: #e9eef6; border-radius: 999px; height: 11px; overflow: hidden; }
-.bar-fill { background: var(--accent); height: 100%; border-radius: 999px; }
+.bar-track { background: #e9eef6; border-radius: 999px; height: 10px; overflow: hidden; }
+.bar-fill { background: linear-gradient(90deg, var(--accent) 0%, #3d7bcc 100%); height: 100%; border-radius: 999px; }
 .bar-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
-summary { cursor: pointer; font-weight: 600; }
+summary { cursor: pointer; font-weight: 650; }
 .links a { color: var(--accent); }
-footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 24px; }
-@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: 2px; } .bar-value { text-align: left; } }
+.links li { margin: 3px 0; }
+footer { color: var(--muted); font-size: 0.84rem; text-align: center; margin-top: 26px; padding: 0 16px 32px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr; gap: 2px; } .bar-value { text-align: left; } header { padding: 26px 18px 18px; } main { padding: 18px 16px 44px; } section { padding: 17px; } }
+@media print { header { background: #ffffff; } section { box-shadow: none; break-inside: avoid; } .highlights-section { background: #173a76; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
 <header>
   <div class="inner">
+    <p class="eyebrow">Açık kaynak · Türkçe çevrimiçi empati ölçümü</p>
     <h1>Türkçe Çağrı Transkriptlerinde Empati Ölçümü</h1>
     <p class="subtitle">EAS-T v0.1.0 (sentetik) ve EAS-T v2 (yarı-sentetik/gerçekçi) · kontrollü çift karşılaştırmaları · <code>valid_for_inference: false</code></p>
     <nav class='nav' aria-label='Bölümler'><a href='#surumler'>Sürüm karşılaştırması</a><a href='#v0.1.0'>v0.1.0 · sentetik v1</a><a href='#v0.2.0'>v0.2.0 · yarı-sentetik v2</a></nav>
@@ -66,6 +93,7 @@ footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top
     <strong>Yöntemsel uyarı:</strong> v0.1.0 etiketleri sentetiktir; v0.2.0 verisi gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi bir derlemdir; gerçek çağrı, müşteri veya şirket verisi içermez. EAS-T, özgün EDÖ'nün (Malakcıoğlu, 2022) 13 maddelik öz-bildirim yapısından türetilmiş, psikometrik olarak doğrulanmamış bir transkript uyarlamasıdır. İnsan hakem doğrulaması yoktur; bu pano gerçek çağrı performansı, insan hakem değerlendirmesi veya genellenebilir model sıralaması iddiası taşımaz; tüm çıktılar <code>valid_for_inference: false</code> taşır.
   </div>
 
+  <section id='one-cikanlar' class='highlights-section' aria-label='Öne çıkanlar'><h2>Öne çıkanlar · v0.2.0 tanımlayıcı çalıştırması</h2><div class='highlights'><div class='highlight'><div class='highlight-value'>4/4</div><div class='highlight-label'>İstenen model tamamlandı</div><div class='highlight-sub'>480 değerlendirme satırı</div></div><div class='highlight'><div class='highlight-value'>%100</div><div class='highlight-label'>Kusur algılama oranı</div><div class='highlight-sub'>240/240 çift</div></div><div class='highlight'><div class='highlight-value'>11,05–20,77</div><div class='highlight-label'>Ortalama puan farkı aralığı</div><div class='highlight-sub'>13–65 ölçeğinde modeller arası</div></div><div class='highlight'><div class='highlight-value'>5/5</div><div class='highlight-label'>Kusur türünde tam algılama</div><div class='highlight-sub'>her türde 12/12 çift</div></div></div><p class='muted'>Bu sayılar tanımlayıcıdır; insan hakem doğrulaması yoktur ve tüm çıktılar <code>valid_for_inference: false</code> taşır.</p></section>
   
     <section id="surumler">
       <h2>Sürüm karşılaştırması</h2>
