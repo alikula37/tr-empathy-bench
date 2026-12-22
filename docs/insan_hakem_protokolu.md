@@ -1,20 +1,12 @@
-# İnsan Hakem Doğrulama Protokolü (v2 pilot)
+# İnsan Hakem Doğrulama Protokolü (Güncel Çalışma)
+
+> **Sade dille:** Bu protokol, yapay zekâ modellerinin empati puanlarının bağımsız insan değerlendiricilerinkine ne kadar yakın olduğunu sınamak için hazırlanmıştır. Hakemler, kimin temiz kimin kusurlu olduğunu ve model puanlarını görmeden 40 çağrıyı puanlar; ardından hakemlerin birbiriyle ve modelle ne kadar uyuştuğu hesaplanır. Bu bir pilot hazırlıktır: henüz insan hakem verisi toplanmamıştır ve `valid_for_inference: false` (akademik çıkarım için doğrulanmamış) bayrağı korunur.
 
 > **Bayrak:** `valid_for_inference: false` · `human_validation: false`
 
-Bu belge, EAS-T v2 rubriği ve `data/gercekci_cagri_ciftleri_v2.jsonl` veri
-kümesi için insan hakem doğrulama altyapısını tanımlar. v0.2.0 itibarıyla
-**henüz insan hakem toplaması yapılmamıştır**; bu protokol pilot uygulama
-içindir ve tek başına `valid_for_inference` bayrağını kaldırmaz.
+**Kısa terimler:** **Rubrik (puanlama cetveli)**, 13 empati maddesinin her biri için 1-5 arası puanın hangi davranışa verileceğini tanımlar. **Yarı-sentetik/kurgusal veri**, gerçek çağrı olmayan, vaka tohumlarından kurallarla üretilmiş, kişilerin/tutarların/olayların hayal ürünü olduğu ve ad/telefon gibi alanlarda yer tutucu kullanılan çağrı çiftleridir; gerçek kişisel veri (PII: ad, telefon, kimlik numarası vb.) içermez. **ASR (otomatik konuşma tanıma)** konuşmayı metne çevirir; dökümlerdeki yazım hataları bu gürültüyü taklit eder. **İnsan hakem doğrulaması**, bağımsız insanların aynı transkriptleri puanlayıp aralarındaki ve modelle arasındaki uyumun ölçülmesidir.
 
-**Sürüm bağlamı:** v2 güncel yarı-sentetik veri kümesidir; istenen dört model
-(Gemini Decision 1, Jev 1.14, Hy4 flash, MiMo-V2.6-Flash) 21 Aralık 2026'da
-tamamlanmıştır (her biri 120/120; 480 satır). v1 tarihsel sentetik veri
-kümesidir; v0.1.0 çalıştırmasında istenen dört model (Gemini Decision 1,
-Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash) HTTP 429 nedeniyle kullanılamamış,
-yedekler Jev 1.13 Free ve SubQ Savant 1.4 Free 120/120 tamamlamıştır (240
-satır). v1 sonuçları v2'ye taşınamaz. Her iki sürümde de insan hakem verisi
-yoktur ve tüm çıktılar `valid_for_inference: false` taşır.
+Bu belge, EAS-T v2 rubriği ve `data/gercekci_cagri_ciftleri_v2.jsonl` veri kümesi için insan hakem doğrulama altyapısını tanımlar. Güncel çalışma, gerçek şikâyet başlıklarından esinlenilerek yazılmış kurgusal 12 vaka tohumundan üretilmiş 60 temiz/empati kusurlu çift (120 çağrı) ve bu çiftler üzerinde çalıştırılan dört dil modelinden (her biri 120/120; toplam 480 satır) oluşur. **Henüz insan hakem toplaması yapılmamıştır**; bu protokol pilot uygulama içindir ve tek başına `valid_for_inference` bayrağını kaldırmaz. Önceki pilot çalışma (v0.1.0) yalnızca arşiv niteliğindedir.
 
 ## 1. Amaç
 
@@ -37,7 +29,7 @@ pilot kanıt üretir.
 - **Tabakalama:** Kusurlu çağrılar kusur türüne göre, temiz çağrılar senaryoya
   göre tabakalanır. Seçim tohumu 2026 ile deterministiktir.
 - **Körleme:** Formda `pair_id`, `condition`, `defect`, `scenario`, `domain`,
-  `seed_id` ve model puanı bulunmaz. Yalnızca `annotation_id`, maskeli
+  `seed_id` ve model puanı bulunmaz. Yalnızca `annotation_id`, yer tutuculu
   transkript, 13 madde, hakem kodu, not ve güven alanları bulunur.
 
 Form üretimi:

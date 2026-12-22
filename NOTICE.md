@@ -29,13 +29,17 @@ türediği için CC BY-NC 4.0 kapsamındadır ve `valid_for_inference: false` ta
 - `data/sentetik_cagri_ciftleri_v1.jsonl` ve manifest dosyası tamamen sentetik
   şablonlardan üretilmiştir; gerçek çağrı, müşteri veya çalışan verisi içermez.
 - `data/gercekci_cagri_ciftleri_v2.jsonl`, manifesti ve
-  `data/seeds/v2_case_seeds.jsonl` dosyası, gerçek müşteri şikayeti
-  senaryolarından soyutlanarak bu depo için yazılmış özgün vaka tohumlarından
-  kural tabanlı diyalog, ASR gürültüsü ve gri alan kusur enjeksiyonuyla
-  üretilmiştir. Kayıtlar PII maskeli yer tutucular kullanır; gerçek kişi, çağrı,
-  müşteri veya şirket verisi içermez. Hiçbir üçüncü taraf veri kümesi
-  kullanılmamış veya dağıtılmamıştır. Veri ve etiketler kural tabanlıdır; insan
-  hakem doğrulaması yapılmamıştır ve `valid_for_inference: false` taşır.
+  `data/seeds/v2_case_seeds.jsonl` dosyası kurgusaldır: 12 şikâyet başlığı
+  gerçek müşteri şikâyetlerinde sık görülen konulardan esinlenilerek bu proje
+  için yazılmış özgün vaka tohumlarıdır; kişiler, tutarlar ve olaylar hayal
+  ürünüdür. Kayıtlar kural tabanlı diyalog, ASR gürültüsü ve gri alan kusur
+  enjeksiyonuyla üretilmiştir; ad, telefon, tutar gibi alanlarda
+  `[MÜŞTERİ_ADI]`, `[TELEFON]` gibi yer tutucular kullanılır. `pii_masker`
+  aracı ayrıca test edilmiş bir güvenlik önlemidir; bu veri kümesinde
+  maskelenecek gerçek kişisel veri yoktur. Gerçek çağrı, müşteri, çalışan veya
+  şirket verisi içermez. Hiçbir üçüncü taraf veri kümesi kullanılmamış veya
+  dağıtılmamıştır. Veri ve etiketler kural tabanlıdır; insan hakem doğrulaması
+  yapılmamıştır ve `valid_for_inference: false` taşır.
 - v2 veri kümesi gerçek çağrı performansı, çalışan değerlendirmesi veya klinik
   ölçüm amacıyla kullanılamaz.
 - Kaynak kodu MIT lisansı altındadır (`LICENSE`). Yukarıda belirtilen EDÖ

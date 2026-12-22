@@ -1,13 +1,12 @@
-# Otomatik Sonuç Özeti (v0.1.0)
+# Arşiv: Empati Ölçüm Sonuçları – İlk Pilot Çalışma (Aralık 2026)
 
-> **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı performansı veya insan hakem doğrulaması değildir.
+*Sürüm: `v0.1.0` (tarihsel sentetik karşılaştırma)*
 
-- Sürüm: `v0.1.0` (tarihsel sentetik karşılaştırma)
-- Veri kümesi: `sentetik_cagri_ciftleri_v1` · Rubrik: `eas_t_transcript_v1`
-- Özet şeması: `tr_empathy_bench_ozet_v1` · Durum: `sentetik_karsilastirma`
-- Üretim zamanı (UTC): 2026-12-18T21:13:04+00:00
-- Çift sayısı: 60 / çağrı sayısı: 120
-- Çalıştırılan model sayısı: 2
+## Bu tablo ne anlatıyor?
+
+Bu tablolar, önceki pilot çalışmada iki yedek modelin 60 sentetik temiz/empati kusurlu çağrı çiftindeki empati puanlarını karşılaştırır. Her çiftte aynı çağrının temiz ve empati kusuru verilmiş sürümü bulunur; temiz sürümün daha yüksek puan alması beklenir. Puanlar EAS-T rubriğinin ilk sürümüyle üretilmiştir ve yalnızca bu sentetik karşılaştırmayı anlatır.
+
+Bu sonuçlar tanımlayıcıdır: insan hakem doğrulaması yoktur ve gerçek çağrı merkezi performansı olarak okunamaz.
 
 ## İstenen dört modelin erişim durumu
 
@@ -50,3 +49,13 @@
 | SubQ Savant 1.4 Free | CB – Bilişsel Davranış | 20.60 | 14.93 | 5.67 |
 | SubQ Savant 1.4 Free | EI – Duygusal Özdeşim | 15.90 | 10.35 | 5.55 |
 
+## Teknik ayrıntılar
+
+> **Uyarı:** `valid_for_inference: false` (akademik çıkarım için doğrulanmamış). Bu tablolar sentetik kontrollü kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı performansı veya insan hakem doğrulaması değildir.
+
+- Sürüm: `v0.1.0` (tarihsel sentetik karşılaştırma)
+- Veri kümesi: `sentetik_cagri_ciftleri_v1` · Rubrik: `eas_t_transcript_v1`
+- Özet şeması: `tr_empathy_bench_ozet_v1` · Durum: `sentetik_karsilastirma`
+- Üretim zamanı (UTC): 2026-12-18T21:13:04+00:00
+- Çift sayısı: 60 / çağrı sayısı: 120
+- Çalıştırılan model sayısı: 2

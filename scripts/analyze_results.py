@@ -58,30 +58,43 @@ def build_markdown(
     rubric_version = summary.get("rubric", {}).get("version", "-")
     schema = summary.get("schema", "-")
     summary_status = summary.get("status", "-")
-    lines: list[str] = []
-    lines.append(f"# Otomatik Sonuç Özeti ({version_label})")
-    lines.append("")
     if semi_synthetic:
-        lines.append(
-            "> **Uyarı:** `valid_for_inference: false`. Bu tablolar yarı-sentetik, kurallı "
-            "gri alan kusur enjeksiyonlu çağrı çiftleriyle ve EAS-T v2 ile üretilmiştir; "
-            "gerçek çağrı performansı veya insan hakem doğrulaması değildir."
+        title = "Empati Ölçüm Sonuçları – Güncel Çalışma (Aralık 2026)"
+        intro = (
+            "Bu tablolar, dört modelin 60 temiz/empati kusurlu çağrı çiftindeki "
+            "(120 çağrı) empati puanlarını karşılaştırır. Her çiftte aynı çağrının "
+            "temiz ve empati kusuru verilmiş sürümü bulunur; temiz sürümün daha "
+            "yüksek puan alması beklenir. Dört model de 60/60 çiftte ve beş kusur "
+            "türünün her birinde 12/12 çiftte temiz sürüme daha yüksek puan verdi; "
+            "bu bir doğruluk/başarı oranı değildir, kural gereği eklenen belirgin "
+            "kusurlar nedeniyle tavan etkisi beklenir. Ortalama puan farkı 13-65 "
+            "ölçeğinde 11,05–20,77 puan aralığındadır. Puanlar EAS-T v2 rubriğiyle "
+            "üretilmiştir ve yalnızca bu yarı-sentetik/kurgusal karşılaştırmayı "
+            "anlatır."
         )
     else:
-        lines.append(
-            "> **Uyarı:** `valid_for_inference: false`. Bu tablolar sentetik kontrollü "
-            "kusurlarla ve EAS-T transkript uyarlamasıyla üretilmiştir; gerçek çağrı "
-            "performansı veya insan hakem doğrulaması değildir."
+        title = "Arşiv: Empati Ölçüm Sonuçları – İlk Pilot Çalışma (Aralık 2026)"
+        intro = (
+            "Bu tablolar, önceki pilot çalışmada iki yedek modelin 60 sentetik "
+            "temiz/empati kusurlu çağrı çiftindeki empati puanlarını karşılaştırır. "
+            "Her çiftte aynı çağrının temiz ve empati kusuru verilmiş sürümü "
+            "bulunur; temiz sürümün daha yüksek puan alması beklenir. Puanlar EAS-T "
+            "rubriğinin ilk sürümüyle üretilmiştir ve yalnızca bu sentetik "
+            "karşılaştırmayı anlatır."
         )
+    lines: list[str] = []
+    lines.append(f"# {title}")
     lines.append("")
-    lines.append(f"- Sürüm: `{version_label}` ({version_note})")
-    lines.append(f"- Veri kümesi: `{dataset_version}` · Rubrik: `{rubric_version}`")
-    lines.append(f"- Özet şeması: `{schema}` · Durum: `{summary_status}`")
-    lines.append(f"- Üretim zamanı (UTC): {summary['generated_at']}")
+    lines.append(f"*Sürüm: `{version_label}` ({version_note})*")
+    lines.append("")
+    lines.append("## Bu tablo ne anlatıyor?")
+    lines.append("")
+    lines.append(intro)
+    lines.append("")
     lines.append(
-        f"- Çift sayısı: {summary['n_pairs']} / çağrı sayısı: {summary['dataset']['n_calls']}"
+        "Bu sonuçlar tanımlayıcıdır: insan hakem doğrulaması yoktur ve gerçek çağrı "
+        "merkezi performansı olarak okunamaz."
     )
-    lines.append(f"- Çalıştırılan model sayısı: {summary['n_models']}")
     lines.append("")
 
     lines.append("## İstenen dört modelin erişim durumu")
@@ -100,7 +113,7 @@ def build_markdown(
             f"{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)} | {note} |"
         )
     lines.append("")
-    if config.get("fallbacks"):
+    if config.get("fallbacks") and not semi_synthetic:
         lines.append("## Erişilebilir yedek modeller")
         lines.append("")
         lines.append("| Anahtar | Model | Rol | Durum | Tamamlanan | Yerine |")
@@ -119,11 +132,18 @@ def build_markdown(
 
     lines.append("## Model karşılaştırması (EAS-T toplam puanı, 13-65)")
     lines.append("")
-    lines.append(
-        "| Model | Rol | Çağrı | Algılanan çift | Oran | %95 Wilson GA | "
-        "Temiz ort. | Kusurlu ort. | Ort. fark | Normalize fark (0-100) | "
-        "Fark %95 GA |"
-    )
+    if semi_synthetic:
+        lines.append(
+            "| Model | Rol | Çağrı | Temiz sürüme daha yüksek puan | Oran (yön farkı) | "
+            "%95 Wilson GA | Temiz ort. | Kusurlu ort. | Ort. fark | "
+            "Normalize fark (0-100) | Fark %95 GA |"
+        )
+    else:
+        lines.append(
+            "| Model | Rol | Çağrı | Algılanan çift | Oran | %95 Wilson GA | "
+            "Temiz ort. | Kusurlu ort. | Ort. fark | Normalize fark (0-100) | "
+            "Fark %95 GA |"
+        )
     lines.append("|---|---|---:|---:|---:|---|---:|---:|---:|---:|---|")
     for model in summary["by_model"].values():
         ci = model.get("wilson_95") or [None, None]
@@ -139,7 +159,9 @@ def build_markdown(
         )
     lines.append("")
 
-    lines.append("## Kusur türüne göre algılama")
+    lines.append(
+        "## Kusur türüne göre puan ayrımı" if semi_synthetic else "## Kusur türüne göre algılama"
+    )
     lines.append("")
     header = (
         "| Model | "
@@ -173,6 +195,49 @@ def build_markdown(
                 f"{num(item['mean_delta'])} |"
             )
     lines.append("")
+
+    lines.append("## Teknik ayrıntılar")
+    lines.append("")
+    if semi_synthetic:
+        lines.append(
+            "> **Uyarı:** `valid_for_inference: false` (akademik çıkarım için "
+            "doğrulanmamış). Bu tablolar yarı-sentetik, kurallı gri alan kusur "
+            "enjeksiyonlu çağrı çiftleriyle ve EAS-T v2 ile üretilmiştir; gerçek "
+            "çağrı performansı veya insan hakem doğrulaması değildir."
+        )
+    else:
+        lines.append(
+            "> **Uyarı:** `valid_for_inference: false` (akademik çıkarım için "
+            "doğrulanmamış). Bu tablolar sentetik kontrollü kusurlarla ve EAS-T "
+            "transkript uyarlamasıyla üretilmiştir; gerçek çağrı performansı veya "
+            "insan hakem doğrulaması değildir."
+        )
+    lines.append("")
+    lines.append(f"- Sürüm: `{version_label}` ({version_note})")
+    lines.append(f"- Veri kümesi: `{dataset_version}` · Rubrik: `{rubric_version}`")
+    lines.append(f"- Özet şeması: `{schema}` · Durum: `{summary_status}`")
+    lines.append(f"- Üretim zamanı (UTC): {summary['generated_at']}")
+    lines.append(
+        f"- Çift sayısı: {summary['n_pairs']} / çağrı sayısı: {summary['dataset']['n_calls']}"
+    )
+    lines.append(f"- Çalıştırılan model sayısı: {summary['n_models']}")
+    lines.append("")
+    if semi_synthetic and config.get("fallbacks"):
+        lines.append("### Çalıştırılmayan modeller (teknik kayıt)")
+        lines.append("")
+        lines.append("| Anahtar | Model | Rol | Durum | Tamamlanan | Yerine |")
+        lines.append("|---|---|---|---|---:|---|")
+        for key in config["fallbacks"]:
+            entry = models_status.get(key, {})
+            meta = model_by_key[key]
+            lines.append(
+                f"| `{key}` | {model_labels.get(key, key)} | "
+                f"{entry.get('role', meta['role'])} | "
+                f"`{entry.get('status', 'çalıştırılmadı')}` | "
+                f"{entry.get('completed_tasks', 0)}/{entry.get('total_tasks', 0)} | "
+                f"{entry.get('fallback_for', meta.get('fallback_for') or '-')} |"
+            )
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 
@@ -331,11 +396,12 @@ def main() -> int:
         "method": {
             "detection_rule": (
                 "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam "
-                "puanından büyükse kusur algılanmış sayılır (fark > 0). Ek eşikler: "
+                "puanından büyükse temiz sürüme daha yüksek puan verilmiş sayılır "
+                "(fark > 0); bu bir doğruluk veya başarı oranı değildir. Ek eşikler: "
                 "fark >= 0.5 ve fark >= 1.0."
             ),
             "ci": (
-                "Algılama oranları için Wilson %95 güven aralığı; ortalama farklar için "
+                "Yön farkı oranları için Wilson %95 güven aralığı; ortalama farklar için "
                 "2000 tekrarlı bootstrap %95 GA."
             ),
             "interval": "Çift düzeyinde karşılaştırma; aynı senaryoda temiz ve kusurlu çağrı.",

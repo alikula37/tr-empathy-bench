@@ -1,6 +1,6 @@
 {
   "schema": "tr_empathy_bench_ozet_v2",
-  "generated_at": "2026-12-21T15:39:28+00:00",
+  "generated_at": "2026-12-22T18:16:46+00:00",
   "status": "yarisentetik_karsilastirma",
   "valid_for_inference": false,
   "n_pairs": 60,
@@ -226,8 +226,8 @@
     }
   },
   "method": {
-    "detection_rule": "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam puanından büyükse kusur algılanmış sayılır (fark > 0). Ek eşikler: fark >= 0.5 ve fark >= 1.0.",
-    "ci": "Algılama oranları için Wilson %95 güven aralığı; ortalama farklar için 2000 tekrarlı bootstrap %95 GA.",
+    "detection_rule": "Aynı çiftte temiz çağrı EAS-T toplam puanı, kusurlu çağrı EAS-T toplam puanından büyükse temiz sürüme daha yüksek puan verilmiş sayılır (fark > 0); bu bir doğruluk veya başarı oranı değildir. Ek eşikler: fark >= 0.5 ve fark >= 1.0.",
+    "ci": "Yön farkı oranları için Wilson %95 güven aralığı; ortalama farklar için 2000 tekrarlı bootstrap %95 GA.",
     "interval": "Çift düzeyinde karşılaştırma; aynı senaryoda temiz ve kusurlu çağrı."
   },
   "model_disagreement": {

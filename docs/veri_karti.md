@@ -1,21 +1,47 @@
-# Veri Kartı: Gerçekçi Yarı-Sentetik Türkçe Çağrı Çiftleri v2
+# Veri Kartı: Yarı-Sentetik Türkçe Görüşme Çiftleri (kurgusal)
 
-> **Bayrak:** `valid_for_inference: false` · `synthetic: true` · `semi_synthetic: true` · `human_validation: false`
+> **Sade dille:** Bu veri kartı, Türkçe müşteri görüşmelerine benzeyen ancak
+> tamamen kurgusal olan bir deneme veri kümesini anlatır. 12 şikâyet başlığı,
+> gerçek müşteri şikâyetlerinde sık görülen konulardan esinlenilerek bu proje
+> için yazılmış özgün vaka tohumlarıdır; kişiler, tutarlar ve olaylar hayal
+> ürünüdür. Bu tohumlardan 60 temiz/empati kusurlu çift (120 çağrı) üretilmiştir;
+> her çiftte aynı görüşmenin kusur eklenmiş sürümü bulunur. Dökümlere otomatik
+> konuşma tanıma gürültüsü eklenmiştir ve ad/telefon/tutar alanlarında yer
+> tutucular kullanılır. Veri yarı-sentetiktir, gerçek kişisel veri içermez;
+> insan hakem değerlendirmesiyle doğrulanmamıştır ve sonuçlar gerçek çağrı
+> performansı için kullanılamaz.
 
-Bu dosya v0.2.0 ile eklenen **v2** veri kümesini ve üretim hattını anlatır.
-v1 veri kümesi arşiv olarak korunmuştur; ayrıntıları için §14'e bakınız.
+**Kısa terimler:** `valid_for_inference: false` "akademik çıkarım için
+doğrulanmamış" demektir. **Yarı-sentetik/kurgusal veri**, gerçek şikâyet
+başlıklarından esinlenilmiş vaka tohumlarından kurallarla üretilmiş, gerçek
+çağrı olmayan veridir. **Rubrik (puanlama cetveli)**, her maddeye 1-5 arası
+puanın hangi davranışa verileceğini tanımlar; buradaki EAS-T v2, 13 maddelik bir
+öz-bildirim ölçeğinin transkriptler için uyarlanmış, psikometrik olarak
+doğrulanmamış sürümüdür. **PII**, kişisel olarak tanımlanabilir bilgidir (ad,
+telefon, kimlik numarası vb.); bu veri kümesinde gerçek PII yoktur, yalnızca
+`[MÜŞTERİ_ADI]` gibi yer tutucular bulunur. **ASR (otomatik konuşma tanıma)**,
+konuşmayı metne çeviren sistemdir; çıktısındaki yazım/noktalama hataları
+dökümlerde taklit edilmiştir. **İnsan hakem doğrulaması**, bağımsız insan
+değerlendiricilerin aynı transkriptleri puanlayıp uyumunun ölçülmesidir; bu
+veri kümesi için henüz yapılmamıştır.
+
+Bu dosya güncel yarı-sentetik veri kümesini ve üretim hattını anlatır. Önceki
+pilot veri kümesi arşiv olarak korunmuştur; kısa notu §14'tedir.
 
 ## 1. Özet
 
-v2 veri kümesi, Türkçe çağrı transkriptlerinde **yalnızca empati** ile ilgili
-gri alan kusurlarının otomatik puanlayıcılar tarafından ayırt edilip
-edilemediğini sınamak için üretilmiş 60 dengeli çiftten (120 çağrı) oluşur.
+Güncel veri kümesi, Türkçe çağrı transkriptlerinde **yalnızca empati** ile ilgili
+gri alan kusurlarının otomatik puanlayıcılarda temiz sürüme göre puan ayrımı
+üretip üretmediğini sınamak için üretilmiş 60 dengeli çiftten (120 çağrı) oluşur.
 Her çiftte aynı vaka tohumunun "temiz" ve "empati kusurlu" sürümü bulunur.
 Veri, gerçek müşteri şikayeti senaryolarından soyutlanarak oluşturulmuş özgün
 vaka tohumları ve kural tabanlı ASR/diyalog gürültüsü ile üretilmiş
-yarı-sentetik/gerçekçi derlem niteliğindedir: 12 özgün, PII maskeli yerel vaka
-tohumu kural tabanlı diyalog, ASR gürültüsü ve gri alan kusur enjeksiyonuyla
-deterministik olarak çağrılara dönüştürülür.
+yarı-sentetik/gerçekçi derlem niteliğindedir: 12 özgün, kurgusal, yer tutuculu
+vaka tohumu kural tabanlı diyalog, ASR gürültüsü ve gri alan kusur
+enjeksiyonuyla deterministik olarak çağrılara dönüştürülür. Veri tamamen
+kurgudur; kişiler, tutarlar ve olaylar hayal ürünüdür, `pii_masker` aracı ayrıca
+test edilmiş bir güvenlik önlemidir ve bu veri kümesinde maskelenecek gerçek
+kişisel veri yoktur.
 
 Veri kümesi gerçek çağrı, müşteri, çalışan veya şirket verisi içermez. Üçüncü
 taraf bir veri kümesinden birebir kayıt alınmamıştır. Etiketler insan hakemler
@@ -35,33 +61,24 @@ uyarlamasıdır.
   kurmama gibi EAS-T v2 maddeleriyle ilişkili davranışlar.
 - **Kapsam dışı:** Uyum/uyumsuzluk, kimlik doğrulama adımlarının doğruluğu,
   yanlış politika veya prosedür hataları, satış dönüşümü, çözüm süresi ve
-  benzeri boyutlar. Kimlik doğrulama replikleri gerçekçilik için transkriptte
+  benzeri boyutlar. Kimlik doğrulama replikleri konuşma akışına yakınlık için
+  transkriptte
   bulunur; ancak bu adımlar için ayrı etiket üretilmemiştir.
 
-## 3. Sürümler
+## 3. Sürüm ve dosya
 
 | Sürüm | Dosya | Durum | Not |
 |---|---|---|---|
-| v1 | `data/sentetik_cagri_ciftleri_v1.jsonl` | Arşiv; değiştirilmedi | Tamamen şablon tabanlı, temiz ve kaba kontrollü kusurlu çiftler |
-| v2 | `data/gercekci_cagri_ciftleri_v2.jsonl` | Güncel veri kümesi | Yerel vaka tohumları, ASR gürültüsü, zaman damgaları, gri alan kusurları |
+| Güncel | `data/gercekci_cagri_ciftleri_v2.jsonl` | Güncel veri kümesi | Kurgusal vaka tohumları, ASR gürültüsü, zaman damgaları, gri alan kusurları |
 
-v1 ile v2 aynı deneysel sonuçlarla karıştırılmamalıdır.
-
-**v2 (güncel, v0.2.0):** İstenen dört model (Gemini Decision 1, Jev 1.14,
-Hy4 flash, MiMo-V2.6-Flash) 21 Aralık 2026'da çalıştırılmıştır; her model
-120/120 görevi tamamlamıştır (480 satır). Sonuçlar
-`docs/results/satir_duzeyi_v0.2.0.jsonl` ve `docs/results/ozet_v0.2.0.json`
-altında `valid_for_inference: false` ile tutulur; otomatik özet
-`docs/sonuclar/otomatik_ozet_v0.2.0.md` dosyasındadır. İnsan hakem
-doğrulaması yoktur.
-
-**v1 (tarihsel, v0.1.0):** İstenen dört model (Gemini Decision 1, Jev 1.14,
-GLM 5.3 Flash, Qwen3.8 Flash) 18 Aralık 2026'daki çalıştırmada HTTP 429
-nedeniyle kullanılamamıştır. Erişilebilir yedekler Jev 1.13 Free ve SubQ
-Savant 1.4 Free her biri 120/120 tamamlamıştır (240 satır); v1 sonuçları
-`docs/results/satir_duzeyi_v0.1.0.jsonl` ve `docs/results/ozet_v0.1.0.json`
-altında, özeti `docs/sonuclar/otomatik_ozet.md` dosyasında saklanır. Bu
-sonuçlar yalnızca v1 veri kümesine aittir ve v2'ye taşınamaz.
+Güncel veri kümesi (v0.2.0), model yapılandırması `configs/models_v2.json`
+olan dört dil modeliyle (Gemini Decision 1, Jev 1.14, Hy4 flash,
+MiMo-V2.6-Flash) 21 Aralık 2026'da çalıştırılmıştır; her model 120/120 görevi
+tamamlamıştır (480 satır). Sonuçlar `docs/results/satir_duzeyi_v0.2.0.jsonl` ve
+`docs/results/ozet_v0.2.0.json` altında `valid_for_inference: false` ile
+tutulur; otomatik özet `docs/sonuclar/otomatik_ozet_v0.2.0.md` dosyasındadır.
+İnsan hakem doğrulaması yoktur. Önceki pilot veri kümesine ait bilgiler §14
+arşivindedir; bu veri kümesiyle karıştırılmamalıdır.
 
 ## 4. Bileşim (v2)
 
@@ -119,8 +136,9 @@ Veri toplama yoktur; veri kümesi özgün yerel tohumlardan deterministik olarak
 1. Gerçek müşteri şikâyeti örüntülerinden soyutlanarak 12 özgün vaka tohumu
    yazılır. Tohumlar müşteri açılışı, kimlik doğrulama, ayrıntı, endişe, takip
    sorusu, kapanış ve ajan empati/prosedür parçalarını içerir.
-2. Tohumlar `data/seeds/v2_case_seeds.jsonl` dosyasına PII maskeli olarak
-   kaydedilir. Tutar, ad, telefon, kimlik numarası, e-posta ve hesap bilgisi
+2. Tohumlar `data/seeds/v2_case_seeds.jsonl` dosyasına kişisel veri içermeyen
+   yer tutucularla kaydedilir. Tutar, ad, telefon, kimlik numarası, e-posta ve
+   hesap bilgisi
    yerine `[TUTAR]`, `[MÜŞTERİ_ADI]`, `[TELEFON]`, `[TCKN]`, `[E_POSTA]` ve
    `[SON_DORT_HANE]` gibi yer tutucular kullanılır.
 3. `src/empathy_bench/realistic_data.py` her tohum için 12 turluk temiz bir
@@ -143,10 +161,12 @@ CI bu betiği çalıştırır ve `data/` altında değişiklik olmadığını do
 Üretim sırasında hiçbir model API'si veya üçüncü taraf veri kümesi çağrısı
 yapılmaz.
 
-## 6. PII maskeleme
+## 6. Yer tutucular ve PII maskeleyici
 
+Veri kümesi tamamen kurgudur; tohumlarda ve çağrılarda gerçek kişisel veri
+yoktur. Ad, telefon, tutar gibi alanlar baştan yer tutucularla yazılmıştır.
 `src/empathy_bench/pii_masker.py` deterministik ve idempotent bir maskeleyici
-sağlar. Desteklenen yer tutucular:
+sağlar; ayrıca test edilmiş bir güvenlik önlemidir. Desteklenen yer tutucular:
 
 | Yer tutucu | Kapsam |
 |---|---|
@@ -158,9 +178,9 @@ sağlar. Desteklenen yer tutucular:
 | `[E_POSTA]` | E-posta adresleri |
 | `[SON_DORT_HANE]` | "son dört hane" bağlamındaki dört hane |
 
-Zaman damgaları (`[00:12]`), madde kimlikleri (`item_01`) ve zaten maskelenmiş
-yer tutucular değiştirilmez. Tohumlar yüklenirken maskeleyici yeniden uygulanır;
-böylece veri dosyasında ham kişisel veri bulunmaz.
+Zaman damgaları (`[00:12]`), madde kimlikleri (`item_01`) ve zaten yer tutucu
+olan alanlar değiştirilmez. Tohumlar yüklenirken maskeleyici yeniden uygulanır;
+böylece veri dosyasında kişisel veri görünümü oluşmaz.
 
 ## 7. ASR ve diyalog gürültüsü
 
@@ -208,7 +228,7 @@ ancak **gerçek bir insan hakem çalışması henüz yapılmamıştır.**
   örneklem seçer (varsayılan 40 çağrı: 20 temiz, 20 kusurlu; her kusur türünden
   4 çağrı).
 - Formda `pair_id`, `condition`, `defect`, `scenario` veya model puanı
-  bulunmaz; yalnızca `annotation_id`, maskeli transkript, 13 madde, hakem kodu,
+  bulunmaz; yalnızca `annotation_id`, yer tutuculu transkript, 13 madde, hakem kodu,
   not ve güven alanları bulunur.
 - Eşleme ayrı bir `kor_anahtar.json` dosyasında tutulur ve form dağıtımına dahil
   edilmez.
@@ -240,8 +260,10 @@ Ayrıntılı protokol: [`docs/insan_hakem_protokolu.md`](insan_hakem_protokolu.m
 
 ## 11. Etik, gizlilik ve önyargı
 
-- **Kişisel veri:** Yoktur. Tohumlar PII maskeli yer tutucularla yazılmıştır;
-  maskelenmiş kalması için maskeleyici yeniden uygulanır.
+- **Kişisel veri:** Yoktur. Veri tamamen kurgudur; tohumlar ve çağrılar gerçek
+  kişisel veri yerine `[MÜŞTERİ_ADI]`, `[TELEFON]` gibi yer tutucularla
+  yazılmıştır. `pii_masker` aracı test edilmiş bir güvenlik önlemidir; bu veri
+  kümesinde maskelenecek gerçek kişisel veri yoktur.
 - **Şirket/marka adı:** Yoktur.
 - **Üçüncü taraf veri:** Kullanılmamıştır; ham veya türetilmiş üçüncü taraf
   kayıt dağıtılmaz.
@@ -262,13 +284,16 @@ Ayrıntılı protokol: [`docs/insan_hakem_protokolu.md`](insan_hakem_protokolu.m
   yüzeysel ipuçları korunabilir.
 - 60 çift tek bir tohumla (2026) üretilmiştir; alternatif parafraz kümeleri
   yoktur.
-- v2 üzerinde istenen dört model (Gemini Decision 1, Jev 1.14, Hy4 flash,
+- v2 üzerinde dört dil modeli (Gemini Decision 1, Jev 1.14, Hy4 flash,
   MiMo-V2.6-Flash) 21 Aralık 2026'da çalıştırılmıştır; her model 120/120 görevi
   tamamlamıştır (480 satır). Sonuçlar `valid_for_inference: false` taşır ve
-  insan hakem verisi yoktur; model sonuçları tanımlayıcıdır ve v1 sonuçları
-  v2'ye taşınamaz. Model listesi `configs/models_v2.json` dosyasındadır
-  (ucuz sohbet yuvalarında Hy4 flash ve MiMo-V2.6-Flash).
+  insan hakem verisi yoktur; model sonuçları tanımlayıcıdır. Model listesi
+  `configs/models_v2.json` dosyasındadır.
 - Tüm çıktılar `valid_for_inference: false` taşır.
+
+**Teknik bayraklar:** `valid_for_inference: false` (akademik çıkarım için
+doğrulanmamış) · `synthetic: true` · `semi_synthetic: true` ·
+`human_validation: false`
 
 ## 13. Bakım ve lisans
 
@@ -277,10 +302,15 @@ Ayrıntılı protokol: [`docs/insan_hakem_protokolu.md`](insan_hakem_protokolu.m
 - Kaynak kod MIT lisanslıdır. EDÖ'den türetilen rubrik dosyaları CC BY-NC 4.0
   kapsamındadır; ayrıntılar `NOTICE.md` ve `LICENSE` dosyalarındadır.
 
-## 14. Ek: v1 arşivi
+## 14. Arşiv: önceki pilot veri kümesi (v0.1.0)
 
-v1 veri kümesi (`data/sentetik_cagri_ciftleri_v1.jsonl`) ve v1 rubriği
-(`rubrics/eas_t_transcript_v1.json`) v0.1.0'daki hâliyle değiştirilmeden
-korunur. v1, 12 şablon senaryo × 5 kusur = 60 çift (120 çağrı) içerir; tamamen
-şablon tabanlıdır, zaman damgası ve ASR gürültüsü yoktur. v1 sonuçları yalnızca
-v1 veri kümesine aittir.
+Önceki pilot veri kümesi (`data/sentetik_cagri_ciftleri_v1.jsonl`) ve v1 rubriği
+(`rubrics/eas_t_transcript_v1.json`) v0.1.0'daki hâliyle değiştirilmeden korunur.
+12 şablon senaryo × 5 kusur = 60 çift (120 çağrı) içerir; tamamen şablon
+tabanlıdır, zaman damgası ve ASR gürültüsü yoktur. O dönemde dört istenen model
+(Gemini Decision 1, Jev 1.14, GLM 5.3 Flash, Qwen3.8 Flash) HTTP 429 kota
+sınırı nedeniyle çalıştırılamamış; erişilebilir iki yedek model (Jev 1.13 Free,
+SubQ Savant 1.4 Free) 120/120 görevle 240 satır üretmiştir. Sonuç dosyaları
+`docs/results/ozet_v0.1.0.json`, `docs/results/satir_duzeyi_v0.1.0.jsonl` ve
+`docs/sonuclar/otomatik_ozet.md` altındadır; bu kayıtlar yalnızca v1 veri
+kümesine aittir ve güncel v2 çalışmasına taşınamaz.

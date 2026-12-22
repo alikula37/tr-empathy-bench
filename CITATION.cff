@@ -15,14 +15,20 @@ keywords:
   - Empati Değerlendirme Ölçeği
   - Türkçe
   - çağrı transkripti
+  - yarı-sentetik veri
   - sentetik veri
   - değerlendirme
+notes: >-
+  Kaynak kod MIT lisansı altındadır. Empati Değerlendirme Ölçeği'nden (EDÖ 2022)
+  türeyen puanlama cetvelleri ve rubrik dosyaları MIT kapsamı dışında, CC BY-NC
+  4.0 lisansı altındadır.
 abstract: >-
   Türkçe çağrı transkriptlerinde yalnızca empati düzeyini ölçmek üzere
   Malakcıoğlu (2022) EDÖ'sünün 13 maddelik yapısından türetilmiş, psikometrik
-  doğrulaması olmayan EAS-T transkript uyarlaması (v1 ve sıra alma/ASR kurallı
-  v2), 60 sentetik çiftlik v1 karşılaştırması, 12 özgün vaka tohumundan üretilen
-  60 yarı-sentetik çiftlik v2 derlemi, dört istenen modelle v2 üzerinde
-  üretilen 480 satırlık tanımlayıcı sonuçlar ve kör insan hakem altyapısı.
-  v2 için insan hakem verisi yoktur. Tüm çıktılar valid_for_inference: false
-  taşır.
+  doğrulaması olmayan EAS-T v2 transkript uyarlaması; gerçek müşteri şikayeti
+  senaryolarından soyutlanarak oluşturulmuş özgün vaka tohumları ve kural
+  tabanlı ASR/diyalog gürültüsü ile üretilmiş yarı-sentetik/gerçekçi, kurgusal
+  60 çiftlik (120 çağrı) veri kümesi; dört dil modeliyle elde edilen 480 satırlık
+  tanımlayıcı sonuçlar ve kör insan hakem altyapısı. Veri tamamen kurgudur;
+  kişiler, tutarlar ve olaylar hayal ürünüdür, gerçek kişisel veri içermez.
+  İnsan hakem doğrulaması yoktur. Tüm çıktılar valid_for_inference: false taşır.
