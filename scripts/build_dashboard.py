@@ -241,22 +241,21 @@ def render_defect_table(
                 continue
             rows.append(
                 "<tr>"
-                f"<td>{esc(model['label'])}</td>"
-                f"<td>{esc(name_tr)}</td>"
-                f"<td class='num'>{item['detected']}/{item['n_pairs']}</td>"
-                f"<td class='num'><strong>{pct(item['detection_rate'])}</strong></td>"
-                f"<td class='num'>{num(item['mean_clean_total'])}</td>"
-                f"<td class='num'>{num(item['mean_defect_total'])}</td>"
-                f"<td class='num'>{num(item['mean_delta_total'])}</td>"
+                f"<td data-label='Model'><strong>{esc(model['label'])}</strong></td>"
+                f"<td data-label='Kusur türü'>{esc(name_tr)}</td>"
+                f"<td data-label='Temiz ort.' class='num'>{num(item['mean_clean_total'])}</td>"
+                f"<td data-label='Kusurlu ort.' class='num'>{num(item['mean_defect_total'])}</td>"
+                f"<td data-label='Ort. fark' class='num'><strong>{num(item['mean_delta_total'])}</strong></td>"
                 "</tr>"
             )
     return f"""
     <section id="{esc(prefix)}kusur-tablosu">
       <h2>{esc(heading)}</h2>
+      <p class="muted">Temiz ve empati kusurlu görüşmelerin ortalama puanları ile
+      aralarındaki fark; her kusur türünde 12 çift vardır.</p>
       <div class="table-wrap">
-      <table>
-        <thead><tr><th>Model</th><th>Kusur türü</th><th>Temiz sürüme yüksek / çift</th><th>Ayrım oranı</th>
-        <th>Temiz ort. (13-65)</th><th>Kusurlu ort. (13-65)</th><th>Ort. fark</th></tr></thead>
+      <table class="compact-table">
+        <thead><tr><th>Model</th><th>Kusur türü</th><th>Temiz ort.</th><th>Kusurlu ort.</th><th>Ort. fark</th></tr></thead>
         <tbody>{"".join(rows)}</tbody>
       </table>
       </div>
@@ -363,20 +362,6 @@ def render_version_intro(
     description: str,
     extra_html: str = "",
 ) -> str:
-    executed_html = "".join(
-        f"<li>{esc(model['label'])} (<code>{esc(model.get('provider_id', ''))}/{esc(model.get('model_id', ''))}</code>)</li>"
-        for model in summary["by_model"].values()
-    )
-    unavailable_html = ""
-    if summary.get("unavailable_requested_models"):
-        unavailable_html = (
-            "<p class='muted'>Kota sınırına takılan istenen modeller: "
-            + ", ".join(
-                f"{esc(item['label'])} ({esc(item['status'])})"
-                for item in summary["unavailable_requested_models"]
-            )
-            + ".</p>"
-        )
     if version == "v0.1.0":
         caveat = _v1_caveat(summary)
     else:
@@ -398,10 +383,6 @@ def render_version_intro(
       <h2>{esc(heading)}</h2>
       <p>{esc(description)}</p>
       {extra_html}
-      {render_kpis(summary)}
-      <p>Çalıştırılan modeller:</p>
-      <ul>{executed_html}</ul>
-      {unavailable_html}
       {caveat_html}
       <p class="muted">Özet üretim zamanı (UTC): {esc(summary.get("generated_at", "-"))}</p>
     </section>
@@ -554,10 +535,11 @@ def render_dashboard(
                 summary, status, config, prefix="arsiv-", version_label="v0.1.0 · "
             ),
             render_model_table(summary, prefix="arsiv-", heading="Model karşılaştırması (v0.1.0)"),
-            render_defect_chart(
+            render_defect_table(
                 summary,
+                _defect_names(summary, use_dataset_labels=True),
                 prefix="arsiv-",
-                heading="Kusur türüne göre ayrım (v0.1.0)",
+                heading="Kusur türüne göre puan kırılımı (v0.1.0)",
             ),
             render_subscales(
                 summary, prefix="arsiv-", heading="Alt ölçek ve madde düzeyi (v0.1.0)"
@@ -589,7 +571,7 @@ def render_dashboard(
         v2_config = v2["config"]
         defect_names = _defect_names(v2_summary, use_dataset_labels=True)
         hero = render_hero(v2_summary)
-        overview = render_current_overview(v2_summary)
+        overview = ""
         main_sections = "".join(
             [
                 render_version_intro(
@@ -627,12 +609,6 @@ def render_dashboard(
                         "tamamlamıştır; yedek modeller çağrılmamıştır."
                     ),
                 ),
-                render_defect_chart(
-                    v2_summary,
-                    defect_names=defect_names,
-                    prefix="v2-",
-                    heading="Kusur türüne göre ayrım",
-                ),
                 render_defect_table(
                     v2_summary,
                     defect_names,
@@ -664,9 +640,8 @@ def render_dashboard(
     nav_html = (
         "<nav class='nav' aria-label='Bölümler'>"
         "<a href='#giris'>Giriş</a>"
-        + ("<a href='#ozet'>Özet</a>" if overview else "")
         + ("<a href='#v2-karsilastirma'>Sonuçlar</a>" if v2 is not None else "")
-        + ("<a href='#v2-kusurlar'>Kusur türleri</a>" if v2 is not None else "")
+        + ("<a href='#v2-kusur-tablosu'>Kusur kırılımı</a>" if v2 is not None else "")
         + ("<a href='#v2-alt-olcekler'>Alt ölçekler</a>" if v2 is not None else "")
         + "<a href='#yontem'>Veri ve yöntem</a>"
         + ("<a href='#guncel-calisma'>Çalışma kaydı</a>" if v2 is not None else "")

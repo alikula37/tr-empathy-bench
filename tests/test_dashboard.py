@@ -62,13 +62,13 @@ def test_dashboard_combines_current_v2_and_archived_v1_results() -> None:
     html_text, v2_summary = _render_full_dashboard()
     _, _, _, _, v2_status, v2_config = _load_inputs()
 
-    # Güncel çalışma ana akışta ve tüm tablo/grafik başlıklarıyla birlikte.
+    # Güncel çalışma ana akışta ve tüm tablo başlıklarıyla birlikte.
     assert "Güncel çalışma · yarı-sentetik/gerçekçi veri (Aralık 2026)" in html_text
-    assert "Güncel çalışma özeti" in html_text
     assert "Model karşılaştırması" in html_text
-    assert "Kusur türüne göre ayrım" in html_text
     assert "Kusur türüne göre puan kırılımı" in html_text
     assert "Alt ölçek ve madde düzeyi" in html_text
+    assert "Kusur türüne göre ayrım" not in html_text
+    assert "Güncel çalışma özeti" not in html_text
     assert "Duygusal zirvede yalnızca prosedür okuma" in html_text
     for label in (
         "Gemini Decision 1",
@@ -94,7 +94,7 @@ def test_dashboard_combines_current_v2_and_archived_v1_results() -> None:
     assert "Arşiv: ilk pilot çalışma" in html_text
     assert "İlk pilot çalışmanın (v0.1.0) sonuçlarını göster" in html_text
     assert "Model karşılaştırması (v0.1.0)" in html_text
-    assert "Kusur türüne göre ayrım (v0.1.0)" in html_text
+    assert "Kusur türüne göre puan kırılımı (v0.1.0)" in html_text
     assert "Alt ölçek ve madde düzeyi (v0.1.0)" in html_text
     for label in ("Jev 1.13 Free", "SubQ Savant 1.4 Free"):
         assert label in html_text
@@ -155,7 +155,6 @@ def test_dashboard_hero_and_friendly_caveats() -> None:
 def test_committed_dashboard_shows_current_study_and_archive() -> None:
     html_text = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "Güncel çalışma · yarı-sentetik/gerçekçi veri (Aralık 2026)" in html_text
-    assert "Güncel çalışma özeti" in html_text
     assert "Model karşılaştırması" in html_text
     assert "Kusur türüne göre puan kırılımı" in html_text
     assert "Alt ölçek ve madde düzeyi" in html_text
